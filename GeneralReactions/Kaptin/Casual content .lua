@@ -5247,6 +5247,563 @@ local tbl =
 			uuid = "ca976f23-95a8-c387-ad85-a01579f1a7c6",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal a=eventArgs\nlocal s=data.kaptinDurante\nif not s then\n    local red=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n    local danger=TensorCore.getMoogleDrawer()\n    local rim=TensorCore.getCachedDrawer(0x080000FF,0x100000FF,0x150000FF,0xBC5050FF,1)\n    s={owned={}}\n    data.kaptinDurante=s\n    function s.keep(u)\n        if u then s.owned[u]=true end\n        return u\n    end\n    function s.erase(u)\n        if u and s.owned[u] then Argus.deleteTimedShape(u) s.owned[u]=nil end\n    end\n    function s.clear()\n        for u in pairs(s.owned) do s.erase(u) end\n        s.fount,s.battery,s.pin,s.pending=nil,nil,nil,nil\n    end\n    function s.arrow(x,z,ms)\n        s.erase(s.pin)\n        local p=TensorCore.mGetPlayer().pos\n        local h=TensorCore.getHeadingToTarget(p,{x=x,y=219.9,z=z})\n        s.pin=s.keep(red:addTimedArrow(ms,x-7*math.sin(h),219.9,z-7*math.cos(h),h,4,1,3,3,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY))\n    end\n    function s.disk(x,z,r,ms,light)\n        return s.keep((light and rim or danger):addTimedCircle(ms,x,219.9,z,r,0,false,true))\n    end\n    function s.safe(points,r,x,z,gap,skip)\n        if x*x+(z+422)^2>(20-gap)^2 then return false end\n        for _,v in ipairs(points) do\n            if v~=skip and (x-v.x)^2+(z-v.z)^2<(r+gap)^2 then return false end\n        end\n        return true\n    end\n    function s.show(f,points,r,ms)\n        -- Match the real helpers to the early circles, independent of packet order.\n        local old=f.shown or {}\n        for _,v in ipairs(points) do\n            for i,b in ipairs(old) do\n                if (b.x-v.x)^2+(b.z-v.z)^2<0.25 then\n                    table.remove(old,i)\n                    if b.u and danger:updateTimedCircle(b.u,ms,v.x,219.9,v.z,r,0,false,true) then\n                        v.u=b.u\n                    else s.erase(b.u) end\n                    break\n                end\n            end\n            if not v.u then v.u=s.disk(v.x,v.z,r,ms) end\n        end\n        for _,b in ipairs(old) do s.erase(b.u) end\n        f.shown=points\n        local x,z=f.x,f.z\n        if not x or not s.safe(points,r,x,z,1.15) then\n            local p=TensorCore.mGetPlayer().pos\n            local best\n            x,z=nil,nil\n            local function pick(px,pz)\n                if not s.safe(points,r,px,pz,1.25) then return end\n                local score=(px-p.x)^2+(pz-p.z)^2\n                if not best or score<best then best,x,z=score,px,pz end\n            end\n            if #points==4 and r==11 then\n                -- Four stationary charges. Take the nearer perpendicular pocket.\n                local b=points[1]\n                local d=math.sqrt(b.x^2+(b.z+422)^2)\n                if d>1 then\n                    local u,w=10.4*(b.z+422)/d,-10.4*b.x/d\n                    pick(u,-422+w) pick(-u,-422-w)\n                end\n            elseif #points==6 and r==9 then\n                pick(0,-422)\n            elseif #points==10 and r==9 then\n                -- Include off-platform blasts when testing the grid.\n                for i=-1,1 do for j=-1,1 do pick(i*12.8,-422+j*12.8) end end\n            end\n        end\n        if x then\n            if not s.pin or f.x~=x or f.z~=z then s.arrow(x,z,ms) end\n            f.x,f.z=x,z\n        else\n            s.erase(s.pin) s.pin=nil\n        end\n    end\nend\nlocal id=a.spellID\nif id==35882 then\n    s.keep(TensorCore.getMoogleDrawer():addTimedCircleOnEnt(math.floor(1000*a.channelTimeMax+330),a.targetID,6,0,false,true))\n    return\nend\ns.boss=a.entityID\nif id==35003 then\n    s.clear()\n    s.fount={at=Now(),orbs={},seen={},actual={}}\nelseif id==35905 then\n    local f=s.fount\n    if not f or f.split or Now()-f.at>10000 then return end\n    f.split=true\n    if #f.orbs~=3 and #f.orbs~=5 then return end\n    local points={}\n    for _,v in ipairs(f.orbs) do\n        local u,w=12.8*math.cos(v.h),-12.8*math.sin(v.h)\n        points[#points+1]={x=v.x+u,z=v.z+w}\n        points[#points+1]={x=v.x-u,z=v.z-w}\n    end\n    s.show(f,points,9,16100)\nelseif id==36057 then\n    if not s.battery or Now()-s.battery.at>15000 then\n        s.clear()\n        s.battery={at=Now(),first={},second={}}\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"36839f8e-0142-e581-88dc-fad7453551f3",
+								true,
+							},
+							
+							{
+								"9f13c585-67c2-13b4-8d28-9d033009b8d3",
+								true,
+							},
+						},
+						name = "Predict the split and mark spreads",
+						uuid = "cb813a69-045b-4873-8ace-d0fa78d80f54",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "36839f8e-0142-e581-88dc-fad7453551f3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							35011,
+							36057,
+							35003,
+							35905,
+							35882,
+							35001,
+						},
+						uuid = "9f13c585-67c2-13b4-8d28-9d033009b8d3",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Lunar] Durante - Forsaken Fount and Contrapasso",
+			uuid = "d15f6d3d-122c-a5b0-98cf-5eab9b35fb75",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinDurante\nif not s then return end\nlocal f=s.fount\nif not f or f.split or Now()-f.at>8000 or f.seen[eventArgs.entityID] then return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\nlocal p=e.pos\nf.seen[eventArgs.entityID]=true\nf.orbs[#f.orbs+1]={x=p.x,z=p.z,h=p.h}\nif #f.orbs~=4 then return end\n-- Reject the first four spawns of the five-orb variant.\nlocal rings,points=0,{}\nfor _,v in ipairs(f.orbs) do\n    local d=math.sqrt(v.x^2+(v.z+422)^2)\n    if math.abs(d-7)<0.4 then rings=rings+1\n    elseif math.abs(d-15)>0.4 then return end\n    points[#points+1]={x=v.x,z=v.z}\nend\nif rings==2 then s.show(f,points,11,8250) end",
+						conditions = 
+						{
+							
+							{
+								"275f4bdf-6a1f-3407-9432-fb54cbf9a7da",
+								true,
+							},
+							
+							{
+								"09119181-637b-e84d-a529-18c350442c9d",
+								true,
+							},
+						},
+						name = "Read orb positions and headings",
+						uuid = "ecd6bcc9-7605-190e-95d0-4022ad9764ea",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "275f4bdf-6a1f-3407-9432-fb54cbf9a7da",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 12585,
+						name = "Aetheric Charge",
+						uuid = "09119181-637b-e84d-a529-18c350442c9d",
+						version = 3,
+					},
+				},
+			},
+			eventType = 5,
+			name = "[Lunar] Durante - Aetheric Charges",
+			uuid = "c28c7003-3c03-9399-8a28-6b9afb0a99da",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinDurante\nif not s then return end\nlocal a=eventArgs\nlocal now=Now()\nif a.aoeID==36058 then\n    local q=s.battery\n    if not q or now-q.at>15000 then\n        s.clear()\n        q={at=now,first={},second={}}\n        s.battery=q\n    end\n    q.start=q.start or now\n    local wave=now-q.start<2050 and q.first or q.second\n    if #wave>=16 then return end\n    for _,v in ipairs(wave) do\n        if (v.x-a.x)^2+(v.z-a.z)^2<0.04 then return end\n    end\n    local v={x=a.x,z=a.z}\n    wave[#wave+1]=v\n    if wave==q.first then\n        v.u=s.disk(v.x,v.z,5,7000,true)\n        if #wave==16 then\n            -- Start opposite the innermost first-wave hit.\n            local b=wave[1]\n            local x,z=-b.x,-844-b.z\n            if s.safe(wave,5,x,z,1.15) then s.arrow(x,z,5300) end\n        end\n    end\nelseif a.aoeID==35002 then\n    s.clear()\n    local ms=math.floor(1000*a.duration+380)\n    s.disk(a.x,a.z,25,ms)\n    local d=math.sqrt(a.x^2+(a.z+422)^2)\n    if d+16.5>26.5 then s.arrow(-16.5*a.x/d,-422-16.5*(a.z+422)/d,ms) end\nelse\n    local f=s.fount\n    if not f or now-f.at>24000 then\n        f={at=now,orbs={},seen={},actual={}}\n        s.fount=f\n    end\n    for _,v in ipairs(f.actual) do if v.id==a.entityID then return end end\n    f.actual[#f.actual+1]={id=a.entityID,x=a.x,z=a.z}\n    f.r=a.aoeID==35006 and 11 or 9\n    f.ends=now+math.floor(a.duration*1000+430)\n    s.pending=now+160\nend",
+						conditions = 
+						{
+							
+							{
+								"c4179da4-3185-8e8e-9bce-4e1ba3b6c40d",
+								true,
+							},
+							
+							{
+								"c5d8fda9-48c2-c3bc-b086-0c94dc905176",
+								true,
+							},
+						},
+						name = "Read spiral order and blast positions",
+						uuid = "a84a5523-c064-9d96-9954-900d061c83a1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "c4179da4-3185-8e8e-9bce-4e1ba3b6c40d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==36058 or id==35005 or id==35006 or id==35002",
+						dequeueIfLuaFalse = true,
+						name = "Durante blasts",
+						uuid = "c5d8fda9-48c2-c3bc-b086-0c94dc905176",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Lunar] Durante - Duplicitous Battery and orbs",
+			uuid = "c7fde664-0475-4e83-ad1a-ed3c92aa26c2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinDurante\nif not s then return end\ns.pending=nil\nlocal f=s.fount\nif not f or not f.ends or f.ends<=Now() then return end\nlocal n=#f.actual\nlocal points={}\nfor _,v in ipairs(f.actual) do points[#points+1]={x=v.x,z=v.z} end\nif (f.r==11 and n==4) or (f.r==9 and (n==10 or n==6 and #f.orbs<=3)) then\n    s.show(f,points,f.r,f.ends-Now())\nelse\n    -- Incomplete packet group: omit the safe arrow until the set is complete.\n    s.erase(s.pin) s.pin=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"72336b54-d474-2ec5-b74b-33fc1829b8eb",
+								true,
+							},
+							
+							{
+								"40d77cc5-bef3-9381-bf36-c4f96d23431c",
+								true,
+							},
+						},
+						name = "Verify the safe spot against all centers",
+						uuid = "3336a34a-bcb6-d0e9-a892-49eca65b434d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "72336b54-d474-2ec5-b74b-33fc1829b8eb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.kaptinDurante\nreturn s and s.pending and Now()>=s.pending",
+						dequeueIfLuaFalse = true,
+						name = "All helpers received",
+						uuid = "40d77cc5-bef3-9381-bf36-c4f96d23431c",
+						version = 3,
+					},
+				},
+			},
+			name = "[Lunar] Durante - Explosion confirmation",
+			throttleTime = 80,
+			uuid = "44713707-c95f-f484-8d26-3cdf6d5d8040",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinDurante\nif not s then return end\nlocal a=eventArgs\nif a.spellID~=34994 then\n    s.clear()\n    return\nend\nlocal q=s.battery\nif not q or not a.castPosX or not a.castPosZ then return end\nlocal function hit(wave)\n    for _,v in ipairs(wave) do\n        if (a.castPosX-v.x)^2+(a.castPosZ-v.z)^2<0.25 then\n            if v.hit then return end\n            v.hit=true\n            s.erase(v.u)\n            return v\n        end\n    end\nend\nlocal v=hit(q.first)\nif v then\n    if q.swapped then return end\n    s.erase(s.pin) s.pin=nil\n    if #q.first~=16 or #q.second~=16 then return end\n    -- The preview cast (36058) ends three seconds before the real impact.\n    -- Only move into a cleared circle outside all remaining hazards.\n    if s.safe(q.first,5,v.x,v.z,1.1,v) and s.safe(q.second,5,v.x,v.z,1.1) then\n        q.swapped=true\n        for _,b in ipairs(q.second) do b.u=s.disk(b.x,b.z,5,4400,true) end\n        s.arrow(v.x,v.z,2700)\n    end\nelseif hit(q.second) and not q.released then\n    q.released=true\n    s.erase(s.pin) s.pin=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"c3902f83-4207-89a4-b298-065864a83e0e",
+								true,
+							},
+							
+							{
+								"7cfd0734-6ddd-06c8-9363-52393203f088",
+								true,
+							},
+						},
+						name = "Swap into the first resolved circle",
+						uuid = "940ebe17-5119-4e31-85a8-fe526ce63b09",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "c3902f83-4207-89a4-b298-065864a83e0e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							34994,
+							35005,
+							35006,
+							35002,
+						},
+						uuid = "7cfd0734-6ddd-06c8-9363-52393203f088",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Lunar] Durante - Spiral dodge",
+			uuid = "ea67ae18-27b1-6576-b222-d01e08327e7c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.kaptinDurante\nif s then\n    s.clear()\n    root.kaptinDurante=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"8517f3b4-c2ed-5e0f-9397-b99bafddcc1b",
+								true,
+							},
+							
+							{
+								"35787b4c-5d08-7156-96bd-ad38126d6d14",
+								true,
+							},
+							
+							{
+								"d6bb38eb-826d-1444-966d-94f2cf57f5da",
+								true,
+							},
+							
+							{
+								"a8de9628-4057-489d-89e3-370b481aae06",
+								true,
+							},
+						},
+						name = "Clear unfinished attacks",
+						uuid = "fa894977-0dfe-4973-82b2-9f36f98631b4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "8517f3b4-c2ed-5e0f-9397-b99bafddcc1b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 12584,
+						name = "Durante",
+						uuid = "35787b4c-5d08-7156-96bd-ad38126d6d14",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						eventBoolValue = 2,
+						name = "Untargetable",
+						uuid = "d6bb38eb-826d-1444-966d-94f2cf57f5da",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.kaptinDurante\nreturn s and s.boss==eventArgs.entityID",
+						dequeueIfLuaFalse = true,
+						name = "Main boss",
+						uuid = "a8de9628-4057-489d-89e3-370b481aae06",
+						version = 3,
+					},
+				},
+			},
+			eventType = 26,
+			name = "[Lunar] Durante - Boss cleanup",
+			uuid = "7f1d5f94-c95c-b991-8aab-1ba7a7e08aa1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.kaptinDurante\nif s then\n    s.clear()\n    root.kaptinDurante=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"7e59945c-5724-154c-b5a2-7ac6494127e9",
+								true,
+							},
+						},
+						name = "Clear Durante draws",
+						uuid = "9cd55d56-a8a3-1090-ac79-2e75753b3be9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldData and eventArgs.oldData.kaptinDurante~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Durante pull",
+						uuid = "7e59945c-5724-154c-b5a2-7ac6494127e9",
+						version = 3,
+					},
+				},
+			},
+			eventType = 9,
+			name = "[Lunar] Durante - Wipe cleanup",
+			uuid = "1b59bf0c-587c-ec4f-8c72-6794a8b8145a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.kaptinDurante\nif s then\n    s.clear()\n    root.kaptinDurante=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"6263f55f-7a26-599c-91b0-d9fdadf7c963",
+								true,
+							},
+						},
+						name = "Release remaining draws",
+						uuid = "08861d20-71f2-007e-a5dd-b38980a102c1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldMapID==1164",
+						dequeueIfLuaFalse = true,
+						name = "Leaving Lunar",
+						uuid = "6263f55f-7a26-599c-91b0-d9fdadf7c963",
+						version = 3,
+					},
+				},
+			},
+			eventType = 11,
+			name = "[Lunar] Durante - Exit cleanup",
+			uuid = "4b8f53ba-ac29-c9d0-a9b7-9ca365ef6080",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
