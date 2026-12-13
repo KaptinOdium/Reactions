@@ -3327,6 +3327,1926 @@ local tbl =
 			uuid = "55df46b7-88a8-a7d7-a334-d3f88ab60244",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nlocal now=Now()\nif s then\n    for u,t in pairs(s.owned) do if t<now then s.owned[u]=nil end end\n    return\nend\ns={owned={},bosses={}}\ndata.kaptinJeuno=s\nlocal danger=TensorCore.getMoogleDrawer()\nlocal green=TensorCore.getCachedDrawer(0x6500FF00,0x6500FF00,0x6500FF00,0xFF00FF00,2)\nlocal red=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\nlocal amber=TensorCore.getCachedDrawer(0x170080FF,0x220080FF,0x300080FF,0xC00080FF,1)\nfunction s.keep(u,ms)\n    if u then s.owned[u]=Now()+ms+500 end\n    return u\nend\nfunction s.erase(u)\n    if u and s.owned[u] then Argus.deleteTimedShape(u) s.owned[u]=nil end\nend\nfunction s.rect(ms,x,y,z,l,w,h,d)\n    return s.keep(danger:addTimedRect(ms,x,y,z,l,w,TensorCore.convertHeading(h),d or 0,false,true),ms+(d or 0))\nend\nfunction s.circle(ms,x,y,z,r,d)\n    return s.keep(danger:addTimedCircle(ms,x,y,z,r,d or 0,false,true),ms+(d or 0))\nend\nfunction s.cone(ms,x,y,z,r,angle,h,d)\n    return s.keep(danger:addTimedCone(ms,x,y,z,r,angle,TensorCore.convertHeading(h),d or 0,false,true),ms+(d or 0))\nend\nfunction s.donut(ms,x,y,z,inner,outer,d)\n    return s.keep(danger:addTimedDonut(ms,x,y,z,inner,outer,d or 0,false,true),ms+(d or 0))\nend\nfunction s.follow(ms,id,r,stack)\n    return s.keep((stack and green or danger):addTimedCircleOnEnt(ms,id,r,0,false,true),ms)\nend\nfunction s.beam(ms,id,target)\n    return s.keep(danger:addTimedRectOnEnt(ms,id,100,8,target,0,true,false,true),ms)\nend\nfunction s.goal(ms,x,y,z,r)\n    return s.keep(green:addTimedCircle(ms,x,y,z,r,0,false,true),ms)\nend\nfunction s.line(ms,x,y,z,a,b,c)\n    return s.keep(green:addTimedLine(ms,x,y,z,a,b,c,2,2,0),ms)\nend\nfunction s.edge(ms,x,y,z,a,b,c)\n    return s.keep(amber:addTimedLine(ms,x,y,z,a,b,c,2,2,0),ms)\nend\nfunction s.pin(ms,x,y,z,d)\n    local p=TensorCore.mGetPlayer().pos\n    local h=TensorCore.getHeadingToTarget(p,{x=x,y=y,z=z})\n    return s.keep(red:addTimedArrow(ms,x-7*math.sin(h),y,z-7*math.cos(h),h,4,1,3,3,d or 0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY),ms+(d or 0))\nend\nfunction s.text(ms,msg) TensorCore.addAlertText(ms,msg,0.6,2,false) end\nfunction s.release()\n    local f=s.focus\n    if not f then return end\n    for var,prior in pairs(f.saved) do\n        if _G[var]==false then _G[var]=prior end\n    end\n    s.erase(f.ring)\n    s.focus=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"8d77668d-aee4-ee46-ba77-2d3d8cadc78e",
+								true,
+							},
+							
+							{
+								"32031193-32a6-f664-aa3e-d57eafeced69",
+								true,
+							},
+						},
+						name = "Prepare and retire draw handles",
+						uuid = "b3b03a83-6146-3317-8f9e-ad3dd673f214",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "8d77668d-aee4-ee46-ba77-2d3d8cadc78e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.kaptinJeuno\nreturn not s or next(s.owned)~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Init or cleanup",
+						uuid = "32031193-32a6-f664-aa3e-d57eafeced69",
+						version = 3,
+					},
+				},
+			},
+			name = "[Jeuno] Arena drawings",
+			throttleTime = 750,
+			uuid = "9b7d457d-c04d-ebfb-a464-139c74812e82",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal i=eventArgs.a1\nlocal b=s.prishe\nif eventArgs.a2==4 then\n    local r=b and b.rods[i]\n    if r then\n        s.erase(r.origin)\n        for _,c in ipairs(r) do b.clear(c) end\n        b.rods[i]=nil\n        if not next(b.rods) then s.prishe=nil end\n    end\n    return\nend\nif not b or Now()-b.t>25000 then\n    b={t=Now(),rods={},hint=TensorCore.getCachedDrawer(0x110080FF,0x170080FF,0x200080FF,0xAB0080FF,1),\n        path=TensorCore.getCachedDrawer(0xB00080FF,0x940080FF,0x760080FF,0,0)}\n    s.prishe=b\n    function b.clear(c)\n        s.erase(c.hit) s.erase(c.preview) s.erase(c.line)\n        c.hit,c.preview,c.line=nil,nil,nil\n    end\n    local function inside(x,z) return math.abs(x-800)<34.99 and math.abs(z-400)<34.99 end\n    function b.show(c,initial)\n        b.clear(c)\n        local x,z=c.x,c.z\n        if not inside(x,z) then c.done=true return end\n        local ms=initial and 9700 or 1100\n        if not initial then c.hit=s.circle(ms,x,70,z,6) end\n        local u,v=x+c.dx,z+c.dz\n        if not inside(u,v) then return end\n        c.preview=s.keep(b.hint:addTimedCircle(ms,u,70,v,6,0,false,true),ms)\n        for n=2,4 do\n            if not inside(u+c.dx,v+c.dz) then break end\n            u,v=u+c.dx,v+c.dz\n        end\n        c.line=s.keep(b.path:addTimedLine(ms,x,70.05,z,u,70.05,v,2,2,0),ms)\n    end\nend\nif b.rods[i] then return end\n-- Fixed rod positions and headings in quarter turns, measured from south.\nlocal layout={\n    false,{785,385,2},{815,400,1},{800,415,2},{785,385,0},{815,400,-1},{800,415,0},\n    {800,385,0},{785,400,-1},{815,415,0},{800,385,2},{785,400,1},{815,415,2},\n    [50]={785,385,2},[51]={800,415,0},[52]={815,415,0},[53]={800,385,2}\n}\nlocal v=layout[i]\nlocal r={origin=s.circle(9700,v[1],70,v[2],6),x=v[1],z=v[2],first=true}\nb.rods[i]=r\nfor n=0,2 do\n    local h=v[3]*math.pi/2+n*2*math.pi/3\n    local c={x=r.x,z=r.z,dx=4*math.sin(h),dz=4*math.cos(h)}\n    r[n+1]=c\n    b.show(c,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"b7309f20-b6ad-81f2-8f79-2ff08db64f67",
+								true,
+							},
+							
+							{
+								"c18b075e-9528-07fb-8854-b077f00b0aab",
+								true,
+							},
+						},
+						name = "Read rod orientations",
+						uuid = "f6bcbece-e995-e9ae-a3f3-d7df9375984e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "b7309f20-b6ad-81f2-8f79-2ff08db64f67",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs\nlocal i=a.a1\nif not ((i>=2 and i<=13) or (i>=50 and i<=53)) then return false end\nif a.a2==4 and a.a3==8 then return true end\nif a.a2~=1 or a.a3~=2 then return false end\nlocal p=TensorCore.mGetPlayer().pos\nreturn math.abs(p.x-800)<40 and math.abs(p.z-400)<40",
+						dequeueIfLuaFalse = true,
+						name = "Storm rods",
+						uuid = "c18b075e-9528-07fb-8854-b077f00b0aab",
+						version = 3,
+					},
+				},
+			},
+			eventType = 14,
+			name = "[Jeuno] Prishe - Banish Storm",
+			uuid = "f5f798ab-b0a1-eda3-86ac-411524d31152",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal b=s.prishe\nif not b or Now()-b.t>25000 then return end\nlocal a=eventArgs\nlocal e=TensorCore.mGetEntity(a.entityID)\nlocal p=e and e.pos\nlocal x,z=p and p.x or a.castPosX,p and p.z or a.castPosZ\nif not x or not z then return end\nlocal function close(u,v) return (x-u)^2+(z-v)^2<1 end\nfor _,r in pairs(b.rods) do\n    if r.first and close(r.x,r.z) then\n        s.erase(r.origin)\n        r.first,r.origin=false,nil\n        for _,c in ipairs(r) do\n            c.x,c.z=c.x+c.dx,c.z+c.dz\n            b.show(c,false)\n        end\n        return\n    end\nend\nfor _,r in pairs(b.rods) do\n    for _,c in ipairs(r) do\n        if not c.done and (close(c.x,c.z) or close(c.x+c.dx,c.z+c.dz)) and\n           (not a.heading or c.dx*math.sin(a.heading)+c.dz*math.cos(a.heading)>3.9) then\n            -- Follow the confirmed hit rather than a fixed cadence.\n            if r.first then s.erase(r.origin) r.first,r.origin=false,nil end\n            local step=close(c.x,c.z) and 1 or 2\n            c.x,c.z=c.x+step*c.dx,c.z+step*c.dz\n            b.show(c,false)\n            return\n        end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"83154e80-053e-9ece-9919-4f31fe6dcb98",
+								true,
+							},
+							
+							{
+								"c8730aa1-f015-6840-ae05-15dd2136096a",
+								true,
+							},
+						},
+						name = "Advance confirmed wave",
+						uuid = "d28ebe54-51d1-9e82-b311-97ce15d32f41",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "83154e80-053e-9ece-9919-4f31fe6dcb98",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							40947,
+						},
+						uuid = "c8730aa1-f015-6840-ae05-15dd2136096a",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Jeuno] Prishe - Moving puddles",
+			uuid = "41779f27-e6b3-3811-89d5-0a0a4bcb64c6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\ns.bosses[a.entityContentID]=a.entityID\ns.watch=Now()+155000",
+						conditions = 
+						{
+							
+							{
+								"a51818f4-ae95-8ee8-9fd6-e8f5bbfe166d",
+								true,
+							},
+							
+							{
+								"ffd84da6-56eb-c963-98ca-1d59608d2169",
+								true,
+							},
+						},
+						name = "Remember the three bosses",
+						uuid = "050eea80-d2d2-7e2d-8a06-415455db845f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "a51818f4-ae95-8ee8-9fd6-e8f5bbfe166d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							41057,
+							41058,
+							41059,
+						},
+						uuid = "ffd84da6-56eb-c963-98ca-1d59608d2169",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Jeuno] Ark Angels - Decisive Battle",
+			uuid = "cc9fed5b-3b54-3958-9788-3aafecda5041",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\nif a.kind==\"Lose\" then\n    s.watch=nil\n    if s.focus then s.release() end\nelse\n    s.watch=Now()+155000\nend",
+						conditions = 
+						{
+							
+							{
+								"b5fd8080-f916-e342-b772-467b399f7227",
+								true,
+							},
+							
+							{
+								"87f70d93-5b7a-19c5-b77a-f419502024f1",
+								true,
+							},
+						},
+						name = "Watch my mark and restore AoE",
+						uuid = "861f38a1-4720-a1ae-8f19-4d2e8b76265d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "b5fd8080-f916-e342-b772-467b399f7227",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs\nreturn (a.buffID==4192 or a.buffID==4194 or a.buffID==4196) and a.entityID==TensorCore.mGetPlayer().id",
+						dequeueIfLuaFalse = true,
+						name = "My Hero status",
+						uuid = "87f70d93-5b7a-19c5-b77a-f419502024f1",
+						version = 3,
+					},
+				},
+			},
+			eventType = 8,
+			name = "[Jeuno] Ark Angels - Hero marks",
+			uuid = "44f7e008-0a8e-b58f-ad65-b0390a529f07",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal now,p=Now(),TensorCore.mGetPlayer()\nif not p or not p.alive or not p.incombat or p.localmapid~=1248 or now>=(s.watch or 0) then\n    s.release()\n    return\nend\nlocal cid\nif TensorCore.hasBuff(p,4192) then cid=13643\nelseif TensorCore.hasBuff(p,4194) then cid=13641\nelseif TensorCore.hasBuff(p,4196) then cid=13642 end\nif not cid then\n    if s.focus then s.release() end\n    return\nend\nlocal f=s.focus\nif not f or f.cid~=cid then\n    s.release()\n    f={cid=cid,saved={},retry=0,scan=0}\n    s.focus=f\nend\n-- Read only the active routine's actual Quick Toggles, once on entry.\nif not f.vars then\n    local api=TensorCore.API.TensorACR\n    local list=api and api.getQuickToggles()\n    if list and next(list) then\n        f.vars={}\n        for _,qt in pairs(list) do\n            local v=qt.var\n            if v and (v:match(\"_AOE$\") or v:match(\"_SmartAOE$\") or v:match(\"_ForceAOE$\")) and type(_G[v])==\"boolean\" then\n                f.vars[#f.vars+1]=v\n                f.saved[v]=_G[v]\n            end\n        end\n    end\nend\nif f.vars then\n    for _,v in ipairs(f.vars) do if _G[v]==true then _G[v]=false end end\nend\nlocal boss=s.bosses[cid] and TensorCore.mGetEntity(s.bosses[cid])\nif not boss or boss.contentid~=cid or not boss.alive then\n    if now<f.scan then return end\n    f.scan=now+1000\n    boss=nil\n    for _,e in pairs(TensorCore.entityList(\"contentid=\"..cid) or {}) do\n        if e.contentid==cid and e.alive and e.targetable and e.attackable then\n            s.bosses[cid],boss=e.id,e\n            break\n        end\n    end\nend\nif not boss or not boss.attackable or not boss.targetable then return end\nif f.id~=boss.id then\n    s.erase(f.ring)\n    f.id=boss.id\n    f.ring=s.follow(125000,boss.id,3,true)\nend\nlocal target=TensorCore.mGetTarget()\nif now>=f.retry and (not target or (target.id~=boss.id and target.attackable)) then\n    Player:SetTarget(boss.id)\n    f.retry=now+700\nend",
+						conditions = 
+						{
+							
+							{
+								"9811b5b5-9887-b5af-a7f2-989ddefd49c0",
+								true,
+							},
+							
+							{
+								"ba25fc60-2270-d57d-afb0-77890b4bdb70",
+								true,
+							},
+						},
+						name = "Target my boss and limit AoE",
+						uuid = "251d3bf9-8f31-bdb6-830b-d55b5638fc5d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "9811b5b5-9887-b5af-a7f2-989ddefd49c0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.kaptinJeuno\nreturn s and (s.focus~=nil or s.watch~=nil and Now()<s.watch)",
+						dequeueIfLuaFalse = true,
+						name = "During assignments",
+						uuid = "ba25fc60-2270-d57d-afb0-77890b4bdb70",
+						version = 3,
+					},
+				},
+			},
+			name = "[Jeuno] Ark Angels - Assigned boss",
+			throttleTime = 175,
+			uuid = "77703052-20bf-3807-8361-c699166f5fd6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\ns.release()",
+						conditions = 
+						{
+							
+							{
+								"742c7563-3ff9-434a-b269-fd2778c60cff",
+								true,
+							},
+							
+							{
+								"9ede0f4a-ac3b-bb8a-b3d7-d35a6ee287b1",
+								true,
+							},
+						},
+						name = "Restore rotation toggles",
+						uuid = "da8b98dc-0011-4adb-8ab0-701b2494a1ab",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "742c7563-3ff9-434a-b269-fd2778c60cff",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.kaptinJeuno and data.kaptinJeuno.focus~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Assignment active",
+						uuid = "9ede0f4a-ac3b-bb8a-b3d7-d35a6ee287b1",
+						version = 3,
+					},
+				},
+			},
+			eventType = 10,
+			name = "[Jeuno] Ark Angels - Release on death",
+			uuid = "303177c4-bb61-c7f4-8b65-6b18c9f3569e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\ns.follow(5500,eventArgs.targetID,6)",
+						conditions = 
+						{
+							
+							{
+								"6476e479-2324-1e41-b34f-af5d85dad30d",
+								true,
+							},
+							
+							{
+								"6df34b8b-e684-0956-9a91-9b2897f8e18c",
+								true,
+							},
+						},
+						name = "Follow tankbusters",
+						uuid = "357d4a5f-283e-54fd-844f-fdefe5b64f5d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "6476e479-2324-1e41-b34f-af5d85dad30d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							41079,
+						},
+						uuid = "6df34b8b-e684-0956-9a91-9b2897f8e18c",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Jeuno] Ark Angels - Cloudsplitter",
+			uuid = "5a846361-3f6e-6a8c-8454-5c1a9e1b5d77",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\ns.arks=s.arks or {}\ns.arks.turn=eventArgs.markerID==167 and -math.pi/6 or math.pi/6\ns.arks.turnAt=Now()",
+						conditions = 
+						{
+							
+							{
+								"99f38316-82ad-86f6-8a33-d58140c790e4",
+								true,
+							},
+							
+							{
+								"309b5949-9c4c-7e8c-bc1f-73afd77f176a",
+								true,
+							},
+							
+							{
+								"90ae0760-4c72-bade-a49c-e4b1d30457f2",
+								true,
+							},
+						},
+						name = "Track spin direction",
+						uuid = "ffafa9be-ae95-8c51-bca3-8cff96e2e47e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "99f38316-82ad-86f6-8a33-d58140c790e4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 13643,
+						name = "Actor",
+						uuid = "309b5949-9c4c-7e8c-bc1f-73afd77f176a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							167,
+							168,
+						},
+						name = "Markers",
+						uuid = "90ae0760-4c72-bade-a49c-e4b1d30457f2",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Jeuno] Ark Angels - Havoc Spiral",
+			uuid = "c3c5cfa1-1f35-43b6-899b-a2e8dbfd6a66",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a = eventArgs\nlocal id,x,z,h = a.aoeID,a.x,a.z,a.heading\nlocal ms = math.floor(a.duration*1000+325)\ns.arks = s.arks or {}\nlocal k = s.arks\nif id==41081 then\n    s.rect(ms,x,-750,z,50,5,h)\nelseif id==41082 then\n    s.text(ms,\"Look away from the orb\")\nelseif id==41083 then\n    -- Wait until both ice grids have resolved before showing the full bloom.\n    s.circle(ms-7850,x,-750,z,20,7850)\nelseif id==41084 then\n    s.cone(ms,x,-750,z,40,math.rad(40),h)\nelseif id==41085 then\n    -- Don't send the player into the still-active fans.\n    s.donut(ms-2650,x,-750,z,3,40,2650)\n    s.pin(ms-2650,x,-750,z,2650)\nelseif id==41092 then\n    for i=0,1 do\n        local r=h+i*math.pi/2\n        s.rect(ms,x-50*math.sin(r),-750,z-50*math.cos(r),100,12,r)\n    end\nelseif id==41063 then\n    -- The channel ends before the four pulses. Only the rear is safe.\n    k.cleave=s.cone(14900,x,-750,z,40,math.rad(240),h)\n    k.rear=s.pin(14900,x-4*math.sin(h),-750,z-4*math.cos(h))\nelseif id==41070 then\n    k.spins=k.spins or {}\n    k.spins[a.entityID]={x=x,z=z,h=h,count=0,uuid=s.cone(ms,x,-750,z,30,math.pi/6,h)}\nelseif id==41073 then\n    -- Charge telegraphs report the destination, not the starting point.\n    local now=Now()\n    if not k.rush or now-k.rush.start>12000 then k.rush={start=now} end\n    local r=k.rush\n    if #r>=4 then return end\n    local u,v=math.sin(h),math.cos(h)\n    local ax,az=x-u*a.aoeLength,z-v*a.aoeLength\n    r[#r+1]={x=x,z=z,u=u,v=v,\n        uuid=s.rect(9000,ax,-750,az,a.aoeLength,10,h)}\nelseif id==41074 then\n    k.finish=s.circle(4650,x,-750,z,20,4900)\n    local r=k.rush\n    if not r or #r~=4 or Now()-r.start>5500 then return end\n    -- Require a pocket clear of all four strips AND the finishing circle.\n    local best,bx,bz=1.5\n    for i=0,63 do\n        local t=math.pi*i/32\n        for radius=6,22,3 do\n            local px,pz=865+radius*math.sin(t),-820+radius*math.cos(t)\n            local gap=math.min(25-radius,math.sqrt((x-px)^2+(z-pz)^2)-20)\n            if gap>best then\n                for _,b in ipairs(r) do\n                    gap=math.min(gap,math.abs((px-b.x)*b.v-(pz-b.z)*b.u)-5)\n                end\n                if gap>best then best,bx,bz=gap,px,pz end\n            end\n        end\n    end\n    if bx then k.pocket=s.pin(9500,bx,-750,bz) end\nend",
+						conditions = 
+						{
+							
+							{
+								"6bafba84-35f7-221a-a2fd-47893a567522",
+								true,
+							},
+							
+							{
+								"0eb4a012-4108-104b-adc5-a0e35682eefe",
+								true,
+							},
+						},
+						name = "Read blades, fans, charges and cones",
+						uuid = "3ceba546-d487-8bdb-862c-3b12a17059bf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "6bafba84-35f7-221a-a2fd-47893a567522",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==41063 or id==41070 or id==41073 or id==41074 or id>=41081 and id<=41085 or id==41092",
+						dequeueIfLuaFalse = true,
+						name = "Attack geometry",
+						uuid = "0eb4a012-4108-104b-adc5-a0e35682eefe",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Jeuno] Ark Angels - Attack patterns",
+			uuid = "98979df8-4dbe-04ba-8cba-78eb17b1217b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a,k=eventArgs,s.arks\nif a.spellID==41087 and s.dragons then\n    s.erase(s.dragons[a.targetID])\n    s.dragons[a.targetID]=nil\n    for _,id in ipairs(a.hitTargets or {}) do\n        if id==TensorCore.mGetPlayer().id then\n            for _,u in pairs(s.dragons) do s.erase(u) end\n            s.dragons=nil\n            break\n        end\n    end\n    return\nend\nif not k then return end\nlocal id=a.spellID\nif id==41070 or id==41071 then\n    local b=k.spins and k.spins[a.entityID]\n    if not b then return end\n    if b.uuid then s.erase(b.uuid) b.uuid=nil end\n    b.count=b.count+1\n    if b.count>=8 then\n        k.spins[a.entityID]=nil\n        if not next(k.spins) then\n            k.spins=nil\n            -- All eight waves resolved. A central 6y disk leaves room for the 16y knockback.\n            s.goal(3500,b.x,-750,b.z,6)\n        end\n        return\n    end\n    if id==41070 then\n        if k.turnAt and Now()-k.turnAt<8000 then b.step=k.turn end\n    else\n        local d=math.sin(a.heading-b.h)\n        if math.abs(d)>0.25 then b.step=d>0 and math.pi/6 or -math.pi/6 end\n    end\n    b.h=a.heading\n    if b.step then b.uuid=s.cone(1450,b.x,-750,b.z,30,math.pi/6,b.h+b.step) end\nelseif id==41075 then\n    local r=k.rush\n    if r and #r>0 then s.erase(table.remove(r,1).uuid) end\nelseif id==41077 then\n    if k.rush then for _,b in ipairs(k.rush) do s.erase(b.uuid) end end\n    if k.finish then s.erase(k.finish) end\n    if k.pocket then s.erase(k.pocket) end\n    k.rush,k.finish,k.pocket=nil,nil,nil\nelseif id==41065 then\n    if k.cleave then s.erase(k.cleave) end\n    if k.rear then s.erase(k.rear) end\n    k.cleave,k.rear=nil,nil\nelseif k.orbs then\n    local e=TensorCore.mGetEntity(a.entityID)\n    if e and e.pos then\n        for i=#k.orbs,1,-1 do\n            local b=k.orbs[i]\n            if (e.pos.x-b.x)^2+(e.pos.z-b.z)^2<1 then\n                s.erase(b.uuid)\n                table.remove(k.orbs,i)\n            end\n        end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"d18865d1-bdb9-e22b-9211-dbca9aaff52c",
+								true,
+							},
+							
+							{
+								"d7a9d80e-02f3-5bd3-a20c-2021c33aebc1",
+								true,
+							},
+						},
+						name = "Advance volleys and clear resolved hits",
+						uuid = "74bc713f-61dd-71d2-940c-bb9f918e7b2b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "d18865d1-bdb9-e22b-9211-dbca9aaff52c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							41070,
+							41071,
+							41075,
+							41077,
+							41065,
+							41094,
+							40628,
+							41087,
+						},
+						uuid = "d7a9d80e-02f3-5bd3-a20c-2021c33aebc1",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Jeuno] Ark Angels - Follow-ups",
+			uuid = "5b44ff31-1997-8d92-9654-4f1e1ff2bf31",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos then return end\ns.arks=s.arks or {}\nlocal k=s.arks\nif not k.orbs or #k.orbs>=5 then k.orbs={} end\nlocal x,z=e.pos.x,e.pos.z\nk.orbs[#k.orbs+1]={x=x,z=z,uuid=s.circle(18400,x,-750,z,6)}",
+						conditions = 
+						{
+							
+							{
+								"f417bbda-ddc3-478e-be2b-5e9ccb265f85",
+								true,
+							},
+							
+							{
+								"88416202-d281-36ae-b9b5-b6f9a636f69d",
+								true,
+							},
+							
+							{
+								"da6c1973-b0e2-8d61-a369-ba29822fa9e0",
+								true,
+							},
+						},
+						name = "Mark orb explosions",
+						uuid = "6b04383e-33d5-aebb-868b-debd3ad896b3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "f417bbda-ddc3-478e-be2b-5e9ccb265f85",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 2014407,
+						name = "Actor",
+						uuid = "88416202-d281-36ae-b9b5-b6f9a636f69d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventIntValue = 1,
+						name = "Orb appears",
+						uuid = "da6c1973-b0e2-8d61-a369-ba29822fa9e0",
+						version = 3,
+					},
+				},
+			},
+			eventType = 19,
+			name = "[Jeuno] Ark Angels - Divine Dominion",
+			uuid = "c4c2d617-051e-5610-8342-f0a05097a999",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\nif a.markerID==305 then\n    s.follow(9500,a.entityID,6,true)\nelse\n    local n=a.markerID==557 and 1 or a.markerID==566 and 2 or 3\n    s.dragons=s.dragons or {}\n    s.erase(s.dragons[a.entityID])\n    s.dragons[a.entityID]=s.follow(10000+3000*(n-1),a.entityID,6,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"5d903e0b-a69b-f7dd-9ad6-ad22b496861e",
+								true,
+							},
+							
+							{
+								"fb4872bc-afa4-f1a3-89e4-e813bab6e712",
+								true,
+							},
+							
+							{
+								"e86f2318-fe34-5ec4-b100-65d48c142562",
+								true,
+							},
+						},
+						name = "Follow stack targets",
+						uuid = "d1aa6037-4ca1-0002-9441-086ed3a2ea80",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "5d903e0b-a69b-f7dd-9ad6-ad22b496861e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							305,
+							557,
+							566,
+							567,
+						},
+						name = "Markers",
+						uuid = "fb4872bc-afa4-f1a3-89e4-e813bab6e712",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer().pos\nreturn math.abs(p.x-865)<36 and math.abs(p.z+820)<36",
+						dequeueIfLuaFalse = true,
+						name = "Ark arena",
+						uuid = "e86f2318-fe34-5ec4-b100-65d48c142562",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Jeuno] Ark Angels - Party stacks",
+			uuid = "d21c6faa-0789-b386-bdb0-4e0a78716d09",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\ns.text(5300,\"Kite your clone\")",
+						conditions = 
+						{
+							
+							{
+								"5c1a06f4-e598-8a6b-b98b-b90c7a741ef0",
+								true,
+							},
+							
+							{
+								"dc685907-aa66-becc-b0b4-654bc144a0ad",
+								true,
+							},
+							
+							{
+								"4a0d6123-5429-12c6-ac16-e75a5905686a",
+								true,
+							},
+						},
+						name = "Warn the tethered player",
+						uuid = "df736a83-ddc2-eb0a-b9e5-915bc7947cde",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "5c1a06f4-e598-8a6b-b98b-b90c7a741ef0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 5,
+						eventIntValue = 293,
+						name = "Clone tether",
+						uuid = "dc685907-aa66-becc-b0b4-654bc144a0ad",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs\nreturn a.sourceEntityContentID==13640 and a.newTargetID==TensorCore.mGetPlayer().id",
+						dequeueIfLuaFalse = true,
+						name = "My tether",
+						uuid = "4a0d6123-5429-12c6-ac16-e75a5905686a",
+						version = 3,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[Jeuno] Ark Angels - Clone tether",
+			uuid = "e3df768e-cd1b-04db-886c-c479df801680",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\ns.text(2300,eventArgs.spellID==41098 and \"Interrupt Meteor\" or \"Interrupt Mijin Gakure\")",
+						conditions = 
+						{
+							
+							{
+								"25cf2f2c-de61-3f8d-a300-44a7175ceed2",
+								true,
+							},
+							
+							{
+								"7f7e86e3-d013-d0c3-a867-b68c6cde07da",
+								true,
+							},
+						},
+						name = "Flag interruptible casts",
+						uuid = "ee003cc3-e1ca-6c36-b918-76c9c44cf171",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "25cf2f2c-de61-3f8d-a300-44a7175ceed2",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							41098,
+							41100,
+						},
+						uuid = "7f7e86e3-d013-d0c3-a867-b68c6cde07da",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Jeuno] Ark Angels - Interrupts",
+			uuid = "5bb3cbca-02c5-fbae-aeba-c2c21b72df65",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal id=eventArgs.spellID\nif id==40786 then\n    s.spawnUntil=Now()+60000\nelse\n    s.night={at=Now(),id=id}\nend",
+						conditions = 
+						{
+							
+							{
+								"3b558a78-251c-a3ed-b9ad-187ddf4bb760",
+								true,
+							},
+							
+							{
+								"e5d2b788-3c15-6197-8bd3-554300629f46",
+								true,
+							},
+						},
+						name = "Track cleave sequence",
+						uuid = "ead38c1a-f8e2-2562-83db-cc8bc4484a5c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "3b558a78-251c-a3ed-b9ad-187ddf4bb760",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							40786,
+							42020,
+							42021,
+							42022,
+							42023,
+						},
+						uuid = "e5d2b788-3c15-6197-8bd3-554300629f46",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Jeuno] Shadow Lord - Shadow Spawn",
+			uuid = "602f0fd5-30c1-f2d6-8206-d7f375796948",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a,now=eventArgs,Now()\nlocal q=s.cleaves\nif not q then\n    q={}\n    s.cleaves=q\n    -- One imminent swing at a time, even while a clone is winding up.\n    function q.show(t)\n        while q[1] and q[1].at<t-250 do table.remove(q,1) end\n        local v=q[1]\n        if q.active==v then return end\n        if q.active then\n            s.erase(q.red)\n            if q.extra then s.erase(q.extra) end\n            q.active,q.extra=nil,nil\n        end\n        if not v then return end\n        q.active=v\n        local life=math.max(100,math.floor(v.at-t+200))\n        q.red=s.cone(life,v.x,v.y,v.z,v.implode and 90 or 60,math.rad(v.angle),v.h)\n        if v.implode then\n            q.extra=s.cone(life,v.x,v.y,v.z,12,math.pi,v.h+math.pi)\n        elseif t>(s.spawnUntil or 0) then\n            local delay=math.max(0,life-4200)\n            q.extra=s.pin(life-delay,v.x-2.7*math.sin(v.h),v.y,v.z-2.7*math.cos(v.h),delay)\n        end\n    end\nend\nlocal id,h=a.aoeID,a.heading\nlocal at=now+1000*a.duration+300\nlocal function add(spell,angle,dir,delta)\n    local impact=at+delta\n    for _,v in ipairs(q) do\n        if v.id==spell and math.abs(v.at-impact)<700 then\n            -- The short follow-up cast confirms or corrects the prediction.\n            if delta==0 and (math.cos(v.h-dir)<0.99999 or math.abs(v.x-a.x)+math.abs(v.z-a.z)>0.1) then\n                v.x,v.y,v.z,v.h,v.at=a.x,a.y,a.z,dir,impact\n                if q.active==v then\n                    s.erase(q.red)\n                    if q.extra then s.erase(q.extra) end\n                    q.active,q.extra=nil,nil\n                end\n            end\n            return\n        end\n    end\n    q[#q+1]={id=spell,x=a.x,y=a.y,z=a.z,h=dir,at=impact,angle=angle,implode=angle==180}\nend\nif id==40774 or id==40776 then\n    add(id,180,h,0)\nelseif id==42024 or id==42025 then\n    add(id,210,h,0)\nelseif id==40768 or id==40770 or id==42027 or id==42029 then\n    local turn=(id==40768 or id==42027) and 1 or -1\n    add(id,225,h,0)\n    add(id+1,270,h-turn*math.rad(157.5),2100)\nelse\n    add(id,270,h,0)\n    -- Both opening events may arrive in the same frame. Read the variant\n    -- here so the initial event ordering cannot hide the third swing.\n    local n=s.night\n    if id>=42028 and n and now-n.at<19000 then\n        local back=n.id==42021 or n.id==42023\n        local front=h+(id==42028 and math.pi/2 or -math.pi/2)\n        add(back and 42025 or 42024,210,front+(back and math.pi or 0),2100)\n    end\nend\ntable.sort(q,function(l,r) return l.at<r.at end)\nq.show(now)",
+						conditions = 
+						{
+							
+							{
+								"801b1a10-6265-207d-91bd-9eb4058997f8",
+								true,
+							},
+							
+							{
+								"9625a2af-63dc-e3c5-beeb-4d2f12c1d5f8",
+								true,
+							},
+						},
+						name = "Show next swing and dodge",
+						uuid = "2b600719-c43c-a6b5-a807-4d44012c4e42",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "801b1a10-6265-207d-91bd-9eb4058997f8",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id>=40768 and id<=40771 or id==40774 or id==40776\n    or id==42024 or id==42025 or id>=42027 and id<=42030",
+						dequeueIfLuaFalse = true,
+						name = "Cleave helpers",
+						uuid = "9625a2af-63dc-e3c5-beeb-4d2f12c1d5f8",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Jeuno] Shadow Lord - Giga Slash and Implosion",
+			uuid = "b2373584-f1b7-2bd0-a88c-e931812f21d2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal q=s.cleaves\nif not q then return end\nlocal now=Now()\nfor i,v in ipairs(q) do\n    if v.id==eventArgs.spellID and math.abs(v.at-now)<1200 then\n        table.remove(q,i)\n        break\n    end\nend\nq.show(now)",
+						conditions = 
+						{
+							
+							{
+								"7b841e32-d354-a781-b1a3-6ef37415f39e",
+								true,
+							},
+							
+							{
+								"bfd29941-ad97-b955-97c9-6bfab6ea5507",
+								true,
+							},
+						},
+						name = "Advance confirmed swings",
+						uuid = "ed83c7e8-1552-e2d3-bf57-4b17aa6553da",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "7b841e32-d354-a781-b1a3-6ef37415f39e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							40768,
+							40769,
+							40770,
+							40771,
+							40774,
+							40776,
+							42024,
+							42025,
+							42027,
+							42028,
+							42029,
+							42030,
+						},
+						uuid = "bfd29941-ad97-b955-97c9-6bfab6ea5507",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Jeuno] Shadow Lord - Cleave follow-ups",
+			uuid = "046b3e9c-b87f-db67-a528-161ba96d382f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\nlocal id,x,z,h=a.aoeID,a.x,a.z,a.heading\nlocal ms=math.floor(a.duration*1000+325)\nlocal now=Now()\nif id==40788 or (id>=40797 and id<=40800) then\n    -- Highlight each lane only as it approaches its turn.\n    local d=math.max(ms-4550,0)\n    s.rect(ms-d,x,-500,z,60,10,h,d)\nelseif id==40801 then\n    -- The 5y strips advance by one strip per hit on each side.\n    local d=math.max(ms-1050,0)\n    s.rect(ms-d,x,-500,z,5,60,h,d)\nelseif id==40778 then\n    for i=0,3 do\n        local r=i*math.pi/2\n        s.goal(ms,150+16*math.sin(r),-500,800+16*math.cos(r),6)\n    end\n    s.text(2700,\"Move onto a platform\")\nelseif id==40779 then\n    s.text(2500,\"Raidwide - floor returns\")\nelseif id==40780 then\n    s.circle(ms,x,-500,z,8)\nelseif id==40781 then\n    s.donut(ms,x,-500,z,5,15)\nelseif id==40782 then\n    s.rect(ms,x,-500,z,23,23,h)\nelseif id==40783 then\n    -- Inverse 23y square. Four strips outside the rotated square.\n    for i=0,3 do\n        local r=h+i*math.pi/2\n        s.rect(ms,x+11.5*math.sin(r),-500,z+11.5*math.cos(r),20,60,r)\n    end\nelseif id==41532 or id==40785 then\n    local q=s.kb or {}\n    s.kb=q\n    local at=now+ms-25\n    for _,v in ipairs(q) do if v.id==a.entityID and math.abs(v.at-at)<400 then return end end\n    q[#q+1]={id=a.entityID,x=x,z=z,h=h,at=at}\n    table.sort(q,function(l,r) return l.at<r.at end)\nend",
+						conditions = 
+						{
+							
+							{
+								"f9e5e00c-cd9e-e5c4-b77c-ec9cb9bf061b",
+								true,
+							},
+							
+							{
+								"fc5c650d-e336-a5d5-a82f-a6f5866aa176",
+								true,
+							},
+						},
+						name = "Trace lanes, waves, spikes and knockbacks",
+						uuid = "cf131030-b4ea-01f4-a291-bb5bdf5db40f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "f9e5e00c-cd9e-e5c4-b77c-ec9cb9bf061b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id>=40778 and id<=40783 or id==41532 or id==40785 or id==40788 or id>=40797 and id<=40801",
+						dequeueIfLuaFalse = true,
+						name = "Arena hazards",
+						uuid = "fc5c650d-e336-a5d5-a82f-a6f5866aa176",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Jeuno] Shadow Lord - Umbra and platforms",
+			uuid = "9ccba951-a2f2-8a55-be69-e6207332030e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal q=s.kb\nif not q then return end\nlocal now=Now()\nwhile q[1] and q[1].at<now-150 do table.remove(q,1) end\nlocal v=q[1]\nif q.active==v and v then return end\nif q.active then\n    s.erase(q.pin) s.erase(q.line) s.erase(q.goal) s.erase(q.edge)\n    q.active=nil\nend\nif not v then s.kb=nil return end\nlocal ms=math.floor(v.at-now+150)\nif ms>5550 or ms<150 then return end\nq.active=v\nlocal u,w=math.sin(v.h),math.cos(v.h)\nq.edge=s.edge(ms,v.x,-500,v.z,v.x+60*u,-500,v.z+60*w)\n-- Dark Nebula pushes perpendicular to the line, away from it.\n-- Only offer an aim point when the start AND projected landing fit.\nlocal p=TensorCore.mGetPlayer().pos\nlocal best,bx,bz,ex,ez\nfor i=0,3 do\n    local r=i*math.pi/2\n    local x,z=150+16*math.sin(r),800+16*math.cos(r)\n    local side=(x-v.x)*w-(z-v.z)*u\n    for sign=-1,1,2 do\n        local d=math.max(0,2.7-sign*side)\n        local a,b=x+sign*d*w,z-sign*d*u\n        local c,e=a+sign*20*w,b-sign*20*u\n        local gap=(math.max(math.abs(c-150),math.abs(e-800))-16)^2+math.min(math.abs(c-150),math.abs(e-800))^2\n        if d<5 and gap<20 then\n            local cost=(a-p.x)^2+(b-p.z)^2+gap\n            if not best or cost<best then best,bx,bz,ex,ez=cost,a,b,c,e end\n        end\n    end\nend\nif best then\n    q.pin=s.pin(ms,bx,-500,bz)\n    q.line=s.line(ms,bx,-500,bz,ex,-500,ez)\n    q.goal=s.goal(ms,ex,-500,ez,1.7)\nend",
+						conditions = 
+						{
+							
+							{
+								"9e4f4e51-3606-2df3-af8f-e7df9f3b5a55",
+								true,
+							},
+							
+							{
+								"657d747e-7178-d885-b99a-fc7577cffd1a",
+								true,
+							},
+						},
+						name = "Show knockback start and landing",
+						uuid = "dadacdb5-a110-ec81-b2c8-baa0f058bd58",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "9e4f4e51-3606-2df3-af8f-e7df9f3b5a55",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.kaptinJeuno\nreturn s and s.kb~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Pending push",
+						uuid = "657d747e-7178-d885-b99a-fc7577cffd1a",
+						version = 3,
+					},
+				},
+			},
+			name = "[Jeuno] Shadow Lord - Dark Nebula",
+			throttleTime = 100,
+			uuid = "45ca84fc-688e-1732-9d5a-08e0492b9a41",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\nlocal id,now=a.spellID,Now()\nlocal ms=math.floor(a.channelTimeMax*1000+320)\nif id==41899 then\n    s.stackCount=s.afterNight and 7 or 5\n    s.text(2100,\"Stack ×\"..s.stackCount)\nelseif id==41144 then\n    s.afterNight=true\n    s.teraAt=now+36000\nelseif id==40809 or id==40806 then\n    s.text(2400,id==40809 and \"Raidwide\" or \"Raidwide + bleed\")\nelseif id==41335 then\n    s.follow(ms,a.targetID,6)\nelseif id==40807 then\n    s.rageBoss=a.entityID\n    s.rageAt=now\n    s.rageLines=s.rageLines or {}\n    if s.rageTargets then\n        for target,t in pairs(s.rageTargets) do\n            if now-t<1500 and not s.rageLines[target] then\n                s.rageLines[target]=s.beam(ms+850,a.entityID,target)\n            end\n        end\n    end\nelse\n    local e=TensorCore.mGetEntity(a.entityID)\n    if not e or not e.pos then return end\n    local x,z=e.pos.x,e.pos.z\n    if id==41513 then\n        -- Preview vanishes well before Soul Binding actually detonates.\n        s.circle(3050,x,-500,z,9,math.max(0,ms+9600-3050))\n    elseif id==41514 then\n        s.circle(ms,x,-500,z,9)\n    else\n        local idx=id==40792 and 1 or id==41110 and 2 or 3\n        if not s.towers or now-s.towers.t>20000 then s.towers={t=now} end\n        local t=s.towers\n        if not t[idx] then\n            t[idx]={x=x,z=z,u=s.goal(ms,x,-500,z,3)}\n            if idx==1 then s.text(2300,\"Towers - 8 each\") end\n        end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"1c64b542-07d5-1d5f-b7df-5ceb659222eb",
+								true,
+							},
+							
+							{
+								"ac9cd49b-60b3-a15c-93d3-d8372a005964",
+								true,
+							},
+						},
+						name = "Show sigils, soaks and incoming damage",
+						uuid = "0af56ac1-335b-d14c-877c-6eb40c577674",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "1c64b542-07d5-1d5f-b7df-5ceb659222eb",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							41899,
+							41144,
+							40809,
+							40806,
+							41335,
+							40807,
+							41513,
+							41514,
+							40792,
+							41110,
+							41111,
+						},
+						uuid = "ac9cd49b-60b3-a15c-93d3-d8372a005964",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Jeuno] Shadow Lord - Sigils, towers and raid hits",
+			uuid = "c21503a5-3863-7513-b71f-0ef32355e48c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\nlocal now=Now()\nif a.markerID==545 then\n    s.erase(s.stack)\n    s.stack=s.follow(s.afterNight and 16300 or 14100,a.entityID,5,true)\nelseif a.markerID==471 then\n    s.rageTargets=s.rageTargets or {}\n    s.rageTargets[a.entityID]=now\n    if s.rageAt and now-s.rageAt<1500 and not s.rageLines[a.entityID] then\n        s.rageLines[a.entityID]=s.beam(5950,s.rageBoss,a.entityID)\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"caeec8a2-20de-8142-b63a-f8c14e761c9a",
+								true,
+							},
+							
+							{
+								"88cce319-5b8e-f3f0-a8c9-48d8ef273b8b",
+								true,
+							},
+							
+							{
+								"f38f7ea6-2bfe-d599-8792-3088180c90e5",
+								true,
+							},
+						},
+						name = "Follow stack and line busters",
+						uuid = "6ef25136-ad19-4720-943c-8f4853a28883",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "caeec8a2-20de-8142-b63a-f8c14e761c9a",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							545,
+							471,
+						},
+						name = "Markers",
+						uuid = "88cce319-5b8e-f3f0-a8c9-48d8ef273b8b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer().pos\nreturn math.abs(p.x-150)<36 and math.abs(p.z-800)<36",
+						dequeueIfLuaFalse = true,
+						name = "Throne room",
+						uuid = "f38f7ea6-2bfe-d599-8792-3088180c90e5",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Jeuno] Shadow Lord - Echoes and Rage",
+			uuid = "d31e6066-59e8-fd23-b0c5-c8c3e7fab4a0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nlocal a=eventArgs\nlocal id=a.spellID\nif id==41900 then\n    s.stackCount=(s.stackCount or 5)-1\n    if s.stackCount==0 then s.erase(s.stack) s.stack=nil end\nelseif id==40808 then\n    if s.rageLines then for _,u in pairs(s.rageLines) do s.erase(u) end end\n    s.rageLines,s.rageTargets,s.rageAt=nil,nil,nil\nelseif id==41532 or id==40785 then\n    local q=s.kb\n    if q then\n        for i,v in ipairs(q) do\n            if v.id==a.entityID and math.abs(v.at-Now())<1000 then table.remove(q,i) break end\n        end\n    end\nelseif s.towers then\n    local t=s.towers\n    local idx=id==40792 and 1 or id==41110 and 2 or 3\n    if t[idx] then s.erase(t[idx].u) end\n    for _,target in ipairs(a.hitTargets or {}) do\n        if target==TensorCore.mGetPlayer().id then\n            for i=idx+1,3 do\n                if t[i] then s.erase(t[i].u) end\n            end\n            break\n        end\n    end\n    if idx==3 then s.towers=nil end\nend",
+						conditions = 
+						{
+							
+							{
+								"8308df57-6edc-c27d-9468-eb3eee7dbe94",
+								true,
+							},
+							
+							{
+								"7149c61f-6199-033c-a40a-23c61fbf70cd",
+								true,
+							},
+						},
+						name = "Remove completed assignments",
+						uuid = "2df7125e-a488-eee0-a6d7-c02264f217e4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "8308df57-6edc-c27d-9468-eb3eee7dbe94",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							41900,
+							40808,
+							41532,
+							40785,
+							40792,
+							41110,
+							41111,
+						},
+						uuid = "7149c61f-6199-033c-a40a-23c61fbf70cd",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Jeuno] Shadow Lord - Stack and soak cleanup",
+			uuid = "1dd49482-603a-cdc0-be6d-490889d7e18b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinJeuno\nif not s then return end\nif Now()-s.teraAt<3000 then s.text(2800,\"Tera Slash - raidwide\") end\ns.teraAt=nil",
+						conditions = 
+						{
+							
+							{
+								"5bc6fc7b-cc28-9120-84bb-9c56cb7402a1",
+								true,
+							},
+							
+							{
+								"c44752ec-2743-5c7e-aa34-b6c65bcd3766",
+								true,
+							},
+						},
+						name = "Warn before the transition hit",
+						uuid = "ee611d4e-bb2c-604a-8ed6-a08f78f1de37",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1248,
+						},
+						name = "Jeuno",
+						uuid = "5bc6fc7b-cc28-9120-84bb-9c56cb7402a1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.kaptinJeuno\nreturn s and s.teraAt and Now()>=s.teraAt",
+						dequeueIfLuaFalse = true,
+						name = "Transition ending",
+						uuid = "c44752ec-2743-5c7e-aa34-b6c65bcd3766",
+						version = 3,
+					},
+				},
+			},
+			name = "[Jeuno] Shadow Lord - Tera Slash",
+			throttleTime = 350,
+			uuid = "e5680a4d-0501-3fd6-bb04-8f0644d0bd07",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.kaptinJeuno\nif not s then return end\ns.release()\nfor u in pairs(s.owned) do s.erase(u) end\nroot.kaptinJeuno=nil",
+						conditions = 
+						{
+							
+							{
+								"0743f0d3-2c1e-d04e-b3c5-034328ce6c2d",
+								true,
+							},
+						},
+						name = "Restore AoE and clear Jeuno",
+						uuid = "b18a4880-a1a2-53ae-8a43-7b9f8bbc6762",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldData and eventArgs.oldData.kaptinJeuno~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Jeuno pull",
+						uuid = "0743f0d3-2c1e-d04e-b3c5-034328ce6c2d",
+						version = 3,
+					},
+				},
+			},
+			eventType = 9,
+			name = "[Jeuno] Wipe cleanup",
+			uuid = "aba3f681-9691-438f-8b42-59512aed40b6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.kaptinJeuno\nif not s then return end\ns.release()\nfor u in pairs(s.owned) do s.erase(u) end\nroot.kaptinJeuno=nil",
+						conditions = 
+						{
+							
+							{
+								"f554aa58-4ba0-2cf1-9b6e-0b4d5f3fa4da",
+								true,
+							},
+						},
+						name = "Release Jeuno state",
+						uuid = "e9227ac3-8bcb-89f9-a170-87d341f0bd4f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldMapID==1248",
+						dequeueIfLuaFalse = true,
+						name = "Leaving Jeuno",
+						uuid = "f554aa58-4ba0-2cf1-9b6e-0b4d5f3fa4da",
+						version = 3,
+					},
+				},
+			},
+			eventType = 11,
+			name = "[Jeuno] Exit cleanup",
+			uuid = "ca976f23-95a8-c387-ad85-a01579f1a7c6",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
