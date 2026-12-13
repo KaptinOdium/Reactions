@@ -1436,6 +1436,1662 @@ local tbl =
 			uuid = "24c49d4b-da78-c124-bc5e-68c5f93b1499",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal t=Now()\nif s then\n    for u,dt in pairs(s.owned) do if dt<t then s.owned[u]=nil end end\n    return\nend\ns={owned={},walls={},marks={},moving={},preview={}}\ndata.nierFloor=s\nlocal danger=TensorCore.getMoogleDrawer()\nlocal shade=TensorCore.getCachedDrawer(0x190080FF,0x220080FF,0x350080FF,0xAB309AFF,1)\nlocal green=TensorCore.getCachedDrawer(0x8000FF00,0x8000FF00,0x8000FF00,0xFF00FF00,2)\ns.orbs=shade\nlocal red=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\nfunction s.keep(u,ms)\n    if u then s.owned[u]=Now()+ms+500 end\n    return u\nend\nfunction s.erase(u)\n    if u and s.owned[u] then Argus.deleteTimedShape(u) s.owned[u]=nil end\nend\nfunction s.rect(ms,x,y,z,l,w,h,d)\n    return s.keep(danger:addTimedRect(ms,x,y,z,l,w,TensorCore.convertHeading(h),d,false,true),ms+d)\nend\nfunction s.circle(ms,x,y,z,r,d)\n    return s.keep(danger:addTimedCircle(ms,x,y,z,r,d,false,true),ms+d)\nend\nfunction s.goal(ms,x,y,z,r)\n    return s.keep(green:addTimedCircle(ms,x,y,z,r,0,false,true),ms)\nend\nfunction s.line(ms,x,y,z,a,b,c)\n    return s.keep(green:addTimedLine(ms,x,y,z,a,b,c,2,2,0),ms)\nend\nfunction s.pin(ms,x,y,z,delay)\n    local p=TensorCore.mGetPlayer().pos\n    local h=TensorCore.getHeadingToTarget(p,{x=x,y=y,z=z})\n    return s.keep(red:addTimedArrow(ms,x-7*math.sin(h),y,z-7*math.cos(h),h,4,1,3,3,delay or 0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY),ms+(delay or 0))\nend\nfunction s.strip(ms,x,y,z,l,w,h)\n    return s.keep(shade:addTimedRect(ms,x,y,z,l,w,h,0,false,true),ms)\nend\nfunction s.disk(ms,x,y,z,r) return s.circle(ms,x,y,z,r,0) end\nfunction s.moveStrip(u,ms,x,y,z,l,w,h)\n    if u and shade:updateTimedRect(u,ms,x,y,z,l,w,h,0,false,true) then return s.keep(u,ms) end\n    return s.strip(ms,x,y,z,l,w,h)\nend\nfunction s.moveDisk(u,ms,x,y,z,r)\n    if u and danger:updateTimedCircle(u,ms,x,y,z,r,0,false,true) then return s.keep(u,ms) end\n    return s.disk(ms,x,y,z,r)\nend\nfunction s.follow(ms,id,r)\n    return s.keep(danger:addTimedCircleOnEnt(ms,id,r,0,false,true),ms)\nend\nfunction s.beam(id)\n    return s.keep(danger:addTimedRectOnEnt(6600,id,70,4,nil,0,true,false,true),6600)\nend\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif b then\n    for _,id in ipairs({23552,23553,23555,23556}) do\n        if b[id]==nil then b[id]={label=\"Deploy Armaments visual\",source=\"KaptinTower966\"} end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"4a52228c-e57e-54f4-a5c6-4973511f9905",
+								true,
+							},
+						},
+						name = "Manage timed shapes",
+						uuid = "932b779b-ef97-e803-bb11-cb6a616fa321",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "4a52228c-e57e-54f4-a5c6-4973511f9905",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Tower - Floor Draws",
+			throttleTime = 750,
+			uuid = "152e0bdf-aa5e-b7d3-99ce-6dc87e4f98f2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal id=eventArgs.newTargetID\nif Argus.getEntityModel(id)~=12989 then return end\ns.chain={id=id,t=Now()}\nif not s.march or s.march.id~=id or math.abs(Now()-s.march.t)>1800 then s.march=nil end",
+						conditions = 
+						{
+							
+							{
+								"419f5845-4d8b-4d83-803c-feb80454c8af",
+								true,
+							},
+							
+							{
+								"887c6b1c-7ebc-7abb-9af8-b8233424f189",
+								true,
+							},
+						},
+						name = "Remember personal tether",
+						uuid = "92511e7d-c34f-f9fd-9c8a-5d29090e6aae",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "419f5845-4d8b-4d83-803c-feb80454c8af",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.newTetherID==149 and eventArgs.newTargetContentID==9950 and eventArgs.sourceEntityID==TensorCore.mGetPlayer().id",
+						dequeueIfLuaFalse = true,
+						name = "My chain 149",
+						uuid = "887c6b1c-7ebc-7abb-9af8-b8233424f189",
+						version = 3,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[NieR] Red Girl - My Chain",
+			uuid = "78f80fff-9ab4-84b4-873b-878996b746e3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal now=Now()\nlocal a=eventArgs\nlocal e=TensorCore.mGetEntity(a.entityID)\nif not e then return end\nif a.spellID==24614 then\n    local m=s.march\n    if not m or now>m.lock or m.seen[e.id] then return end\n    m.seen[e.id]=true\n    m.pylons[#m.pylons+1]={x=e.pos.x,z=e.pos.z}\nelse\n    if Argus.getEntityModel(e.id)~=12989 then return end\n    local east=a.spellID==24613\n    s.march={id=e.id,t=now,lock=now+math.floor(a.channelTimeMax*1000),seen={},pylons={},marked=s.marks,dx=east and 1 or 0,dz=east and 0 or -1}\nend",
+						conditions = 
+						{
+							
+							{
+								"b9dd38b3-8f32-9ecf-947e-23487529c6bf",
+								true,
+							},
+							
+							{
+								"081d6620-0378-0c82-97ba-0e6aa248e639",
+								true,
+							},
+						},
+						name = "Collect march and pylons",
+						uuid = "d27a1a75-a052-22a6-9a5a-8831f4a8dfe5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "b9dd38b3-8f32-9ecf-947e-23487529c6bf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							24612,
+							24613,
+							24614,
+						},
+						uuid = "081d6620-0378-0c82-97ba-0e6aa248e639",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[NieR] Red Girl - Chain Direction",
+			uuid = "ab600822-0f94-ad7a-ad41-025b61d9c205",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal id,m=eventArgs.entityID,eventArgs.markerID\nlocal e=TensorCore.mGetEntity(id)\nif not e or math.abs(e.pos.x-845)>27 or math.abs(e.pos.z+851)>27 then return end\nlocal ms=(m==218 or m==264) and 5200 or 10200\ns.marks[id]=Now()+ms\ns.follow(ms,id,m==218 and 3 or 5)",
+						conditions = 
+						{
+							
+							{
+								"0a685da7-52d7-8ac7-9fc9-9dc7b05112ad",
+								true,
+							},
+							
+							{
+								"63a89122-3f6c-38dc-896a-a33050d057a4",
+								true,
+							},
+						},
+						name = "Track marked splashes",
+						uuid = "2177bdda-4eed-102d-b343-280903e86737",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "0a685da7-52d7-8ac7-9fc9-9dc7b05112ad",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							218,
+							262,
+							263,
+							264,
+						},
+						name = "Shock or buster",
+						uuid = "63a89122-3f6c-38dc-896a-a33050d057a4",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[NieR] Red Girl - Shock and Busters",
+			uuid = "23ce5d50-1839-d7bf-af53-96251dffa9bc",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal m=s and s.march\nif not m or m.solved or m.tried or not m.lock or #m.pylons~=8 then return end\nm.tried=true\nlocal now,p=Now(),TensorCore.mGetPlayer()\nlocal dx,dz=m.dx,m.dz\nif not p or not p.pos or m.lock<=now or not dx or not dz or math.abs(dx*dx+dz*dz-1)>0.001 then return end\nlocal marks={}\nfor id,expiry in pairs(m.marked or {}) do\n    if id~=p.id and expiry>now then\n        local e=TensorCore.mGetEntity(id)\n        if e and e.pos then marks[#marks+1]=e.pos end\n    end\nend\nlocal abs,min,max=math.abs,math.min,math.max\nlocal bx,bz,best=nil,nil,math.huge\n-- Both ends inside the outer wall. The swept path must miss the central square.\nlocal function consider(x,z)\n    if abs(x+32*dx-845)>18 or abs(z+32*dz+851)>18 then return end\n    if abs((x-845)*dz-(z+851)*dx)<4 then return end\n    for _,a in ipairs(marks) do\n        if (x-a.x)^2+(z-a.z)^2<6^2 then return end\n    end\n    local clear,short=144,121\n    for _,a in ipairs(m.pylons) do\n        local u,v=a.x-x,a.z-z\n        local along,cross=u*dx+v*dz,(u*dz-v*dx)^2\n        -- Require clearance from 31 through 33y. Prefer clearance from 24y too.\n        clear=min(clear,cross+max(0,abs(along-32)-1)^2)\n        if clear<100 then return end\n        short=min(short,cross+max(0,24-along,along-32)^2)\n    end\n    local score=math.sqrt((x-p.pos.x)^2+(z-p.pos.z)^2)+(144-clear)*0.10+(121-short)*0.18\n    if short<100 then score=score+20 end\n    if score<best then bx,bz,best=x,z,score end\nend\nfor x=827,863 do\n    for z=-869,-833 do consider(x,z) end\nend\nif not bx then return end\nlocal ms,y=m.lock-now,-786.46\nlocal gx,gz=bx+32*dx,bz+32*dz\ns.pin(ms,bx,y,bz)\ns.line(ms+4000,bx,y,bz,gx,y,gz)\ns.goal(ms+4000,gx,y,gz,1)\nm.solved=true",
+						conditions = 
+						{
+							
+							{
+								"c9b1288b-8f93-3855-9754-7ddebdd588fd",
+								true,
+							},
+							
+							{
+								"d03d51bc-7cd0-d4c5-be1d-daaa06eb5ac6",
+								true,
+							},
+						},
+						name = "Mark setup, route and landing",
+						uuid = "d1ff56e5-0024-8e37-b9fe-b81ca28790c7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "c9b1288b-8f93-3855-9754-7ddebdd588fd",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.nierFloor\nlocal m=s and s.march\nlocal c=s and s.chain\nreturn m~=nil and c~=nil and m.id==c.id and math.abs(m.t-c.t)<1800 and not m.tried and #m.pylons==8 and Now()<m.lock",
+						dequeueIfLuaFalse = true,
+						name = "My march ready",
+						uuid = "d03d51bc-7cd0-d4c5-be1d-daaa06eb5ac6",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Red Girl - March Setup LJ",
+			throttleTime = 100,
+			uuid = "ae98e078-3375-3b0d-90a1-cd7bc2a1887b",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal a=eventArgs\nlocal i=a.a1\nif i==28 then\n    s.walls={}\n    return\nend\ns.walls[i]=(a.a2==1 and a.a3==2 and 9982) or (a.a2==64 and a.a3==128 and 9981) or nil",
+						conditions = 
+						{
+							
+							{
+								"3224e460-a7e8-0224-864e-5cfff486e2b5",
+								true,
+							},
+							
+							{
+								"3777feed-e063-c29b-a130-0912cdfe9417",
+								true,
+							},
+						},
+						name = "Remember wall colors",
+						uuid = "26c9e151-4d17-0df9-bb30-25efbdcf60cf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "3224e460-a7e8-0224-864e-5cfff486e2b5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.a1>=28 and eventArgs.a1<=56",
+						dequeueIfLuaFalse = true,
+						name = "Barrier flags",
+						uuid = "3777feed-e063-c29b-a130-0912cdfe9417",
+						version = 3,
+					},
+				},
+			},
+			eventType = 14,
+			name = "[NieR] Red Girl - Active Barriers",
+			uuid = "9f367af8-dedc-ba86-8a04-278a02b196f8",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal a=eventArgs\nlocal e=TensorCore.mGetEntity(a.entityID)\nif not e then return end\nlocal p=e.pos\nlocal x,z=p.x,p.z\nlocal vertical=math.abs(z+851)>23.5\nlocal off=vertical and x-845 or z+851\nlocal k=math.floor((math.abs(off)-1)/6)\nif k<0 or k>3 then return end\nlocal idx=(vertical and 37 or 29)+(off<0 and 3-k or 4+k)\nlocal stop=s.walls[idx]==a.entityContentID\nlocal h=vertical and (z< -851 and 0 or math.pi) or (x<845 and math.pi/2 or -math.pi/2)\ns.lances=s.lances or {}\ns.erase(s.lances[e.id])\ns.lances[e.id]=s.rect(8250,x,-786.5,z,stop and 24 or 50,6,h,0)",
+						conditions = 
+						{
+							
+							{
+								"031ace87-7a72-6c79-b990-e66ee04a96a9",
+								true,
+							},
+							
+							{
+								"2a224eec-5e6e-67f9-9915-19b8363f2e60",
+								true,
+							},
+						},
+						name = "Stop matching lances at cover",
+						uuid = "74006bca-97d0-ebad-b7d5-49b0b69ce319",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "031ace87-7a72-6c79-b990-e66ee04a96a9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs\nreturn a.isVisible and (a.entityContentID==9981 or a.entityContentID==9982)",
+						dequeueIfLuaFalse = true,
+						name = "Visible lances",
+						uuid = "2a224eec-5e6e-67f9-9915-19b8363f2e60",
+						version = 3,
+					},
+				},
+			},
+			eventType = 22,
+			name = "[NieR] Red Girl - Point Lanes",
+			uuid = "c342556c-d759-82a5-a629-2c48c18fdc71",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal id=eventArgs.entityID\nif s and s.lances then s.erase(s.lances[id]) s.lances[id]=nil end",
+						conditions = 
+						{
+							
+							{
+								"47028753-b4fe-1b8a-93bd-021c4e504125",
+								true,
+							},
+							
+							{
+								"0422d06f-e3e6-6db3-b53a-54ff7bb972c5",
+								true,
+							},
+						},
+						name = "Release fired lane",
+						uuid = "7c212a0f-b77e-4c7d-8d56-398530b84855",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "47028753-b4fe-1b8a-93bd-021c4e504125",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							24607,
+							24608,
+							24609,
+							24610,
+						},
+						uuid = "0422d06f-e3e6-6db3-b53a-54ff7bb972c5",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[NieR] Red Girl - Clear Point",
+			uuid = "9e468e98-bb9a-2e9e-8b8d-4c6b5a992222",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal now=Now()\nlocal a=eventArgs\nlocal m=s.meteor\nif not m or now>m.t+1500 then m={t=now} s.meteor=m end\nm[#m+1]={x=a.x-845,z=a.z+851,color=a.aoeID==24588 and 9981 or 9982}",
+						conditions = 
+						{
+							
+							{
+								"7aa0b122-2f73-860f-8653-ea89cd8372db",
+								true,
+							},
+							
+							{
+								"ad1445ce-edad-64fb-98e9-1d843efc0b8d",
+								true,
+							},
+						},
+						name = "Read meteor centers",
+						uuid = "2fa7b3af-7c58-23cb-add6-a910a7148b2a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "7aa0b122-2f73-860f-8653-ea89cd8372db",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==24588 or id==24589",
+						dequeueIfLuaFalse = true,
+						name = "AOE IDs",
+						uuid = "ad1445ce-edad-64fb-98e9-1d843efc0b8d",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[NieR] Red Girl - Meteor Colors",
+			uuid = "686eb0d9-a95c-c67a-9dca-236eedee320d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal m=s and s.meteor\nif not m then return end\nlocal left=m.t+12950-Now()\nif left>4800 then return end\ns.meteor=nil\nif left<200 then return end\nif #m==1 and (math.abs(m[1].x)>1 or math.abs(m[1].z)>1) then return end\nlocal panels={}\nfor i,col in pairs(s.walls) do\n    local x,z,v\n    if i<=44 then\n        local k=i-29\n        local d=(k%8<4 and -13 or 13)+(k%4-1.5)*6\n        v=k<8\n        x,z=v and 0 or d,v and d or 0\n    else\n        local k=i-45\n        local d=(k%3-1)*6-1\n        if k<3 then x,z=d,-9 elseif k<6 then x,z=9,d elseif k<9 then x,z=-d,9 else x,z=-9,-d end\n        v=k%6>=3\n    end\n    panels[#panels+1]={x=x,z=z,v=v,color=col}\nend\nlocal function sheltered(x,z)\n    for _,a in ipairs(m) do\n        local ok=false\n        for _,w in ipairs(panels) do\n            local normal=w.v and x-w.x or z-w.z\n            local along=w.v and z-w.z or x-w.x\n            if math.abs(normal)<2 and math.abs(along)<4 then return false end\n            if w.color==a.color then\n                local an=w.v and a.x-w.x or a.z-w.z\n                local at=w.v and a.z-w.z or a.x-w.x\n                if an*normal<0 and math.abs((along*an-at*normal)/(an-normal))<2.35 then ok=true end\n            end\n        end\n        if not ok then return false end\n    end\n    return true\nend\nlocal a=TensorCore.mGetPlayer().pos\nlocal best,bx,bz\nlocal step=#m==1 and 1 or 0.5\nfor x=-18,18,step do\n    for z=-18,18,step do\n        if (#m==1 or (math.max(math.abs(x),math.abs(z))>=4 and math.min(math.abs(x),math.abs(z))>=2.5)) and sheltered(x,z) then\n            local d=(a.x-845-x)^2+(a.z+851-z)^2\n            if not best or d<best then best,bx,bz=d,x,z end\n        end\n    end\nend\nif best then s.pin(left,845+bx,-786.46,-851+bz) end",
+						conditions = 
+						{
+							
+							{
+								"c2c268db-edc0-b83f-b354-185584d40ed1",
+								true,
+							},
+							
+							{
+								"5b2d26fd-7dbf-84e6-b23f-fd81f5847597",
+								true,
+							},
+						},
+						name = "Find cover after walls break",
+						uuid = "d6c3e8c1-7ab7-a8ce-90a0-73963e5c852a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "c2c268db-edc0-b83f-b354-185584d40ed1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.nierFloor\nreturn s~=nil and s.meteor~=nil and Now()-s.meteor.t>=8150",
+						dequeueIfLuaFalse = true,
+						name = "Shelter window",
+						uuid = "5b2d26fd-7dbf-84e6-b23f-fd81f5847597",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Red Girl - Meteor Shelter LJ",
+			throttleTime = 120,
+			uuid = "0a8ac742-bef1-a1ad-8316-1d211a30f950",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal id=eventArgs.entityID\nlocal m=Argus.getEntityModel(id)\nif m~=12686 and m~=12687 then return end\nlocal t=Now()\nif not s.notes or t-s.notes.start>20000 then s.notes={start=t,drops={},rays={}} end\nlocal d=s.notes.drops\nd[id]=d[id] or {ew=m==12686}",
+						conditions = 
+						{
+							
+							{
+								"2b045a3b-eaeb-6df4-94df-22cf92b648ca",
+								true,
+							},
+							
+							{
+								"c04faf86-405b-cb3e-9f62-5396e75c8f58",
+								true,
+							},
+						},
+						name = "Capture directional puddle",
+						uuid = "5a6bfb49-512e-e647-84ec-532b09f198f5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "2b045a3b-eaeb-6df4-94df-22cf92b648ca",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 108,
+						name = "Tracker 108",
+						uuid = "c04faf86-405b-cb3e-9f62-5396e75c8f58",
+						version = 3,
+					},
+				},
+			},
+			eventType = 5,
+			name = "[NieR] Lighter Note - Drop Axis",
+			uuid = "d0f70497-9308-222f-816d-7c5537d6cad2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal n=s and s.notes\nif not n then return end\nlocal now=Now()\nfor id,d in pairs(n.drops) do\n    local e=TensorCore.mGetEntity(id)\n    local p=e and e.pos\n    local ms=n.start+8600-now\n    if ms<=0 then\n        s.erase(d.lane) s.erase(d.dot) n.drops[id]=nil\n    elseif p and math.abs(p.x+700)<27 and math.abs(p.z+700)<27 and (not d.x or (p.x-d.x)^2+(p.z-d.z)^2>0.01) then\n        d.x,d.z=p.x,p.z\n        local x,z,h=d.ew and -725 or p.x,d.ew and p.z or -725,d.ew and math.pi/2 or 0\n        d.lane=s.moveStrip(d.lane,ms,x,600,z,50,12,h)\n        d.dot=s.moveDisk(d.dot,ms,p.x,600,p.z,6)\n    end\nend\nfor i=#n.rays,1,-1 do\n    local r=n.rays[i]\n    if now>r.untilAt then s.erase(r.lane) s.erase(r.dot) table.remove(n.rays,i) end\nend\nif not next(n.drops) and #n.rays==0 then s.notes=nil end",
+						conditions = 
+						{
+							
+							{
+								"a6a0524d-66a7-8efa-b3b5-90332da4997c",
+								true,
+							},
+							
+							{
+								"1edb3ae6-dc05-9ce5-8474-f99bd2b4e47d",
+								true,
+							},
+						},
+						name = "Follow drops until lock",
+						uuid = "ad9d3ff6-ce89-81a4-8615-434d97d41d74",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "a6a0524d-66a7-8efa-b3b5-90332da4997c",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return data.nierFloor~=nil and data.nierFloor.notes~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Notes active",
+						uuid = "1edb3ae6-dc05-9ce5-8474-f99bd2b4e47d",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Lighter Note - Moving Lanes",
+			throttleTime = 80,
+			uuid = "9a3c71bc-ae90-73e3-af6c-83b157c5b4a9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal n=s and s.notes\nif not n then return end\nlocal a=eventArgs\nlocal e=TensorCore.mGetEntity(a.entityID)\nlocal x,z=a.castPosX,a.castPosZ\nif not x or not z or math.abs(x+700)>29 or math.abs(z+700)>29 then\n    if not e then return end\n    x,z=e.pos.x,e.pos.z\nend\nlocal function advance(dx,dz)\n    local u,v=x+6*dx,z+6*dz\n    if math.abs(u+700)>27.05 or math.abs(v+700)>27.05 then return end\n    local r={x=u,z=v,dx=dx,dz=dz,untilAt=Now()+1450}\n    r.dot=s.disk(1450,u,600,v,6)\n    local length=25-(u+700)*dx-(v+700)*dz\n    if length>1 then\n        local h=dx==1 and math.pi/2 or dx==-1 and 3*math.pi/2 or dz==1 and 0 or math.pi\n        r.lane=s.strip(1450,u,600,v,length,12,h)\n    end\n    n.rays[#n.rays+1]=r\nend\nif a.spellID==23513 then\n    local best,bid=25\n    for id,d in pairs(n.drops) do\n        if d.x then\n            local dist=(x-d.x)^2+(z-d.z)^2\n            if dist<best then best,bid=dist,id end\n        end\n    end\n    if not bid then return end\n    local d=n.drops[bid]\n    s.erase(d.lane) s.erase(d.dot) n.drops[bid]=nil\n    if d.ew then advance(1,0) advance(-1,0) else advance(0,1) advance(0,-1) end\nelse\n    local best,bi=4\n    for i,r in ipairs(n.rays) do\n        local dist=(x-r.x)^2+(z-r.z)^2\n        if dist<best and math.sin(a.heading)*r.dx+math.cos(a.heading)*r.dz>0.9 then best,bi=dist,i end\n    end\n    if bi then\n        local r=table.remove(n.rays,bi)\n        s.erase(r.lane) s.erase(r.dot) advance(r.dx,r.dz)\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"bedc23ca-cde7-381e-b8e5-1f91c4230424",
+								true,
+							},
+							
+							{
+								"c32fd9f3-7e30-95ea-9340-281cba3f8596",
+								true,
+							},
+						},
+						name = "Advance both directions on hit",
+						uuid = "ab714f45-2760-9828-9980-d72169e7514a",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "bedc23ca-cde7-381e-b8e5-1f91c4230424",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							23513,
+							23514,
+						},
+						uuid = "c32fd9f3-7e30-95ea-9340-281cba3f8596",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[NieR] Lighter Note - Next Blasts",
+			uuid = "a8f36938-3c85-d25c-9071-c4b1a944eea7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nif not p then return end\nlocal id=eventArgs.entityContentID\nif id==2011497 then\n    -- Five successive lanes can be queued. Only show imminent beams.\n    s.rect(3200,p.x,600,p.z,50,10,0,5000)\nelseif id==2011501 and eventArgs.a2==1 then\n    s.circle(4050,p.x,600,p.z,7,0)\nelse\n    local cast,uuid\n    if id==2011500 then\n        local h=p.h-math.pi/2\n        cast=23522\n        uuid=s.rect(8300,p.x-40*math.sin(h),600,p.z-40*math.cos(h),80,30,h,0)\n    else\n        cast=23540\n        uuid=s.rect(5300,p.x,600,p.z,70,14,p.h,0)\n    end\n    s.preview=s.preview or {}\n    local list=s.preview[cast] or {}\n    list[#list+1]=uuid\n    s.preview[cast]=list\nend",
+						conditions = 
+						{
+							
+							{
+								"fa2b081d-d907-90db-ba44-3c9fa258dbec",
+								true,
+							},
+							
+							{
+								"461fb099-b48c-50e0-9808-46fd613add5d",
+								true,
+							},
+						},
+						name = "Preview beams, pillars and towers",
+						uuid = "9a3737f3-b109-de33-8092-c78acbcd01e2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "fa2b081d-d907-90db-ba44-3c9fa258dbec",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs\nlocal id=a.entityContentID\nreturn ((id==2011497 or id==2011500 or id==2011501) and a.a2==1 and a.a3==2) or (id==2011501 and a.a2==64 and a.a3==128)",
+						dequeueIfLuaFalse = true,
+						name = "Early objects",
+						uuid = "461fb099-b48c-50e0-9808-46fd613add5d",
+						version = 3,
+					},
+				},
+			},
+			eventType = 19,
+			name = "[NieR] Final - Beam and Structure Cues",
+			uuid = "238c4953-14c9-32ae-abf0-cb41493ffa57",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal z=-720+10*(eventArgs.a1-8)\nlocal uuid=s.rect(8300,-675,600,z,50,10,-math.pi/2,0)\ns.preview=s.preview or {}\nlocal list=s.preview[23525] or {}\nlist[#list+1]=uuid\ns.preview[23525]=list",
+						conditions = 
+						{
+							
+							{
+								"c6563ec5-fd55-0e93-bcde-d2c6d5082395",
+								true,
+							},
+							
+							{
+								"22e51d6d-5634-a946-a131-da719d33ce27",
+								true,
+							},
+						},
+						name = "Show incoming train lanes",
+						uuid = "aeea10a5-b3f4-309b-81b6-ef4ce1ca5aa7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "c6563ec5-fd55-0e93-bcde-d2c6d5082395",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a=eventArgs\nreturn a.a1>=8 and a.a1<=12 and a.a2==16 and a.a3==32",
+						dequeueIfLuaFalse = true,
+						name = "Red signals",
+						uuid = "22e51d6d-5634-a946-a131-da719d33ce27",
+						version = 3,
+					},
+				},
+			},
+			eventType = 14,
+			name = "[NieR] Final - Train Signals",
+			uuid = "42255313-bb13-884a-8feb-a45e4d5b43f0",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal k=eventArgs.aoeID\nlocal list=s and s.preview[k]\nif list then\n    for _,u in ipairs(list) do s.erase(u) end\n    s.preview[k]=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"7771417c-6f6c-4510-aed7-1ff9b05b843b",
+								true,
+							},
+							
+							{
+								"1ed8c81f-96e7-7920-a19f-1d2473b7b96c",
+								true,
+							},
+						},
+						name = "Hand off to actual casts",
+						uuid = "e8dc1fc2-0cc4-2ef9-977e-eaf2482e8c7c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "7771417c-6f6c-4510-aed7-1ff9b05b843b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==23522 or id==23525 or id==23540",
+						dequeueIfLuaFalse = true,
+						name = "AOE IDs",
+						uuid = "1ed8c81f-96e7-7920-a19f-1d2473b7b96c",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[NieR] Final - Clear Previews",
+			uuid = "9e9bae9d-eeb6-c64d-ba81-969df4f339b2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal now=Now()\nlocal f=s.pillar\nlocal a=eventArgs\nif not f or now-f.t>8000 then s.pillar={x=a.x,z=a.z,t=now} return end\nlocal dx,dz=a.x-f.x,a.z-f.z\nlocal d=math.sqrt(dx*dx+dz*dz)\nif d<50.5 or d>51.4 then return end\nlocal k=(d-35)/(2*d)\nlocal x,z=f.x+dx*k,f.z+dz*k\nlocal u,v=a.x-dx*k,a.z-dz*k\nlocal left=f.t+6450-now\nif left<100 then return end\ns.pin(left,x,600.04,z)\ns.line(left,x,600.04,z,u,600.04,v)\ns.goal(left,u,600.04,v,0.65)\ns.second={x=u,z=v,t=now+6460}",
+						conditions = 
+						{
+							
+							{
+								"2e95fdf9-9124-20f3-94f5-491af9ebf5ae",
+								true,
+							},
+							
+							{
+								"3bb45a28-7adb-c591-8c40-fdf104c71815",
+								true,
+							},
+						},
+						name = "Line up double knockback",
+						uuid = "e33a7664-52bf-185c-910e-a1e994c56bb5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "2e95fdf9-9124-20f3-94f5-491af9ebf5ae",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==23538",
+						dequeueIfLuaFalse = true,
+						name = "AOE IDs",
+						uuid = "3bb45a28-7adb-c591-8c40-fdf104c71815",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[NieR] Final - Pillar Impact LJ",
+			uuid = "c13988b5-3d87-f389-b309-7de4186477eb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal b=s and s.second\nif not b then return end\ns.second=nil\nif b.t>Now() then s.pin(b.t-Now(),b.x,600.04,b.z) end",
+						conditions = 
+						{
+							
+							{
+								"5d652f5f-4198-54bb-844b-6d453e40ba3e",
+								true,
+							},
+							
+							{
+								"eba6db43-f84a-6fe0-bb5b-4f29a290f9a8",
+								true,
+							},
+						},
+						name = "Mark second knockback setup",
+						uuid = "5d9ec162-90f3-fcb5-886b-1684d14191fe",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "5d652f5f-4198-54bb-844b-6d453e40ba3e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							23538,
+						},
+						uuid = "eba6db43-f84a-6fe0-bb5b-4f29a290f9a8",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[NieR] Final - Second Pillar LJ",
+			uuid = "2c6bdeda-7622-58a1-8fff-01f9e35c5cf6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal now=Now()\nlocal a=eventArgs\nlocal dx,dz=math.sin(a.heading),math.cos(a.heading)\nif a.aoeID==24240 then\n    if not s.blocks or now-s.blocks.t>1500 then s.blocks={t=now} end\n    local b=s.blocks\n    b[#b+1]={x=a.x+dx*4,z=a.z+dz*4}\n    return\nend\nlocal b=s.blocks\nif not b or now-b.t>29000 or now-b.t<3700 then return end\nlocal p=TensorCore.mGetPlayer().pos\nlocal best,bx,bz,bq\nfor _,q in ipairs(b) do\n    for d=7,53 do\n        local x,z=q.x-dx*d,q.z-dz*d\n        if math.abs(x+800)<28 and math.abs(z+724.406)<28 then\n            local ok=true\n            for _,r in ipairs(b) do\n                if math.abs(x-r.x)<5 and math.abs(z-r.z)<5 then ok=false break end\n            end\n            local score=(x-p.x)^2+(z-p.z)^2\n            if ok and (not best or score<best) then bx,bz,best,bq=x,z,score,q end\n        end\n    end\nend\nif bx then\n    s.pin(7950,bx,-799.96,bz)\n    s.line(7950,bx,-799.96,bz,bq.x-dx*4,-799.96,bq.z-dz*4)\nend",
+						conditions = 
+						{
+							
+							{
+								"a6b77f3e-828e-9b9f-a8e8-4696f730a706",
+								true,
+							},
+							
+							{
+								"73333ec6-8d89-fcdd-a847-837b6e7e595f",
+								true,
+							},
+						},
+						name = "Line up with current blocks",
+						uuid = "7eba1620-2dca-a25d-a313-9eeacdd61b91",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "a6b77f3e-828e-9b9f-a8e8-4696f730a706",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==24240 or id==24241",
+						dequeueIfLuaFalse = true,
+						name = "AOE IDs",
+						uuid = "73333ec6-8d89-fcdd-a847-837b6e7e595f",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[NieR] Knave - Lunge LJ",
+			uuid = "9313767f-4520-dae6-9e86-ac067c4ea480",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal a=eventArgs\nlocal p=TensorCore.mGetPlayer().pos\nlocal t=Now()\nlocal dx,dz=math.sin(a.heading),math.cos(a.heading)\nlocal bx,bz,best\nif a.aoeID==23654 then\n    local rows={}\n    for id,e in pairs(TensorCore.entityList(\"contentid=9993\")) do\n        local x,z=e.pos.x+800,e.pos.z+950.672\n        if math.abs(x*dz-z*dx)<1 and Argus.getEntityModel(id)==12711 then rows[#rows+1]=x*dx+z*dz end\n    end\n    if #rows~=11 then return end\n    table.sort(rows)\n    for i=2,#rows do\n        if math.abs(rows[i]-rows[i-1]-12)<0.4 then\n            local mid=(rows[i]+rows[i-1])/2\n            local side=(p.x+800)*dz-(p.z+950.672)*dx>0 and 17 or -17\n            bx,bz=-800+mid*dx+side*dz,-950.672+mid*dz-side*dx\n        end\n    end\n    if bx then s.pin(9250,bx,-802.52,bz) end\n    return\nend\nif a.aoeID==21939 then\n    local x,z=a.x+dx*26.5,a.z+dz*26.5\n    local vx,vz=-800-x,-950.672-z\n    local len=math.sqrt(vx*vx+vz*vz)\n    if len<7 then return end\n    local side=(p.x+800)*dx+(p.z+950.672)*dz>0 and 13 or -13\n    s.pin(8920,-800+vx*20/len+dx*side,-802.52,-950.672+vz*20/len+dz*side)\n    return\nend\nlocal f=s.sweep\nif not f or t-f.t>1200 then\n    s.sweep={t=t,x=a.x,z=a.z,dx=dx,dz=dz,id=a.entityID}\n    return\nend\nif f.id==a.entityID or f.done then return end\nf.done=true\nfor i=-18,18,3 do\n    for j=-18,18,3 do\n        local x,z=-800+i,-950.672+j\n        if math.abs((x-a.x)*dz-(z-a.z)*dx)>15 and math.abs((x-f.x)*f.dz-(z-f.z)*f.dx)>15 then\n            local d=(x-p.x)^2+(z-p.z)^2\n            if not best or d<best then best,bx,bz=d,x,z end\n        end\n    end\nend\nif bx then s.pin(math.floor(a.duration*1000),bx,-802.52,bz) end",
+						conditions = 
+						{
+							
+							{
+								"b83e38f9-ca64-1ab6-8526-2e216402ea79",
+								true,
+							},
+							
+							{
+								"61888534-8c43-7015-b5ba-09cb09212cbd",
+								true,
+							},
+						},
+						name = "Sweep, lance gap and charge",
+						uuid = "b2c8f6de-d422-c3e0-8510-6ba4285047a3",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "b83e38f9-ca64-1ab6-8526-2e216402ea79",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==23654 or id==21939 or id==23660 or id==23661 or id==23662 or id==23663",
+						dequeueIfLuaFalse = true,
+						name = "AOE IDs",
+						uuid = "61888534-8c43-7015-b5ba-09cb09212cbd",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[NieR] Twins - Safe Side LJ",
+			uuid = "8129dda3-5ff8-eb37-a532-d9690c3c8be9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal a=eventArgs\ns.pin(4550,a.x-3*math.sin(a.heading),-799.96,a.z-3*math.cos(a.heading),7300)",
+						conditions = 
+						{
+							
+							{
+								"8e174137-4729-b486-a5b1-f5b27f897451",
+								true,
+							},
+							
+							{
+								"b188fcb6-8c6b-a3fb-adcf-d653c7fa2dd5",
+								true,
+							},
+						},
+						name = "Stagger blade dodges",
+						uuid = "f1b905d8-c694-f948-954f-9a34c426dab2",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "8e174137-4729-b486-a5b1-f5b27f897451",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.aoeID\nreturn id==23550",
+						dequeueIfLuaFalse = true,
+						name = "AOE IDs",
+						uuid = "b188fcb6-8c6b-a3fb-adcf-d653c7fa2dd5",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[NieR] Flight Units - Lightfast LJ",
+			uuid = "fabd65f0-eaf7-3c04-9b86-7c0a2e32059c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nlocal id=eventArgs.primaryEntityID\nif s and Argus.getEntityModel(id)==12697 then s.beam(id) end",
+						conditions = 
+						{
+							
+							{
+								"10d3f54a-c4c1-30e7-ae48-bb1a56893136",
+								true,
+							},
+							
+							{
+								"3b6bd421-db2c-deb6-bb88-b52078da171d",
+								true,
+							},
+						},
+						name = "Track live laser facing",
+						uuid = "a2237091-0c05-283f-92d2-6dbb3063cbb9",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "10d3f54a-c4c1-30e7-ae48-bb1a56893136",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventIntValue = 787,
+						name = "Laser 787",
+						uuid = "3b6bd421-db2c-deb6-bb88-b52078da171d",
+						version = 3,
+					},
+				},
+			},
+			eventType = 27,
+			name = "[NieR] Serial Models - Laser Lines",
+			uuid = "bb090e3c-602d-e75e-b57a-1966831936a1",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierFloor\nif not s then return end\nlocal a=eventArgs\nlocal id=a.entityID\ns.erase(s.moving[id])\ns.moving[id]=nil\nif not a.isVisible then return end\nlocal m=Argus.getEntityModel(id)\nif m==12710 then s.moving[id]=s.follow(20500,id,3)\nelseif m==12695 or m==12690 then\n    local life=m==12695 and 28000 or 16500\n    s.moving[id]=s.keep(s.orbs:addTimedRectOnEnt(life,id,6,0.65,nil,0,true,false,true),life)\nend",
+						conditions = 
+						{
+							
+							{
+								"38cff931-5a76-2557-ae4e-a29276f095ef",
+								true,
+							},
+							
+							{
+								"57bab267-fea9-a6ae-8ff7-284d3929a69b",
+								true,
+							},
+						},
+						name = "Track discs and energy",
+						uuid = "207ee975-51a4-95af-8910-4b86c1583110",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "38cff931-5a76-2557-ae4e-a29276f095ef",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.entityContentID\nreturn id==9992 or id==9664 or id==9951",
+						dequeueIfLuaFalse = true,
+						name = "Discs or energy",
+						uuid = "57bab267-fea9-a6ae-8ff7-284d3929a69b",
+						version = 3,
+					},
+				},
+			},
+			eventType = 22,
+			name = "[NieR] Tower - Moving Hazards",
+			uuid = "da06c924-09a6-44ac-bef7-67421c18b605",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.nierFloor\nif s then\n    for u in pairs(s.owned) do s.erase(u) end\n    root.nierFloor=nil\nend\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif b then\n    for _,id in ipairs({23552,23553,23555,23556}) do\n        if type(b[id])==\"table\" and b[id].source==\"KaptinTower966\" then b[id]=nil end\n    end\nend",
+						name = "Release owned handles",
+						uuid = "0047bbc5-740f-b572-9ff1-5fb9c5ce3faf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			eventType = 9,
+			name = "[NieR] Tower - Clear on Wipe",
+			uuid = "1e8dc414-3347-1932-83f7-46e5d5d68279",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.nierFloor\nif s then\n    for u in pairs(s.owned) do s.erase(u) end\n    root.nierFloor=nil\nend\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif b then\n    for _,id in ipairs({23552,23553,23555,23556}) do\n        if type(b[id])==\"table\" and b[id].source==\"KaptinTower966\" then b[id]=nil end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"b953dd6e-2ac8-2ad3-94f6-2ff328b9cb5d",
+								true,
+							},
+						},
+						name = "Restore visual filters",
+						uuid = "a1d08290-ac65-1e90-9dd9-d03bf389c1a8",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldMapID==966",
+						dequeueIfLuaFalse = true,
+						name = "Leaving Tower",
+						uuid = "b953dd6e-2ac8-2ad3-94f6-2ff328b9cb5d",
+						version = 3,
+					},
+				},
+			},
+			eventType = 11,
+			name = "[NieR] Tower - Restore on Exit",
+			uuid = "a659f28c-31ff-7d9e-8d3a-fbc98a59b3b1",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
