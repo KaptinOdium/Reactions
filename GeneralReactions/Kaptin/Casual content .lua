@@ -3092,6 +3092,241 @@ local tbl =
 			uuid = "a659f28c-31ff-7d9e-8d3a-fbc98a59b3b1",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal a=eventArgs\nlocal now=Now()\nlocal s=data.kaptinAntlion\nif not s or now>s.last+8000 then\n    s={seen={}}\n    data.kaptinAntlion=s\n    function s.show(q,first,ms)\n        if q.u then Argus.deleteTimedShape(q.u) q.u=nil end\n        if ms<=0 then return end\n        local d\n        if first then\n            d=TensorCore.getCachedDrawer(0x410000FF,0x510000FF,0x670000FF,0xFF3838FF,2)\n        else\n            d=TensorCore.getCachedDrawer(0x190099FF,0x230099FF,0x2F0099FF,0xBF0099FF,1)\n        end\n        q.u=d:addTimedRect(ms,q.x,q.y,q.z,q.len,8,q.h,0,false,true)\n    end\nend\ns.last=now\nif s.seen[a.entityID] then return end\ns.seen[a.entityID]=true\n-- A type 8 ground charge reports the end of the lane.\nlocal h=TensorCore.convertHeading(a.heading)\nlocal len=a.aoeLength\nlocal q={x=a.x-len*math.sin(h),y=a.y,z=a.z-len*math.cos(h),\n    tx=a.x,tz=a.z,h=h,len=len,untilAt=now+6500}\ns[#s+1]=q\ns.show(q,#s==1,6500)",
+						conditions = 
+						{
+							
+							{
+								"04171b59-e814-2e29-818f-b00790e52626",
+								true,
+							},
+							
+							{
+								"49e91735-e714-2402-b37d-7a059561e6b2",
+								true,
+							},
+						},
+						name = "Trace charge to endpoint",
+						uuid = "05870ffe-4fc8-11a6-a917-df2c4a13e861",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "04171b59-e814-2e29-818f-b00790e52626",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.aoeID==35871 and eventArgs.contentID==12484",
+						dequeueIfLuaFalse = true,
+						name = "March preview",
+						uuid = "49e91735-e714-2402-b37d-7a059561e6b2",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Lunar] Antlion - March Lanes",
+			uuid = "9d7d140d-6b2f-f98e-b6c0-e57114fa44c2",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinAntlion\nif not s or not s[1] then return end\nlocal a=eventArgs\nlocal now=Now()\nlocal n=0\nfor i,q in ipairs(s) do\n    if q.untilAt<=now then n=i\n    elseif a.castPosX and a.castPosZ then\n        if (q.tx-a.castPosX)^2+(q.tz-a.castPosZ)^2<1 then n=i break end\n    else\n        if q.untilAt-now<1450 then n=i end\n        break\n    end\nend\nif n==0 then return end\nfor i=1,n do\n    local q=table.remove(s,1)\n    if q.u then Argus.deleteTimedShape(q.u) end\nend\nif s[1] then s.show(s[1],true,s[1].untilAt-now)\nelse data.kaptinAntlion=nil end",
+						conditions = 
+						{
+							
+							{
+								"7f7c6b3f-8fa7-8f2a-81b6-11a4aaba1488",
+								true,
+							},
+							
+							{
+								"65695844-1e84-c5ac-9591-0f4c273f7ce8",
+								true,
+							},
+						},
+						name = "Clear hit and highlight next",
+						uuid = "7a88c958-b0fc-6fe8-ace7-1209295ae2cb",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1164,
+						},
+						name = "Lunar Subterrane",
+						uuid = "7f7c6b3f-8fa7-8f2a-81b6-11a4aaba1488",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "March hit",
+						spellIDList = 
+						{
+							34817,
+						},
+						uuid = "65695844-1e84-c5ac-9591-0f4c273f7ce8",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Lunar] Antlion - Next Charge",
+			uuid = "058099a9-398c-053a-b64c-828b45ec9b1d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=eventArgs.oldData.kaptinAntlion\nif s then\n    for _,q in ipairs(s) do\n        if q.u then Argus.deleteTimedShape(q.u) end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"f4549e22-dea9-b008-88f1-a36062ec81ab",
+								true,
+							},
+						},
+						name = "Clear charge lanes",
+						uuid = "39ca52cc-42be-f35c-ac46-b1221517f12b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldData.kaptinAntlion~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Pending charges",
+						uuid = "f4549e22-dea9-b008-88f1-a36062ec81ab",
+						version = 3,
+					},
+				},
+			},
+			eventType = 9,
+			name = "[Lunar] Antlion - Wipe Cleanup",
+			uuid = "5cae2ce1-7557-4fa2-aa73-6a16af578ce7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinAntlion\nif s then\n    for _,q in ipairs(s) do\n        if q.u then Argus.deleteTimedShape(q.u) end\n    end\n    data.kaptinAntlion=nil\nend",
+						conditions = 
+						{
+							
+							{
+								"0dfebaa5-5c4a-a72c-ac16-60efa11bfdc7",
+								true,
+							},
+						},
+						name = "Release remaining lanes",
+						uuid = "93c005a8-5aa9-eadc-b64a-3be1b121dee0",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.oldMapID==1164",
+						dequeueIfLuaFalse = true,
+						name = "Leaving Lunar",
+						uuid = "0dfebaa5-5c4a-a72c-ac16-60efa11bfdc7",
+						version = 3,
+					},
+				},
+			},
+			eventType = 11,
+			name = "[Lunar] Antlion - Exit Cleanup",
+			uuid = "55df46b7-88a8-a7d7-a334-d3f88ab60244",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
