@@ -989,6 +989,453 @@ local tbl =
 			uuid = "09b1f089-e74d-6e90-a54f-ad52527e4d58",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal a=eventArgs\nlocal id=a.entityID\nlocal model=Argus.getEntityModel(id)\nif model~=12708 and model~=12709 then return end\nlocal now=Now()\nlocal s=data.nierTwins\nif not s or now>s.untilAt or (id~=s.h and id~=s.g) then\n    s={}\n    for k,e in pairs(TensorCore.entityList(\"contentid=9988;9989\")) do\n        local m=Argus.getEntityModel(k)\n        if e.contentid==9988 and m==12709 then s.h=k end\n        if e.contentid==9989 and m==12708 then s.g=k end\n    end\n    if not s.h or not s.g or (s.h~=id and s.g~=id) then return end\n    data.nierTwins=s\nend\ns.lance=id\ns.hint=now+4700\ns.untilAt=now+65000\ns.candidate=nil",
+						conditions = 
+						{
+							
+							{
+								"4f81385b-c6a4-0188-8267-d8a28e064338",
+								true,
+							},
+							
+							{
+								"8cd4da23-0ab1-49d4-be14-101cfe2fd70f",
+								true,
+							},
+						},
+						name = "Identify real twins",
+						uuid = "39c731ef-eeea-97e7-b8df-5987c47da797",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "4f81385b-c6a4-0188-8267-d8a28e064338",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							23656,
+							23658,
+						},
+						uuid = "8cd4da23-0ab1-49d4-be14-101cfe2fd70f",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[NieR] Hansel & Gretel - Upgraded Lance",
+			uuid = "eb5a256d-42af-bc20-acae-c3336d8c6a41",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierTwins\nif not s then return end\nlocal p=TensorCore.mGetPlayer()\nlocal now=Now()\nif not p or p.localmapid~=966 or now>=s.untilAt then data.nierTwins=nil return end\nif not p.alive or not p.incombat then s.candidate=nil return end\nlocal current=TensorCore.mGetTarget()\nif current and current.id~=s.h and current.id~=s.g then s.candidate=nil return end\nlocal h,g=TensorCore.mGetEntity(s.h),TensorCore.mGetEntity(s.g)\nif not h or not g or h.contentid~=9988 or g.contentid~=9989 then s.candidate=nil return end\nif TensorCore.isTank(p) and (h.targetid==p.id or g.targetid==p.id) then s.candidate=nil return end\nlocal pick\nif not TensorCore.hasBuff(h,2539) and not TensorCore.hasBuff(g,2539) then\n    if h.alive and g.alive then\n        local hs,gs=TensorCore.hasBuff(h,2537),TensorCore.hasBuff(g,2537)\n        if hs~=gs then pick=hs and h or g\n        elseif not hs and now<s.hint and h.targetable and g.targetable then pick=s.lance==s.h and h or g end\n    elseif h.alive~=g.alive then pick=h.alive and h or g end\nend\nif not pick or not pick.attackable or not pick.targetable or TensorCore.hasAnyBuff(pick,2538,680) or (current and current.id==pick.id) then\n    s.candidate=nil\n    return\nend\nif s.candidate~=pick.id then s.candidate=pick.id s.since=now return end\nif now-s.since>=150 and now>=(s.retry or 0) then\n    Player:SetTarget(pick.id)\n    s.retry=now+850\nend",
+						conditions = 
+						{
+							
+							{
+								"908319f0-d2c4-6260-8efe-74e7f588732a",
+								true,
+							},
+						},
+						name = "Select unguarded twin",
+						uuid = "58949215-526c-01d7-82cb-38d6f4459150",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "908319f0-d2c4-6260-8efe-74e7f588732a",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Hansel & Gretel - Auto Target",
+			throttleTime = 150,
+			uuid = "d26df800-bef8-95fa-b993-555ea6c6e5f7",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal id=eventArgs.sourceEntityID\nif Argus.getEntityModel(id)~=12988 then return end\nlocal d=data.nierDrags\nif not d or Now()-d.t>10000 then d={t=Now()} data.nierDrags=d end\nd[id]=true\nlocal s=data.nierDiff\nif s and s.clones[id] then s.clones[id].drag=true end",
+						conditions = 
+						{
+							
+							{
+								"35f886f5-38da-3d0f-bfcd-0fa4370c4a4d",
+								true,
+							},
+							
+							{
+								"e374b3ff-3441-3a42-a73b-8cbf446517cb",
+								true,
+							},
+						},
+						name = "Track displaced clones",
+						uuid = "877c6bc4-e5e0-cbcb-b5aa-fc2bd8831a7f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "35f886f5-38da-3d0f-bfcd-0fa4370c4a4d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 5,
+						eventIntValue = 149,
+						name = "Drag 149",
+						uuid = "e374b3ff-3441-3a42-a73b-8cbf446517cb",
+						version = 3,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[NieR] Red Girl - Child's Play",
+			uuid = "e1d29164-cc78-38e8-a925-366cdc7e8c1a",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal id=eventArgs.entityID\nlocal e=TensorCore.mGetEntity(id)\nif not e or e.contentid~=9920 or Argus.getEntityModel(id)~=12988 then return end\nlocal now=Now()\nlocal s=data.nierDiff\nif not s or now-s.start>22000 then\n    if s and s.clear then s.clear() end\n    s={start=now,clones={},n=0,aoe=TensorCore.getMoogleDrawer(),\n       lj=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)}\n    data.nierDiff=s\n    function s.hide()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        s.tip=nil\n    end\n    function s.clear()\n        s.hide()\n        for _,c in pairs(s.clones) do\n            if c.uuid then Argus.deleteTimedShape(c.uuid) c.uuid=nil end\n        end\n    end\nend\nif s.clones[id] then return end\nlocal d=data.nierDrags\nlocal a=e.pos\ns.clones[id]={h=a.h,turn=(eventArgs.markerID==167 and -1 or 1)*2*math.pi/3,\n    hits=0,x0=a.x,z0=a.z,drag=d and now-d.t<10000 and d[id],expiry=now+5800}\ns.n=s.n+1",
+						conditions = 
+						{
+							
+							{
+								"fae3629d-cd82-03e8-bfba-48911a8a63c4",
+								true,
+							},
+							
+							{
+								"0b0eb4a2-c774-92f9-a20f-55f40a223023",
+								true,
+							},
+						},
+						name = "Store clone facing and turn",
+						uuid = "e64167ec-30e7-bfe2-bc77-cf43cf66371f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "fae3629d-cd82-03e8-bfba-48911a8a63c4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							167,
+							168,
+						},
+						name = "Turn 167 / 168",
+						uuid = "0b0eb4a2-c774-92f9-a20f-55f40a223023",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[NieR] Red Girl - CW / CCW",
+			uuid = "d63b839b-094f-69e9-a9b8-8f0ddf56436c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierDiff\nlocal c=s and s.clones[eventArgs.entityID]\nif not c then return end\nlocal now=Now()\nif c.last and now-c.last<1100 then return end\ns.first=s.first or now\nc.last=now\nc.hits=c.hits+1\nc.h=TensorCore.convertHeading(eventArgs.heading+c.turn)\nc.expiry=now+((c.drag and c.hits==2) and 6300 or 3450)\nif now-s.first>12200 or c.hits>=6 then\n    c.finished=true\n    if c.uuid then Argus.deleteTimedShape(c.uuid) c.uuid=nil end\nend",
+						conditions = 
+						{
+							
+							{
+								"310faf1a-6c81-125e-903f-bca368e4cb38",
+								true,
+							},
+							
+							{
+								"70b74ba6-d529-a472-a78f-d96250f52e86",
+								true,
+							},
+						},
+						name = "Advance caster only",
+						uuid = "b3676d95-dcdd-748e-9eec-22d3d1880395",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "310faf1a-6c81-125e-903f-bca368e4cb38",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							24611,
+							24662,
+						},
+						uuid = "70b74ba6-d529-a472-a78f-d96250f52e86",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[NieR] Red Girl - Diffuse Energy",
+			uuid = "9909b16b-37ed-93b2-8cc9-b70e7b558852",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.nierDiff\nif not s then return end\nlocal now,p=Now(),TensorCore.mGetPlayer()\nif not p or p.localmapid~=966 or now-s.start>20500 or (s.first and now-s.first>14500) then\n    s.clear() data.nierDiff=nil data.nierDrags=nil return\nend\nlocal count,drags,done,partial=0,0,0,false\nfor id,c in pairs(s.clones) do\n    if c.drag then drags=drags+1 end\n    local e=TensorCore.mGetEntity(id)\n    local pos=e and e.pos\n    c.active=false\n    if c.finished then done=done+1\n    elseif not pos or e.contentid~=9920 or now>=c.expiry then partial=true\n    elseif c.drag and c.hits==2 and (pos.x-c.x0)^2+(pos.z-c.z0)^2<16.35^2 then\n        if now-c.last>2750 then partial=true end\n    else\n        c.active=true\n        count=count+1\n        c.x,c.z=pos.x,pos.z\n        if c.shown~=c.h or not c.uuid then\n            local life=c.expiry-now\n            local h=TensorCore.convertHeading(c.h)\n            local w=2*math.pi/3\n            if not c.uuid or not s.aoe:updateTimedConeOnEnt(c.uuid,life,id,12,w,nil,0,false,true,h,true) then\n                c.uuid=s.aoe:addTimedConeOnEnt(life,id,12,w,nil,0,false,true,h,true)\n            end\n            c.shown=c.h\n            c.dx,c.dz=math.sin(h),math.cos(h)\n            c.fx,c.fz=math.sin(h+c.turn),math.cos(h+c.turn)\n        end\n    end\n    if not c.active and c.uuid then Argus.deleteTimedShape(c.uuid) c.uuid=nil end\nend\nif done==s.n then s.clear() data.nierDiff=nil data.nierDrags=nil return end\nif not p.alive or not p.incombat or partial or count==0 or done>0 or\n   not (s.n==9 or (s.n==6 and drags==4)) then s.hide() return end\nif not s.cost then\n    function s.cost(x,z)\n        if math.abs(x-845)>23.3 or math.abs(z+851)>23.3 then return 100 end\n        local penalty=0\n        for _,c in pairs(s.clones) do\n            if c.active then\n                local u,v=x-c.x,z-c.z\n                if u*u+v*v<13.35^2 then\n                    if 0.8660254*(u*c.dx+v*c.dz)-0.5*math.abs(u*c.dz-v*c.dx)>-1.15 then return 100 end\n                    if 0.8660254*(u*c.fx+v*c.fz)-0.5*math.abs(u*c.fz-v*c.fx)>-1.15 then penalty=2 end\n                end\n            end\n        end\n        return penalty\n    end\nend\nlocal a=p.pos\nif s.tip and (a.x-s.tip.x)^2+(a.z-s.tip.z)^2<12^2 and s.cost(s.tip.x,s.tip.z)<100 then return end\nlocal bx,bz,best=a.x,a.z,s.cost(a.x,a.z)\nfor i=1,16 do\n    local r=i*0.75\n    if r>=best then break end\n    for j=0,31 do\n        local theta=j*math.pi/16\n        local x,z=a.x+r*math.sin(theta),a.z+r*math.cos(theta)\n        local score=r+s.cost(x,z)\n        if score<best then bx,bz,best=x,z,score end\n    end\nend\nif best>=100 then s.hide() return end\nlocal tip={x=bx,y=-786.46,z=bz}\nlocal u,v=bx-a.x,bz-a.z\nif u*u+v*v<0.25 then u,v=bx-845,bz+851 end\nif u*u+v*v<0.25 then u,v=0,1 end\nlocal k=7/math.sqrt(u*u+v*v)\nlocal base={x=bx-k*u,y=tip.y,z=bz-k*v}\nif math.abs(base.x-845)>23.5 or math.abs(base.z+851)>23.5 then\n    local f=7/math.sqrt((bx-845)^2+(bz+851)^2)\n    base.x,base.z=bx-(bx-845)*f,bz-(bz+851)*f\nend\nlocal h=TensorCore.getHeadingToTarget(base,tip)\nlocal flag=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nlocal life=math.max(100,s.start+20700-now)\nif not s.arrow or not s.lj:updateTimedArrow(s.arrow,life,base.x,base.y,base.z,h,4,1,3,3,0,false,flag) then\n    s.arrow=s.lj:addTimedArrow(life,base.x,base.y,base.z,h,4,1,3,3,0,false,flag)\nend\nif s.arrow then s.tip=tip end",
+						conditions = 
+						{
+							
+							{
+								"34fa6940-84c2-02ec-8005-6c74140257a9",
+								true,
+							},
+						},
+						name = "Draw rotating cones and safe tip",
+						uuid = "241f51b8-1ab1-75af-9183-cf7fc5265979",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "34fa6940-84c2-02ec-8005-6c74140257a9",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Red Girl - Cleaves + LJ",
+			throttleTime = 80,
+			uuid = "8bed752c-dfe5-7188-9db5-29ae97a7c851",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal old=eventArgs.oldData\nif old and old.nierDiff then old.nierDiff.clear() end\nif data.nierDiff then data.nierDiff.clear() end\ndata.nierDiff=nil\ndata.nierDrags=nil\ndata.nierTwins=nil",
+						name = "Clear Tower draws",
+						uuid = "0d529929-2753-109b-956b-f90c880962f5",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			eventType = 9,
+			name = "[NieR] Wipe cleanup",
+			uuid = "e4f79313-be35-773f-a267-d3628bcd5447",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif data.nierDiff then data.nierDiff.clear() end\ndata.nierDiff=nil\ndata.nierDrags=nil\ndata.nierTwins=nil",
+						name = "Clear Tower state",
+						uuid = "6ce75f59-159b-a5fb-a29c-e151cf6a9da4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			eventType = 11,
+			name = "[NieR] Zone cleanup",
+			uuid = "24c49d4b-da78-c124-bc5e-68c5f93b1499",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
