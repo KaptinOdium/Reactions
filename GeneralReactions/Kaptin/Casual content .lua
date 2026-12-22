@@ -5804,6 +5804,1972 @@ local tbl =
 			uuid = "4b8f53ba-ac29-c9d0-a9b7-9ca365ef6080",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal id = e.spellID\nlocal me = TensorCore.mGetPlayer()\nlocal p = me and me.pos\nlocal cx, cy, cz = -230.03, 30, 191.974\nif not p or me.localmapid ~= 917 or (p.x-cx)^2 + (p.z-cz)^2 > 36^2 then self.used = true return end\nlocal flag = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nif id == 20631 then\n    -- Three bombing units spawn together. Outline each add, never the room.\n    TensorCore.getCachedDrawer(0x4630C9FF,0x5630C9FF,0x6530C9FF,0xFF30C9FF,2):addTimedCircleOnEnt(6000,e.entityID,2.4,0,false,true,flag)\nelseif id == 20633 then\n    TensorCore.addAlertText(3800,\"Diffusion Cannon  /  Raidwide\",1,2,false)\nelseif id == 20604 or id == 20605 then\n    -- These spins didn't finish in the recording. Keep the final wedges visible.\n    TensorCore.addAlertText(4200,\"Collider  /  Dodge the final fan positions\",1,2,false)\nelse\n    local boss = TensorCore.mGetEntity(e.entityID)\n    local b = boss and boss.pos\n    if not b or not b.h or (b.x-cx)^2 + (b.z-cz)^2 > 1 then self.used = true return end\n    local angles, ms, delay = {}, 0, 0\n    if id == 20595 then\n        -- These are the observed seams between UNEQUAL wing sectors.\n        angles, ms = {36,193,239}, 12200\n        -- The last Beam begins with moving Surface Laser targets. Let them drop first.\n        if data.pb1 and data.pb1.surface then\n            local age = TimeSince(data.pb1.surface)\n            if age >= 0 and age < 5200 then delay = 5200-age end\n        end\n    else\n        -- Five blades, each 72 degrees apart. Mark their midpoints.\n        local first = id == 20603 and -12 or (id == 20607 and 18 or -18)\n        for i = 0,4 do angles[i+1] = first + i*72 end\n        ms = id == 20603 and 7350 or 6250\n    end\n    local green = TensorCore.getCachedDrawer(0x8034EF52,0x9934EF52,0xC034EF52,0xFF67FF83,2)\n    local best, score\n    for _,deg in ipairs(angles) do\n        local a = (b.h + math.rad(deg)) % (2*math.pi)\n        local dx, dz = math.sin(a), math.cos(a)\n        local dot = dx*(p.x-cx) + dz*(p.z-cz)\n        if not score or dot > score then best, score = a, dot end\n        -- Narrow marks indicate only the observed centreline, never an inferred cone width.\n        green:addTimedRect(ms-delay,cx+13*dx,cy,cz+13*dz,10,0.42,a,delay,false,true,flag)\n    end\n    local dx, dz = math.sin(best), math.cos(best)\n    local red = TensorCore.getCachedDrawer(0xE02020FF,0xEE2020FF,0xFF2020FF,0xFFFFFFFF,2)\n    -- The pointer is anchored to the gap. It never follows a later boss turn.\n    local arrowEnd = id == 20607 and 4900 or ms\n    red:addTimedArrow(arrowEnd-delay,cx+11*dx,cy,cz+11*dz,best,3.8,0.68,1.9,2,delay,false,flag)\n    green:addTimedCircle(arrowEnd-delay,cx+17*dx,cy,cz+17*dz,0.64,delay,false,true,flag)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"f065d922-b813-9e3d-950e-fbc5e6fa6888",
+								true,
+							},
+							
+							{
+								"f7911927-2cdc-912b-a6a8-946484402814",
+								true,
+							},
+							
+							{
+								"af36d581-879f-3fd7-9184-03a01bfd7f41",
+								true,
+							},
+						},
+						name = "Wing gaps and Refraction",
+						uuid = "a2e724b1-cb96-1791-80f4-aaccac4d824d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "f065d922-b813-9e3d-950e-fbc5e6fa6888",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20595,
+							20633,
+							20603,
+							20604,
+							20605,
+							20607,
+							20608,
+							20631,
+						},
+						uuid = "f7911927-2cdc-912b-a6a8-946484402814",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e = eventArgs\nlocal id = e.spellID\nreturn (e.entityContentID == 9642 and (id == 20595 or id == 20633 or id == 20603 or id == 20604 or id == 20605 or id == 20607 or id == 20608))\n    or (e.entityContentID == 9140 and id == 20631)",
+						dequeueIfLuaFalse = true,
+						name = "813P - Match event",
+						uuid = "af36d581-879f-3fd7-9184-03a01bfd7f41",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Bunker] 813P - Wing gaps and Refraction",
+			uuid = "a35b6f8e-1bb2-0367-9fb9-e618a75bcecb",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "-- Once locked, ticks continue for 5.2s on the ground, independent of the marker holder.\nlocal e = eventArgs\nlocal me = TensorCore.mGetPlayer()\nif not me or me.localmapid ~= 917 then self.used = true return end\nif e.castPosX and e.castPosZ and (e.castPosX+230)^2+(e.castPosZ-192)^2 < 33^2 then\n    TensorCore.getMoogleDrawer():addTimedCircle(5350,e.castPosX,30,e.castPosZ,4,0,false,true)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"6b59e1ba-a69c-10a2-b2d5-fb40a6609f8b",
+								true,
+							},
+							
+							{
+								"c7a3925c-60a1-a592-a42c-4602255746b1",
+								true,
+							},
+							
+							{
+								"9a828285-33be-a7d0-b51f-909e54e9e2db",
+								true,
+							},
+						},
+						name = "Surface Laser puddles",
+						uuid = "0420d8c5-4363-58e8-959d-2e111ab6bc4b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "6b59e1ba-a69c-10a2-b2d5-fb40a6609f8b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20625,
+						},
+						uuid = "c7a3925c-60a1-a592-a42c-4602255746b1",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID == 9642 and eventArgs.spellID == 20625",
+						dequeueIfLuaFalse = true,
+						name = "813P - Match event",
+						uuid = "9a828285-33be-a7d0-b51f-909e54e9e2db",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Bunker] 813P - Surface Laser puddles",
+			uuid = "dae9f3b5-a021-7b30-9eae-640c3a7a169c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local e = eventArgs\nlocal me = TensorCore.mGetPlayer()\nif not me or me.localmapid ~= 917 then self.used = true return end\nif e.aoeID == 20620 then\n    -- Flight Path channel headings can still be turning. The actual omen has the locked lane.\n    TensorCore.getMoogleDrawer():addTimedRect(e.duration*1000+180,e.x,e.y,e.z,e.aoeLength,e.aoeWidth,e.heading,0,false,true)\nelse\n    -- All three script fans have the same three gaps. Solve once for the wave.\n    local p = me.pos\n    if not p or not e.heading then self.used = true return end\n    data.pb1 = data.pb1 or {}\n    local t = e.startTime or Now()\n    local elapsed = data.pb1.song and t-data.pb1.song or 10000\n    -- Helpers can arrive slightly out of timestamp order within the same pulse.\n    if math.abs(elapsed) < 500 then self.used = true return end\n    data.pb1.song = t\n    -- Rapid sequence starts every 5s, before the previous 7.2s omen resolves.\n    -- Delayed timed shapes keep the old destination until its actual hit.\n    local delay = elapsed > 0 and math.max(0,7510-elapsed) or 0\n    local ms = math.max(100,e.duration*1000+260-delay)\n    local cx, cy, cz = e.x, 30, e.z\n    local green = TensorCore.getCachedDrawer(0x8034EF52,0x9934EF52,0xC034EF52,0xFF67FF83,2)\n    local flag = Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n    local best, score\n    for i = 0,2 do\n        local a = (e.heading + math.rad(60 + 120*i)) % (2*math.pi)\n        local dx, dz = math.sin(a), math.cos(a)\n        local dot = dx*(p.x-cx) + dz*(p.z-cz)\n        if not score or dot > score then best, score = a, dot end\n        green:addTimedRect(ms,cx+13*dx,cy,cz+13*dz,10,0.55,a,delay,false,true,flag)\n    end\n    local dx, dz = math.sin(best), math.cos(best)\n    local red = TensorCore.getCachedDrawer(0xE02020FF,0xEE2020FF,0xFF2020FF,0xFFFFFFFF,2)\n    red:addTimedArrow(ms,cx+11*dx,cy,cz+11*dz,best,3.8,0.68,1.9,2,delay,false,flag)\n    green:addTimedCircle(ms,cx+17*dx,cy,cz+17*dz,0.9,delay,false,true,flag)\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"d5227f82-8e81-c93a-ba01-710cb625b779",
+								true,
+							},
+							
+							{
+								"f76436d8-20d1-6534-b6d0-285c086dd0b1",
+								true,
+							},
+						},
+						name = "Flight Path and Song gaps",
+						uuid = "ffd3881c-e980-9331-9aef-a4f2ebe242ba",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "d5227f82-8e81-c93a-ba01-710cb625b779",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e = eventArgs\nreturn (e.aoeID == 20620 and e.contentID == 9140) or (e.aoeID == 21427 and e.contentID == 9642)",
+						dequeueIfLuaFalse = true,
+						name = "813P - Match event",
+						uuid = "f76436d8-20d1-6534-b6d0-285c086dd0b1",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Bunker] 813P - Flight Path and Song gaps",
+			uuid = "c4432d94-029e-2978-9f56-4a5914bb2040",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "local me = TensorCore.mGetPlayer()\nlocal p = me and me.pos\nif not p or me.localmapid ~= 917 or (p.x+230)^2 + (p.z-192)^2 > 36^2 then self.used = true return end\nlocal e = eventArgs\nlocal mine = e.entityID == me.id\nif e.markerID == 62 then\n    -- A stack for each alliance. Only indicate a preferred stack if party membership is known.\n    local ally = mine\n    if not ally then\n        for _,unit in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n            if (type(unit) == \"number\" and unit or unit.id) == e.entityID then ally = true break end\n        end\n    end\n    local stack = ally and TensorCore.getCachedDrawer(0x4334EF52,0x5E34EF52,0x7734EF52,0xFF67FF83,2)\n        or TensorCore.getCachedDrawer(0x22FFB45D,0x32FFB45D,0x42FFB45D,0xB0FFB45D,1)\n    stack:addTimedCircleOnEnt(5100,e.entityID,6,0,false,true)\n    if ally then TensorCore.addAlertText(4300,\"High-powered Laser  /  Stack in green\",1,1,false) end\nelse\n    local tb = e.markerID == 198\n    if not tb then\n        data.pb1 = data.pb1 or {}\n        data.pb1.surface = Now()\n    end\n    TensorCore.getMoogleDrawer():addTimedCircleOnEnt(tb and 4100 or 5050,e.entityID,tb and 3 or 4,0,false,true)\n    if mine then TensorCore.addAlertText(tb and 3900 or 4700,tb and \"Tankbuster  /  Separate\" or \"Surface Laser  /  Drop away\",1,3,false) end\nend\nself.used = true",
+						conditions = 
+						{
+							
+							{
+								"ec1dbf83-6c4a-ecd9-9962-066b5793d34b",
+								true,
+							},
+							
+							{
+								"3210f25f-2b98-70ec-bd87-c7c288e76338",
+								true,
+							},
+							
+							{
+								"400d1e32-1a6a-524b-9f63-53b9dfbd3427",
+								true,
+							},
+						},
+						name = "Laser marks and stacks",
+						uuid = "288dd4bc-6fcc-6de7-bf42-7f1e3d5a140c",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "ec1dbf83-6c4a-ecd9-9962-066b5793d34b",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							23,
+							62,
+							198,
+						},
+						name = "Marker IDs",
+						uuid = "3210f25f-2b98-70ec-bd87-c7c288e76338",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e = eventArgs\nreturn e.entityContentID == 0 and (e.markerID == 198 or e.markerID == 23 or e.markerID == 62)",
+						dequeueIfLuaFalse = true,
+						name = "813P - Match event",
+						uuid = "400d1e32-1a6a-524b-9f63-53b9dfbd3427",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Bunker] 813P - Laser marks and stacks",
+			uuid = "6df183d2-0643-a076-a7c0-4dc98b0b7a75",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos then return end\nlocal e=eventArgs\nlocal c,id=e.entityContentID,e.spellID\nif c~=9364 and c~=9617 and c~=9618 then return end\nlocal now=Now()\ndata.pb2=data.pb2 or {}\nlocal s=data.pb2\nif id==20413 then\n    if not s.raid or now-s.raid>5000 then\n        s.raid=now\n        TensorCore.addAlertText(4000,\"Missile Command  /  3 raidwide hits\",0.6,2,false)\n    end\n    return\nend\nlocal danger=TensorCore.getCachedDrawer(0x230000FF,0x230000FF,0x230000FF,0xB02020FF,1)\nif id==20421 or id==20411 then\n    if not e.targetID or not TensorCore.mGetEntity(e.targetID) then return end\n    local ms=math.floor(e.channelTimeMax*1000+325)\n    danger:addTimedCircleOnEnt(ms,e.targetID,6,0,false,true)\n    if p.id==e.targetID then\n        TensorCore.addAlertText(ms,id==20421 and \"Tankbuster  /  move away\" or \"Missile  /  spread\",0.6,3,false)\n    end\n    return\nend\nlocal src=TensorCore.mGetEntity(e.entityID)\nlocal q=src and src.pos\nif not q then return end\nlocal x,z,y=q.x,q.z,-150.5\nlocal function aim(t,gx,gz,d,fromX,fromZ)\n    local h=TensorCore.getHeadingToTarget2(fromX or p.pos.x,p.pos.y,fromZ or p.pos.z,gx,y,gz)\n    TensorCore.getCachedDrawer(0x5000FF00,0x5000FF00,0x5000FF00,0xFF00FF00,2)\n        :addTimedCircle(t,gx,y,gz,1.25,d,false,true)\n    TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n        :addTimedArrow(t,gx-7*math.sin(h),y,gz-7*math.cos(h),h,4,1,3,3,d,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\n-- The blade extends 30y to one side of the dash, not 15y on both sides.\nlocal swipe=({[20396]=1,[20397]=-1,[21773]=1,[21774]=-1,[21775]=1,[21776]=-1})[id]\nif swipe then\n    local h=TensorCore.convertHeading(q.h)\n    local u,v=math.sin(h),math.cos(h)\n    local forward=(-230-x)*u+(-171.8-z)*v\n    if forward<40 or forward>75 or math.abs((-230-x)*v-(-171.8-z)*u)>1.5 then return end\n    -- Announce only the next lane. Each cast begins two seconds after the\n    -- previous one. Hand off at the previous cast's snapshot, before damage.\n    local d=math.max(0,(s.swipeEnd or 0)-now)\n    local t=math.floor(e.channelTimeMax*1000+350)-d\n    if t<600 then return end\n    s.swipeEnd=now+d+t\n    danger:addTimedRect(t,x-15*swipe*v,y,z+15*swipe*u,130,30,h,d,false,true)\n    local k=forward-25\n    local gx,gz=x+k*u+3.2*swipe*v,z+k*v-3.2*swipe*u\n    -- For a queued side change, point across from the preceding pin.\n    if d>0 and s.swipeSide and swipe~=s.swipeSide then\n        aim(t,gx,gz,d,s.swipeX,s.swipeZ)\n    else\n        aim(t,gx,gz,d)\n    end\n    s.swipeSide,s.swipeX,s.swipeZ=swipe,gx,gz\n    return\nend\nlocal turn=({[20393]=1,[20394]=-1,[21777]=1,[21778]=-1,[21779]=1,[21780]=-1})[id]\nlocal link=s.links and s.links[e.entityID]\nif not turn or not link or now-link.t>2000 then return end\nlocal to=TensorCore.mGetEntity(link.target)\nif not to or not to.pos then return end\nlocal u,v=to.pos.x-x,to.pos.z-z\nlocal len=math.sqrt(u*u+v*v)\nif len<38 or len>42 then return end\nu,v=u/len,v/len\nlocal h=TensorCore.getHeadingToTarget2(x,y,z,to.pos.x,y,to.pos.z)\nlocal ms=math.floor(e.channelTimeMax*1000+350)\ndanger:addTimedRect(ms,x-15*turn*v,y,z+15*turn*u,110,30,h,0,false,true)\nif not s.turn or now-s.turn.t>1200 then s.turn={t=now} end\nlocal lanes=s.turn\nlanes[#lanes+1]={x=x,z=z,u=u,v=v,side=turn,c=c}\nif #lanes~=3 then return end\n-- Score inner and outer melee spots against all three actual blades.\nlocal best,gx,gz=math.huge\nfor _,corner in ipairs(lanes) do\n    for _,r in ipairs({17.5,29.5}) do\n        local a,b=corner.x+230,corner.z+171.8\n        local length=math.sqrt(a*a+b*b)\n        if length>20 and length<26 then\n            local px,pz=-230+r*a/length,-171.8+r*b/length\n            local safe=true\n            for _,blade in ipairs(lanes) do\n                local dx,dz=px-blade.x,pz-blade.z\n                local along=dx*blade.u+dz*blade.v\n                local across=blade.side*(dz*blade.u-dx*blade.v)\n                if along>=-2 and across>=-2 and across<=32 then safe=false break end\n            end\n            local score=(px-p.pos.x)^2+(pz-p.pos.z)^2\n            if corner.c==s.mine then score=score-250 end\n            if safe and score<best then best,gx,gz=score,px,pz end\n        end\n    end\nend\nif gx then aim(ms,gx,gz,0) end",
+						conditions = 
+						{
+							
+							{
+								"2658e28d-e6f2-4762-ad01-57f30a74de7d",
+								true,
+							},
+							
+							{
+								"abd1eb9c-2d3f-5886-8de3-ffb18250d257",
+								true,
+							},
+							
+							{
+								"6273ff64-a7b2-f101-a79a-2d8243519aa7",
+								true,
+							},
+						},
+						name = "Sharp Turn and sword swipes",
+						uuid = "fa49f1b6-4c15-584e-aafb-f73c295b8fed",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "2658e28d-e6f2-4762-ad01-57f30a74de7d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20411,
+							20421,
+							20413,
+							20393,
+							20394,
+							20396,
+							20397,
+							21773,
+							21774,
+							21775,
+							21776,
+							21777,
+							21778,
+							21779,
+							21780,
+						},
+						uuid = "abd1eb9c-2d3f-5886-8de3-ffb18250d257",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nlocal c,id=e.entityContentID,e.spellID\nreturn (c==9364 or c==9617 or c==9618) and (id==20411 or id==20421 or id==20413 or (id>=20393 and id<=20397 and id~=20395) or (id>=21773 and id<=21780))",
+						dequeueIfLuaFalse = true,
+						name = "Flight Units - Match event",
+						uuid = "6273ff64-a7b2-f101-a79a-2d8243519aa7",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Bunker] Flight Units - Sharp Turn and sword swipes",
+			uuid = "6395b75e-a19f-b65f-8877-0828d2f2dee6",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos then return end\nlocal e=eventArgs\nlocal c=e.entityContentID\nif c~=9364 and c~=9617 and c~=9618 then return end\nlocal s=data.pb2 or {}\nif e.spellID==20406 then\n    -- 20404 aims at self. This helper cast provides the moving 20405 stack target.\n    local id=e.targetID\n    if not id or not TensorCore.mGetEntity(id) then return end\n    local same=s.mine==c or id==p.id\n    if not s.mine and not same then\n        for _,ally in pairs(TensorCore.getEntityGroupList(\"Party\") or {}) do\n            if (type(ally)==\"number\" and ally or ally.id)==id then same=true break end\n        end\n    end\n    local boss=s.units and s.units[c]\n    if not boss or not TensorCore.mGetEntity(boss) then boss=e.entityID end\n    local lane=same and TensorCore.getCachedDrawer(0x2300FF00,0x2300FF00,0x2300FF00,0xE000FF00,2)\n        or TensorCore.getCachedDrawer(0x240000FF,0x240000FF,0x240000FF,0xB00000FF,1)\n    lane:addTimedRectOnEnt(5350,boss,80,14,id,0,true,false,true)\n    if same then\n        lane:addTimedCircleOnEnt(5350,id,1.6,0,false,true)\n        if id~=p.id then\n            TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n                :addTimedArrowOnEnt(5200,p.id,3,0.8,2,2.4,id,0,false,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n        end\n    end\nelseif e.spellID==20403 then\n    -- Once all three inner circles explode, cross behind the travelling missiles.\n    local a=s.air\n    if not a or not a.nextX or Now()-a.start>9500 then return end\n    local x,z=a.nextX,a.nextZ\n    a.nextX=nil\n    local h=TensorCore.getHeadingToTarget2(p.pos.x,p.pos.y,p.pos.z,x,-150.5,z)\n    TensorCore.getCachedDrawer(0x5000FF00,0x5000FF00,0x5000FF00,0xFF00FF00,2)\n        :addTimedCircle(5600,x,-150.5,z,1.25,0,false,true)\n    TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n        :addTimedArrow(5600,x-7*math.sin(h),-150.5,z-7*math.cos(h),h,4,1,3,3,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend",
+						conditions = 
+						{
+							
+							{
+								"36c3753c-182c-8a06-a639-c98d7f06ce23",
+								true,
+							},
+							
+							{
+								"32fb93bd-dafd-2a09-aed2-008d4b6a3f69",
+								true,
+							},
+							
+							{
+								"272ef3a9-ce74-6ac1-ab1a-9200a9eb17f0",
+								true,
+							},
+						},
+						name = "Stack lanes and Air Raid step",
+						uuid = "e5b6f3fd-c5a7-e751-b13c-6793f24ec3bf",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "36c3753c-182c-8a06-a639-c98d7f06ce23",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20403,
+							20406,
+						},
+						uuid = "32fb93bd-dafd-2a09-aed2-008d4b6a3f69",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nlocal c=e.entityContentID\nreturn (e.spellID==20406 or e.spellID==20403) and (c==9364 or c==9617 or c==9618)",
+						dequeueIfLuaFalse = true,
+						name = "Flight Units - Match event",
+						uuid = "272ef3a9-ce74-6ac1-ab1a-9200a9eb17f0",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Bunker] Flight Units - Stack lanes and Air Raid step",
+			uuid = "a4856f79-ad25-b1ef-8394-c7608164842d",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos then return end\nlocal e=eventArgs\nlocal c,id=e.contentID,e.aoeID\nif c~=9364 and c~=9617 and c~=9618 then return end\nlocal r=({[20399]=27,[20401]=10,[20402]=10,[20403]=15,[20408]=4,[20409]=8,[20410]=6})[id]\nif not r or not e.x or not e.z or not e.duration or e.duration<=0 then return end\nlocal x,z,y=e.x,e.z,-150.5\nlocal ms=math.floor(e.duration*1000+325)\n-- The 24 secondary missiles resolve five seconds after creation, including\n-- their hidden lead-in. Only show the imminent impacts, in their true order.\nlocal delay=id==20402 and math.max(0,ms-2350) or 0\nTensorCore.getCachedDrawer(0x200000FF,0x200000FF,0x200000FF,0xAA2020FF,1)\n    :addTimedCircle(ms-delay,x,y,z,r,delay,false,true)\nif id~=20399 and id~=20401 and id~=20402 then return end\ndata.pb2=data.pb2 or {}\nlocal s=data.pb2\nlocal now=Now()\nlocal function aim(t,gx,gz)\n    local h=TensorCore.getHeadingToTarget2(p.pos.x,p.pos.y,p.pos.z,gx,y,gz)\n    TensorCore.getCachedDrawer(0x5000FF00,0x5000FF00,0x5000FF00,0xFF00FF00,2)\n        :addTimedCircle(t,gx,y,gz,1.25,0,false,true)\n    TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n        :addTimedArrow(t,gx-7*math.sin(h),y,gz-7*math.cos(h),h,4,1,3,3,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\nend\nif id==20399 then\n    local b=s.barrage\n    if not b or now-b.t>900 then s.barrage={x=x,z=z,t=now} return end\n    if b.used or (x-b.x)^2+(z-b.z)^2<400 then return end\n    -- The unbombed corner is also the starting end of the swipe lanes.\n    for i=0,2 do\n        local h=(1+2*i)*math.pi/3\n        local gx,gz=-230+25*math.sin(h),-171.8+25*math.cos(h)\n        if (x-gx)^2+(z-gz)^2>31^2 and (b.x-gx)^2+(b.z-gz)^2>31^2 then\n            b.used=true\n            aim(5800,gx,gz)\n            break\n        end\n    end\nelseif id==20401 then\n    if not s.air or now-s.air.start>1500 then s.air={start=now,points={}} end\n    s.air.points[c]={x=x,z=z}\nelseif id==20402 then\n    local a=s.air\n    if not a or a.marked or now-a.start>1650 then return end\n    local from=a.points[c]\n    if not from then return end\n    local dx,dz=x-from.x,z-from.z\n    if dx*dx+dz*dz<64 or dx*dx+dz*dz>144 then return end\n    local closest,dist,n=nil,math.huge,0\n    for _,v in pairs(a.points) do\n        local d=(p.pos.x-v.x)^2+(p.pos.z-v.z)^2\n        if d<dist then closest,dist=v,d end\n        n=n+1\n    end\n    if n~=3 then return end\n    -- Pick the opposite shoulder to the outgoing missile, then reverse when\n    -- Lethal Revolution lands. Do not assume a fixed player alliance or rotation.\n    local cross=(from.x+230)*dz-(from.z+171.8)*dx\n    local u,v=closest.x+230,closest.z+171.8\n    local len=math.sqrt(u*u+v*v)\n    if math.abs(cross)<180 or math.abs(cross)>275 or len<45 or len>48 then return end\n    u,v=u/len,v/len\n    local side=cross>0 and 8 or -8\n    local mx,mz=-230+32*u,-171.8+32*v\n    a.marked=true\n    a.nextX,a.nextZ=mx-side*v,mz+side*u\n    aim(6300,mx+side*v,mz-side*u)\nend",
+						conditions = 
+						{
+							
+							{
+								"92fc0ee0-69e1-4d32-a783-e9aecdb29d32",
+								true,
+							},
+							
+							{
+								"bf00285c-4a6b-ef01-ac90-7eb3b95ea823",
+								true,
+							},
+						},
+						name = "Barrage and missile waves",
+						uuid = "c569390f-84b5-3138-afea-1b63a102715f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "92fc0ee0-69e1-4d32-a783-e9aecdb29d32",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nlocal c,id=e.contentID,e.aoeID\nreturn (c==9364 or c==9617 or c==9618) and (id==20399 or id==20401 or id==20402 or id==20403 or id==20408 or id==20409 or id==20410)",
+						dequeueIfLuaFalse = true,
+						name = "Flight Units - Match event",
+						uuid = "bf00285c-4a6b-ef01-ac90-7eb3b95ea823",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Bunker] Flight Units - Barrage and missile waves",
+			uuid = "3d467a9d-ec85-9e95-8e76-51470394f530",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or eventArgs.markerID~=23 then return end\nlocal m=TensorCore.mGetEntity(eventArgs.entityID)\nlocal q=m and m.pos\nif not q or math.abs(q.y+150.5)>3 or (q.x+230)^2+(q.z+171.8)^2>50^2 then return end\n-- Moving dropper indicator only. The actual bomb is fixed by 20409.\nTensorCore.getCachedDrawer(0x310080FF,0x310080FF,0x310080FF,0xFF0080FF,2)\n    :addTimedCircleOnEnt(5950,eventArgs.entityID,1.8,0,false,true)\nif p.id==eventArgs.entityID then TensorCore.addAlertText(4600,\"Drop your bomb away from the party\",0.6,2,false) end",
+						conditions = 
+						{
+							
+							{
+								"3c2581f4-0153-aa09-ad49-0f072210925d",
+								true,
+							},
+							
+							{
+								"379de2df-fce1-3268-8cc4-045be31d8dd0",
+								true,
+							},
+							
+							{
+								"0c93f7be-5371-82da-9576-fe06f3d6c9cf",
+								true,
+							},
+						},
+						name = "Missile spread",
+						uuid = "8f98f309-3a97-798d-945c-68a6f3c5a5a4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "3c2581f4-0153-aa09-ad49-0f072210925d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							23,
+						},
+						name = "Marker IDs",
+						uuid = "379de2df-fce1-3268-8cc4-045be31d8dd0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.markerID==23 and eventArgs.entityContentID==0",
+						dequeueIfLuaFalse = true,
+						name = "Flight Units - Match event",
+						uuid = "0c93f7be-5371-82da-9576-fe06f3d6c9cf",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Bunker] Flight Units - Missile spread",
+			uuid = "247c34d1-3b7a-1562-a829-d246ca012c66",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 then return end\nlocal e=eventArgs\nlocal c=e.newTargetContentID\nif c~=9364 and c~=9617 and c~=9618 then return end\ndata.pb2=data.pb2 or {}\nlocal s=data.pb2\nif e.newTetherID==7 then\n    -- Only the three visible flight units receive Protocol links.\n    s.units=s.units or {}\n    s.units[c]=e.newTargetID\n    if e.sourceEntityID~=p.id then return end\n    s.mine=c\n    TensorCore.getCachedDrawer(0x1900FF00,0x1900FF00,0x1900FF00,0xFF00FF00,2)\n        :addTimedCircleOnEnt(6000,e.newTargetID,3,0,false,true)\nelseif e.newTetherID==54 then\n    -- Tether targets are already final while the cast-start heading is still turning.\n    s.links=s.links or {}\n    s.links[e.sourceEntityID]={target=e.newTargetID,t=Now()}\nend",
+						conditions = 
+						{
+							
+							{
+								"27d51523-e48d-aa7c-8027-e744da890373",
+								true,
+							},
+							
+							{
+								"71a117fb-6aa3-ed0d-a89a-fb178e0a73a0",
+								true,
+							},
+						},
+						name = "Alliance and blade links",
+						uuid = "5afda98b-763b-b7a5-9e40-e8dd0bd1756d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "27d51523-e48d-aa7c-8027-e744da890373",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nlocal c=e.newTargetContentID\nreturn (e.newTetherID==7 or e.newTetherID==54) and (c==9364 or c==9617 or c==9618)",
+						dequeueIfLuaFalse = true,
+						name = "Flight Units - Match event",
+						uuid = "71a117fb-6aa3-ed0d-a89a-fb178e0a73a0",
+						version = 3,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[Bunker] Flight Units - Alliance and blade links",
+			uuid = "5de53a8b-e2d4-0d7e-8c91-d6ebb2ecd9da",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 917 then return end\ndata.pb3 = data.pb3 or {}\nlocal s = data.pb3\nlocal a = eventArgs.spellID\ns.boss = eventArgs.entityID\nif a == 20481 or a == 20483 then\n    -- First markers arrive one packet before the channel. The second tank is marked about 2 s later.\n    if not s.aim then\n        s.aim = function(boss, id, tank, ms, me)\n            if ms < 100 then return end\n            local d\n            if tank then\n                d = TensorCore.getCachedDrawer(0x482325FF, nil, 0x952325FF, 0xEC4343FF, 2)\n                d:addTimedRectOnEnt(ms, boss, 60, 8, id, 0, true, false, true)\n            else\n                -- Voltage is a tracking fan. This stripe marks its axis only.\n                d = TensorCore.getCachedDrawer(0x9D00BEFF, nil, 0xD000BEFF, 0xF040CFFF, 1.5)\n                d:addTimedRectOnEnt(ms, boss, 60, 0.32, id, 0, true, false, true)\n            end\n            d:addTimedCircleOnEnt(ms, id, 1.05, 0, false, true)\n            if id == me then\n                TensorCore.addAlertText(math.min(ms, 3300), tank and \"YOUR TANKBUSTER  /  Aim away\" or \"YOUR CONE  /  Spread and hold\", 1.15, 3, false)\n            end\n        end\n    end\n    local tank = a == 20481\n    s.mark, s.started = tank and 230 or 172, Now()\n    TensorCore.addAlertText(2500, tank and \"Tank lasers  /  Clear the red lanes\" or \"Spread  /  Avoid the yellow cone axes\", 1, 2, false)\n    for id, m in pairs(s.early or {}) do\n        local age = TimeSince(m.at)\n        if m.mark == s.mark and age < 1100 then\n            s.aim(s.boss, id, tank, (tank and 5660 or 6860) - age, p.id)\n        end\n    end\n    s.early = nil\nelseif a == 20486 then\n    TensorCore.addAlertText(2700, \"Volt Array  /  Raidwide\", 1, 2, false)\nelseif a == 20461 then\n    TensorCore.addAlertText(4800, \"Turrets  /  Outer edge in front of HIGH lasers\", 1, 2, false)\nelseif a == 20462 then\n    TensorCore.addAlertText(3400, \"Dodge the incoming orbs\", 1, 2, false)\nelseif a == 20475 then\n    TensorCore.addAlertText(3800, \"Bait circles  /  Keep moving\", 1, 2, false)\nelseif a == 20460 then\n    TensorCore.addAlertText(4200, \"Soak the pads  /  Check the count on each screen\", 1, 2, false)\nend",
+						conditions = 
+						{
+							
+							{
+								"bd960ede-3a1e-5180-bd7e-da3e86826b9d",
+								true,
+							},
+							
+							{
+								"636ddc98-ec15-c8e0-9be7-f983eeda7df6",
+								true,
+							},
+							
+							{
+								"b1876309-fc98-b41c-841b-966210ea1c77",
+								true,
+							},
+						},
+						name = "Tank lasers and Voltage",
+						uuid = "28ef3f28-6de4-c180-b0fc-e25ff741e665",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "bd960ede-3a1e-5180-bd7e-da3e86826b9d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20486,
+							20481,
+							20483,
+							20461,
+							20462,
+							20475,
+							20460,
+						},
+						uuid = "636ddc98-ec15-c8e0-9be7-f983eeda7df6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a = eventArgs.spellID\nreturn eventArgs.entityContentID == 9650 and (a == 20486 or a == 20481 or a == 20483 or a == 20461 or a == 20462 or a == 20475 or a == 20460)",
+						dequeueIfLuaFalse = true,
+						name = "905P - Match event",
+						uuid = "b1876309-fc98-b41c-841b-966210ea1c77",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Bunker] 905P - Tank lasers and Voltage",
+			uuid = "980d7f65-572c-f079-a30d-932ac0b08cc9",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal s, p = data.pb3, TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 917 or not s or not s.guide then return end\nif eventArgs.spellID == 20470 then\n    local u = s.turret\n    if not u or u.id ~= eventArgs.entityID or TimeSince(u.at) > 7000 then return end\n    u.hits = u.hits + 1\n    if u.hits == 6 then\n        s.guide(p.pos, u.x, u.y, u.z, 2400)\n        TensorCore.addAlertText(2100, \"Sidestep into the cleared lane\", 1.15, 1, false)\n    end\nelse\n    local j = s.jump\n    if not j or TimeSince(j.at) > 8200 then return end\n    j.hits = j.hits + 1\n    if j.hits == 3 then\n        s.entered = Now()\n        s.guide(p.pos, j.x, j.y, j.z, 4120)\n        TensorCore.addAlertText(3400, \"IN  /  Under the boss\", 1.2, 1, false)\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"fc27d2bf-6b3f-f4ee-863b-a9e880de73d9",
+								true,
+							},
+							
+							{
+								"a0be9aec-fa76-d473-a2e8-65c915021359",
+								true,
+							},
+							
+							{
+								"73d30a0c-3e60-a4b2-830b-ec54790b2378",
+								true,
+							},
+						},
+						name = "Turret and jump steps",
+						uuid = "30afa05c-0bc1-60ed-9db5-b3c727e2ca4e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "fc27d2bf-6b3f-f4ee-863b-a9e880de73d9",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20470,
+							20478,
+						},
+						uuid = "a0be9aec-fa76-d473-a2e8-65c915021359",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a = eventArgs.spellID\nreturn eventArgs.entityContentID == 9650 and (a == 20470 or a == 20478)",
+						dequeueIfLuaFalse = true,
+						name = "905P - Match event",
+						uuid = "73d30a0c-3e60-a4b2-830b-ec54790b2378",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Bunker] 905P - Turret and jump steps",
+			uuid = "fe6acdab-d362-5dac-bf42-a83c6f88eb06",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 917 then return end\ndata.pb3 = data.pb3 or {}\nlocal s, e = data.pb3, eventArgs\nlocal a, x, y, z = e.aoeID, e.x, e.y, e.z\nlocal ms = math.floor(e.duration * 1000 + 300)\nif not s.guide then\n    -- Fixed ground waypoint, snapshotted from the player's position at the start of each step.\n    s.guide = function(pos, gx, gy, gz, ttl)\n        local d = TensorCore.getCachedDrawer(0x782CFF72, nil, 0xC452FF8A, 0xFF85FFA5, 2.5)\n        d:addTimedCircle(ttl, gx, gy, gz, 1.15, 0, false, true)\n        local dist = math.sqrt((gx-pos.x)^2 + (gz-pos.z)^2)\n        if dist <= 1.5 then return end\n        local h = TensorCore.getHeadingToTarget2(pos.x, pos.y, pos.z, gx, gy, gz)\n        local arrow = TensorCore.getCachedDrawer(0xE82825FF, nil, 0xFF312AFF, 0xF5FFFFFF, 1.5)\n        arrow:addTimedArrow(ttl, pos.x, gy, pos.z, h, dist-1.25, 0.39, 1.25, 1.17)\n    end\nend\nif a == 20476 or a == 20479 then\n    if a == 20479 then\n        local j = s.jump\n        if not j or TimeSince(j.at) > 6500 then\n            j = {at = Now(), hits = 0}\n            s.jump = j\n        end\n        j.x, j.y, j.z = x, y, z\n        ms = ms + 330\n    end\n    TensorCore.getMoogleDrawer():addTimedCircle(ms, x, y, z, e.aoeLength, 0, false, true)\nelseif a == 20480 then\n    if not s.entered or TimeSince(s.entered) > 2000 then\n        s.guide(p.pos, x, y, z, ms)\n        TensorCore.addAlertText(ms, \"IN  /  Under the boss\", 1.2, 1, false)\n    end\nelseif a == 20614 or a == 20617 then\n    -- Use the six actual cannon axes. Only route across a shared high/low border.\n    local u = s.turret\n    if not u or TimeSince(u.at) > 1500 then\n        u = {at = Now(), high = {}, low = {}}\n        s.turret = u\n    end\n    local group = a == 20617 and u.high or u.low\n    group[#group+1] = {h = e.heading, id = e.entityID}\n    if #u.high ~= 3 or #u.low ~= 3 then return end\n    local best, bx, bz\n    for _, hi in ipairs(u.high) do\n        for _, lo in ipairs(u.low) do\n            local dot = math.cos(hi.h-lo.h)\n            if dot > 0.49 and dot < 0.51 then\n                local sign = math.sin(lo.h-hi.h) > 0 and 1 or -1\n                local h1 = hi.h + sign * math.pi/8\n                local h2 = lo.h - sign * math.pi/8\n                local gx, gz = x + 26.4*math.sin(h1), z + 26.4*math.cos(h1)\n                local d = (gx-p.pos.x)^2 + (gz-p.pos.z)^2\n                if not best or d < best then\n                    best, bx, bz = d, gx, gz\n                    u.id, u.hits = lo.id, 0\n                    u.x, u.y, u.z = x + 26.4*math.sin(h2), y, z + 26.4*math.cos(h2)\n                end\n            end\n        end\n    end\n    if best then\n        s.guide(p.pos, bx, y, bz, 5300)\n        TensorCore.addAlertText(4000, \"Outer edge  /  Wait for the low laser to clear\", 1, 2, false)\n    end\nelse\n    -- Pod attacks are locked to their recorded cast positions, including mixed or crossed tethers.\n    local w = s.pods\n    if not w or TimeSince(w.at) > 1500 then\n        w = {at = Now(), beams = {}, bombs = {}}\n        s.pods = w\n    end\n    if a == 20465 then\n        w.bombs[#w.bombs+1] = {x=x, z=z, radius=e.aoeLength}\n        TensorCore.getMoogleDrawer():addTimedCircle(ms, x, y, z, e.aoeLength, 0, false, true)\n    else\n        local dx, dz = math.sin(e.heading), math.cos(e.heading)\n        local same = false\n        for _, b in ipairs(w.beams) do\n            if (b.x + b.dx*b.len - x)^2 + (b.z + b.dz*b.len - z)^2 < 0.25 and b.dx*dx + b.dz*dz < -0.999 then\n                same = true\n            end\n        end\n        w.beams[#w.beams+1] = {x=x, z=z, dx=dx, dz=dz, len=e.aoeLength, half=e.aoeWidth/2}\n        if not same then\n            local d = TensorCore.getCachedDrawer(0x232231FF, nil, 0x502231FF, 0xCE4D52FF, 1.5)\n            d:addTimedRect(ms, x, y, z, e.aoeLength, e.aoeWidth, e.heading, 0, false, true)\n        end\n    end\n    -- Four evenly spaced hammers leave center open. Otherwise wait for the full eight-pod pack.\n    if #w.bombs == 4 and #w.beams == 0 then\n        for i, b in ipairs(w.bombs) do\n            if (b.x-200)^2 + (b.z+100)^2 < (b.radius+2)^2 then return end\n            for j=1,i-1 do\n                local prev = w.bombs[j]\n                if (b.x-prev.x)^2 + (b.z-prev.z)^2 < 900 then return end\n            end\n        end\n        s.guide(p.pos, 200, y, -100, ms)\n    elseif #w.beams + #w.bombs == 8 then\n        local best, bx, bz\n        for i=0,7 do\n            local h = (i+0.5)*math.pi/4\n            local gx, gz = 200 + 26*math.sin(h), -100 + 26*math.cos(h)\n            local safe = true\n            for _, b in ipairs(w.beams) do\n                local vx, vz = gx-b.x, gz-b.z\n                local f = vx*b.dx + vz*b.dz\n                if f > -2 and f < b.len+2 and math.abs(vx*b.dz-vz*b.dx) < b.half+2 then safe = false end\n            end\n            for _, b in ipairs(w.bombs) do\n                if (gx-b.x)^2 + (gz-b.z)^2 < (b.radius+2)^2 then safe = false end\n            end\n            local d = (gx-p.pos.x)^2 + (gz-p.pos.z)^2\n            if safe and (not best or d < best) then best, bx, bz = d, gx, gz end\n        end\n        if best then s.guide(p.pos, bx, y, bz, ms) end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"67a10d79-1ed5-f5ec-beeb-8cfaab3fc8d6",
+								true,
+							},
+							
+							{
+								"257dad03-d5f4-02e0-afc8-2f5afd27ccd6",
+								true,
+							},
+						},
+						name = "Turrets, jumps and pods",
+						uuid = "6bce22d6-35e5-2162-bae4-02dffc45f672",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "67a10d79-1ed5-f5ec-beeb-8cfaab3fc8d6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local a = eventArgs.aoeID\nreturn (eventArgs.contentID == 9650 and (a == 20476 or a == 20479 or a == 20480 or a == 20614 or a == 20617))\n    or (eventArgs.contentID == 9651 and (a == 20464 or a == 20465))",
+						dequeueIfLuaFalse = true,
+						name = "905P - Match event",
+						uuid = "257dad03-d5f4-02e0-afc8-2f5afd27ccd6",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Bunker] 905P - Turrets, jumps and pods",
+			uuid = "20188db3-ff19-c715-b0d5-b49f7c95fd55",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 917 then return end\ndata.pb3 = data.pb3 or {}\nlocal s = data.pb3\nlocal m, id = eventArgs.markerID, eventArgs.entityID\nif s.mark == m and s.started and TimeSince(s.started) < 4000 then\n    s.aim(s.boss, id, m == 230, m == 230 and 5660 or 6860, p.id)\nelse\n    s.early = s.early or {}\n    s.early[id] = {mark = m, at = Now()}\nend",
+						conditions = 
+						{
+							
+							{
+								"f0a23c7f-978c-d4e7-9a2c-016d7425607e",
+								true,
+							},
+							
+							{
+								"8013e482-a45a-6ea3-a403-7d3cc44181e4",
+								true,
+							},
+							
+							{
+								"1daa924d-b445-935b-909e-d78ecf035c06",
+								true,
+							},
+						},
+						name = "Marked players",
+						uuid = "3d125b18-36da-449e-a66e-f1eba0deb7d1",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "f0a23c7f-978c-d4e7-9a2c-016d7425607e",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							172,
+							230,
+						},
+						name = "Marker IDs",
+						uuid = "8013e482-a45a-6ea3-a403-7d3cc44181e4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local m = eventArgs.markerID\nreturn eventArgs.entityContentID == 0 and (m == 230 or m == 172)",
+						dequeueIfLuaFalse = true,
+						name = "905P - Match event",
+						uuid = "1daa924d-b445-935b-909e-d78ecf035c06",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Bunker] 905P - Marked players",
+			uuid = "a76b199c-3c1a-9656-8ae1-ae3c8cf49680",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 917 then return end\ndata.pb3 = data.pb3 or {}\nlocal s = data.pb3\ns.orbs = s.orbs or {}\nlocal id = eventArgs.entityID\nlocal old = s.orbs[id]\nif old and old ~= \"\" then\n    Argus.deleteTimedShape(old)\n    s.orbs[id] = nil\nend\nif eventArgs.isVisible then\n    -- Location highlight only. An orb disappears immediately on collision and can respawn.\n    local d = TensorCore.getCachedDrawer(0x664C23FF, nil, 0xA05726FF, 0xEE9858FF, 1.7)\n    s.orbs[id] = d:addTimedCircleOnEnt(7750, id, 1.0, 0, false, true)\nend",
+						conditions = 
+						{
+							
+							{
+								"00d29fcd-6971-de51-9445-1f1f7db8b470",
+								true,
+							},
+							
+							{
+								"ced1005c-b90c-6f05-9642-5b36f3128cfd",
+								true,
+							},
+						},
+						name = "Moving orbs",
+						uuid = "5d629720-b830-674b-af0c-92d04d6f03b7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "00d29fcd-6971-de51-9445-1f1f7db8b470",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.entityContentID == 9664 and eventArgs.wasVisible ~= eventArgs.isVisible",
+						dequeueIfLuaFalse = true,
+						name = "905P - Match event",
+						uuid = "ced1005c-b90c-6f05-9642-5b36f3128cfd",
+						version = 3,
+					},
+				},
+			},
+			eventType = 22,
+			name = "[Bunker] 905P - Moving orbs",
+			uuid = "e99d5b8b-7c76-fbe5-b8b4-77664650939c",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used = true\nlocal p = TensorCore.mGetPlayer()\nif not p or p.localmapid ~= 917 then return end\n-- Each tether endpoint is an immobile Chemical Burn helper. Screens supply the count.\nlocal d = TensorCore.getCachedDrawer(0x442CFF72, nil, 0x842CFF72, 0xDE63FF89, 2.5)\nd:addTimedCircleOnEnt(15050, eventArgs.newTargetID, 3, 0, false, true)",
+						conditions = 
+						{
+							
+							{
+								"47477f4b-1aa9-113c-b005-1ce6c11fe737",
+								true,
+							},
+							
+							{
+								"1b9deaeb-e11c-b076-b036-4f85296510ee",
+								true,
+							},
+						},
+						name = "Soak pads",
+						uuid = "1dd3d852-d6af-84bb-b2f7-42bd2707699e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "47477f4b-1aa9-113c-b005-1ce6c11fe737",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.sourceEntityContentID == 9650 and eventArgs.newTetherID == 123 and eventArgs.newTargetContentID == 9650",
+						dequeueIfLuaFalse = true,
+						name = "905P - Match event",
+						uuid = "1b9deaeb-e11c-b076-b036-4f85296510ee",
+						version = 3,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[Bunker] 905P - Soak pads",
+			uuid = "8ceb8e0e-c6ca-cf83-b16f-3abb00d93b78",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal me,e=TensorCore.mGetPlayer(),eventArgs\nif not me or me.localmapid~=917 then return end\nlocal id,now=e.spellID,Now()\nlocal ms=math.floor(e.channelTimeMax*1000+400)\ndata.pb4=data.pb4 or {}\nlocal s=data.pb4\nif id==20920 or id==20912 then\n    TensorCore.addAlertText(ms,\"Raidwide\",0.6,2,false)\nelseif id==20897 then\n    TensorCore.addAlertText(ms,\"Clones repeat the next blade\",0.6,2,false)\nelseif id==20902 then\n    s.compression=now\n    s.pads={}\n    TensorCore.addAlertText(4000,\"Cover empty towers\",0.6,1,false)\nelseif id==20894 then\n    s.four={at=now,boss=e.entityID,marks={},hits=0,beams={},circles={}}\nelseif id==20901 or id==20913 then\n    local actor=TensorCore.mGetEntity(e.entityID)\n    local q=actor and actor.pos\n    if not q then return end\n    if id==20901 then\n        if not s.grid or now-s.grid.at>2000 then s.grid={at=now,lanes={},life=ms} end\n        s.grid.lanes[e.entityID]={x=q.x,z=q.z}\n        return\n    end\n    -- Each split opens a four-yalm gap on either side of its travel axis.\n    if not s.spin or now-s.spin.at>2800 then s.spin={at=now} end\n    local a=s.spin\n    if math.abs(q.x-200)>33 then a.z=q.z elseif math.abs(q.z+700)>33 then a.x=q.x end\n    if a.x and a.z and not a.done and me.pos then\n        a.done=true\n        local x,z=a.x,a.z\n        local h=TensorCore.getHeadingToTarget2(me.pos.x,me.pos.y,me.pos.z,x,-480,z)\n        TensorCore.getCachedDrawer(0x5000FF00,0x5000FF00,0x5000FF00,0xFF00FF00,2)\n            :addTimedCircle(ms,x,-480,z,1.8,0,false,true)\n        TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n            :addTimedArrow(ms,x-7*math.sin(h),-480,z-7*math.cos(h),h,4,1,3,3,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY)\n    end\nelse\n    local t=e.targetID\n    if not t or e.targetContentID~=0 then return end\n    local stack,tank=id==20891,id==20909\n    local d=stack and TensorCore.getCachedDrawer(0x4038EE55,nil,0x7038EE55,0xFF55FF55,2)\n        or tank and TensorCore.getCachedDrawer(0x50FF0080,nil,0x70D520FF,0xFFFF80EF,2)\n        or TensorCore.getCachedDrawer(0x230000FF,nil,0x380000FF,0xCC3030FF,1)\n    if stack then\n        ms=ms+2600\n        TensorCore.addAlertText(ms,\"Stack for all 3 hits\",0.65,1,false)\n    elseif me.id==t then\n        TensorCore.addAlertText(ms,tank and \"Tankbuster  /  Separate\" or \"Spread\",0.65,3,false)\n    end\n    d:addTimedCircleOnEnt(ms,t,6,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"9f92bf79-4e39-3e0f-b24f-1b1bae0185f6",
+								true,
+							},
+							
+							{
+								"e0f4efd3-c187-2e0b-b9f6-3e9dd1b63d04",
+								true,
+							},
+							
+							{
+								"429d9f4a-eeec-fca9-8e84-aa8808459190",
+								true,
+							},
+						},
+						name = "Split, pods and marked hits",
+						uuid = "12708ecd-2b80-33fb-b280-f3e00ef9bb83",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "9f92bf79-4e39-3e0f-b24f-1b1bae0185f6",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20913,
+							20918,
+							20920,
+							20891,
+							20894,
+							20902,
+							20909,
+							20910,
+							20912,
+							20897,
+							20901,
+						},
+						uuid = "e0f4efd3-c187-2e0b-b9f6-3e9dd1b63d04",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local c,id=eventArgs.entityContentID,eventArgs.spellID\nreturn (c==9647 and id==20913) or (c==9646 and (id==20918 or id==20920))\n    or (c==9644 and (id==20891 or id==20894 or id==20902 or id==20909 or id==20910 or id==20912 or id==20897))\n    or (c==9648 and id==20901)",
+						dequeueIfLuaFalse = true,
+						name = "2P - Match event",
+						uuid = "429d9f4a-eeec-fca9-8e84-aa8808459190",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Bunker] 2P - Split, pods and marked hits",
+			uuid = "ef63128f-7f51-695b-aaa9-14dfaeff1f26",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e,p=eventArgs,TensorCore.mGetPlayer()\nif not p or p.localmapid~=917 or not p.pos or not e.x or not e.z then return end\nlocal x,z,id,now=e.x,e.z,e.aoeID,Now()\nlocal ms=math.floor(e.duration*1000+400)\nlocal danger=TensorCore.getCachedDrawer(0x240000FF,nil,0x390000FF,0xBE3131FF,1.2)\nlocal ok=TensorCore.getCachedDrawer(0x3C20FF40,nil,0x5420FF40,0xFF65FF82,2)\ndata.pb4=data.pb4 or {}\nlocal s=data.pb4\nif id==20906 or id==20911 or id==20919 or id==20939 then\n    if id==20939 and s.fake and now-s.fake<8400 then return end\n    danger:addTimedCircle(ms,x,-480,z,(id==20911 or id==20919) and 6 or 8,0,false,true)\nelseif id==20914 then\n    -- Only outline the inner edge. The two fills would obscure the second split.\n    local u,v=math.sin(e.heading),math.cos(e.heading)\n    danger:addTimedRect(ms,x-70*v,-480,z+70*u,140,0.42,e.heading+math.pi/2,0,false,true)\nelseif id==20915 or id==21536 then\n    -- Use the recorded AOE origin and facing. The channel event still has the old facing.\n    danger:addTimedRect(ms,x,-480,z,85,id==20915 and 11 or 20,e.heading,0,false,true)\nelseif id==21535 then\n    danger:addTimedCircle(ms,x,-480,z,20,0,false,true)\nelseif id>=20888 and id<=20890 then\n    -- A Forced Transfer is still pending. Never send anyone to the starting position.\n    if not s.blade or now-s.blade.at>1500 then s.blade={at=now,kind=id,life=ms,centers={}} end\n    local a=s.blade\n    a.centers[#a.centers+1]={x=x,z=z}\nelseif id==20916 or id==21537 then\n    -- Small stand-in indicator, not an estimate of the full inner safe radius.\n    ok:addTimedCircle(ms,x,-480,z,2.4,0,false,true)\n    if not s.inside or now-s.inside.at>1200 then s.inside={at=now,spots={},life=ms} end\n    local a=s.inside\n    a.spots[#a.spots+1]={x=x,z=z}\nend",
+						conditions = 
+						{
+							
+							{
+								"9f7c8e5b-1e2e-f56f-b186-673238239406",
+								true,
+							},
+							
+							{
+								"6d2dcc89-2ef6-67e8-b283-d298560009be",
+								true,
+							},
+						},
+						name = "Blades and ground circles",
+						uuid = "6c850c66-c7eb-4ad3-9323-39d48c393dd4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "9f7c8e5b-1e2e-f56f-b186-673238239406",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local c,id=eventArgs.contentID,eventArgs.aoeID\nreturn (c==9646 and (id==20914 or id==20915 or id==20916 or id==20919))\n    or ((c==9644 or c==9645) and (id==20906 or id==20911 or id==20939\n        or (id>=21535 and id<=21537) or (id>=20888 and id<=20890)))",
+						dequeueIfLuaFalse = true,
+						name = "2P - Match event",
+						uuid = "6d2dcc89-2ef6-67e8-b283-d298560009be",
+						version = 3,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Bunker] 2P - Blades and ground circles",
+			uuid = "c7571d5d-9cad-cd68-aaca-6336bf46bbc3",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.pb4\nlocal a=s and s.four\nlocal p=TensorCore.mGetPlayer()\nif not a or not p or p.localmapid~=917 or TimeSince(a.at)>6000 then return end\nlocal n,t=eventArgs.markerID-78,eventArgs.entityID\nif a.marks[n] then return end\na.marks[n]=t\nlocal jump=n==1 or n==3\nlocal life=({8500,10900,15300,17750})[n]-TimeSince(a.at)\nif p.id==t then\n    TensorCore.addAlertText(life,\"#\"..n..(jump and \"  /  Circle out\" or \"  /  Aim line away\"),0.7,3,false)\nend\nif jump then\n    local ring=TensorCore.getCachedDrawer(0x310000FF,nil,0x500000FF,0xED3030FF,2)\n    a.circles[n]=ring:addTimedCircleOnEnt(life,t,6,0,false,true)\nelse\n    TensorCore.getCachedDrawer(0x5000ABFF,nil,0x7700ABFF,0xFF00DFFF,2)\n        :addTimedCircleOnEnt(life,t,1.35,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"f13c08ee-978e-f720-a848-2b2daf7e8c49",
+								true,
+							},
+							
+							{
+								"60f23e9b-0f2e-df50-90d0-67ac9b1e004f",
+								true,
+							},
+							
+							{
+								"a2b2e8e4-f2f5-563f-ba41-c7abad7cdab3",
+								true,
+							},
+						},
+						name = "Four Parts numbers",
+						uuid = "49f45827-da17-b14a-8f78-6d8335bf41a7",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "f13c08ee-978e-f720-a848-2b2daf7e8c49",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							79,
+							80,
+							81,
+							82,
+						},
+						name = "Marker IDs",
+						uuid = "60f23e9b-0f2e-df50-90d0-67ac9b1e004f",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nreturn e.entityContentID==0 and e.markerID>=79 and e.markerID<=82",
+						dequeueIfLuaFalse = true,
+						name = "2P - Match event",
+						uuid = "a2b2e8e4-f2f5-563f-ba41-c7abad7cdab3",
+						version = 3,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Bunker] 2P - Four Parts numbers",
+			uuid = "1494134f-38ce-baa2-888e-ebffdfe2ad06",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal me,e=TensorCore.mGetPlayer(),eventArgs\nif not me or me.localmapid~=917 then return end\nlocal src=TensorCore.mGetEntity(e.sourceEntityID)\nlocal dest=TensorCore.mGetEntity(e.newTargetID)\nlocal q=src and src.pos\nif not q then return end\ndata.pb4=data.pb4 or {}\nlocal s,now=data.pb4,Now()\nif e.newTetherID==117 then\n    TensorCore.getCachedDrawer(0x270000FF,nil,0x420000FF,0xCC3030FF,1.5)\n        :addTimedCircle(8520,q.x,-480,q.z,8,0,false,true)\n    s.fake=now\n    return\nend\n-- The spark travels from the target to the SOURCE. The other tether detonates instead.\nlocal b=dest and dest.pos\nif not b then return end\nif not s.moves or now-s.moves.at>1500 then s.moves={at=now,list={}} end\nlocal a=s.moves.list\na[#a+1]={ox=b.x,oz=b.z,x=q.x,z=q.z}\nlocal glow=TensorCore.getCachedDrawer(0x5500CFFF,nil,0x8000CFFF,0xFF55EFFF,2)\nglow:addTimedDonut(6650,q.x,-480,q.z,2.7,3.35,0,false,true)\nglow:addTimedLine(6200,b.x,-479.8,b.z,q.x,-479.8,q.z,2,2,0)\nif s.pads then\n    for _,v in pairs(s.pads) do\n        if (v.x-b.x)^2+(v.z-b.z)^2<1 and now-v.at<13000 then\n            if v.mark and v.mark~=\"\" then Argus.deleteTimedShape(v.mark) v.mark=nil end\n            TensorCore.getCachedDrawer(0x3320FF60,nil,0x4420FF60,0xFF66FF88,2)\n                :addTimedCircle(7040,q.x,-480,q.z,2,0,false,true)\n            break\n        end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"aa59d600-fb41-4943-93fa-580710c039a3",
+								true,
+							},
+							
+							{
+								"7ff83968-d81c-e753-b162-70dbf4f081af",
+								true,
+							},
+						},
+						name = "Transfer and decoys",
+						uuid = "838ceb3f-7e76-714b-9b1c-b5b27c805c21",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "aa59d600-fb41-4943-93fa-580710c039a3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nreturn e.sourceEntityContentID==9644 and e.newTargetContentID==9644 and (e.newTetherID==116 or e.newTetherID==117)",
+						dequeueIfLuaFalse = true,
+						name = "2P - Match event",
+						uuid = "7ff83968-d81c-e753-b162-70dbf4f081af",
+						version = 3,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[Bunker] 2P - Transfer and decoys",
+			uuid = "f64db269-7ce2-af85-9588-b9b778979202",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s,e=data.pb4,eventArgs\nif not s then return end\nif e.spellID==20903 or e.spellID==20904 then\n    s.pads=nil\n    return\nend\nlocal a=s.four\nif not a or TimeSince(a.at)>19500 or (a.last and TimeSince(a.last)<450) then return end\nlocal n=a.hits+1\nif (e.spellID==20895)~=(n%2==1) then return end\na.last=Now()\na.hits=n\nlocal old=a.circles[n] or a.beams[n]\nif old and old~=\"\" then Argus.deleteTimedShape(old) end\nif a.beams[n+1] and a.beams[n+1]~=\"\" then\n    Argus.deleteTimedShape(a.beams[n+1])\n    a.beams[n+1]=nil\nend\nif n==4 then s.four=nil end",
+						conditions = 
+						{
+							
+							{
+								"fb75e9b5-95cc-57c8-b31b-f4549e89bed0",
+								true,
+							},
+							
+							{
+								"5b302bdc-e4e3-95d1-bbcf-c50ec1526b6d",
+								true,
+							},
+							
+							{
+								"da487087-dd4f-3bc4-bff7-32adccf6c0fb",
+								true,
+							},
+						},
+						name = "Resolve hits",
+						uuid = "75427a9c-e831-4bb0-ba88-cea6947a5d1f",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "fb75e9b5-95cc-57c8-b31b-f4549e89bed0",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Cast IDs",
+						spellIDList = 
+						{
+							20895,
+							20896,
+							20903,
+							20904,
+						},
+						uuid = "5b302bdc-e4e3-95d1-bbcf-c50ec1526b6d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local e=eventArgs\nreturn e.entityContentID==9644 and (e.spellID==20895 or e.spellID==20896 or e.spellID==20903 or e.spellID==20904)",
+						dequeueIfLuaFalse = true,
+						name = "2P - Match event",
+						uuid = "da487087-dd4f-3bc4-bff7-32adccf6c0fb",
+						version = 3,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Bunker] 2P - Resolve hits",
+			uuid = "2d60335a-9102-ec85-9fb3-8245e8bec8b4",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p,e=TensorCore.mGetPlayer(),eventArgs\nif not p or p.localmapid~=917 or math.abs(e.y+480)>2 then return end\ndata.pb4=data.pb4 or {}\nlocal s,now=data.pb4,Now()\ns.pads=s.pads or {}\nlocal ms=10030\nif s.compression and now-s.compression>14000 and now-s.compression<29000 then ms=14200 end\nif s.moves and now-s.moves.at>6000 and now-s.moves.at<8700 then ms=3050 end\nlocal d=TensorCore.getCachedDrawer(0x3220FF60,nil,0x4520FF60,0xFF66FF88,2)\ns.pads[e.entityID]={x=e.x,z=e.z,at=now,mark=d:addTimedCircle(ms,e.x,-480,e.z,2,0,false,true)}",
+						conditions = 
+						{
+							
+							{
+								"a02c155c-7794-e899-a41c-389d730f75cf",
+								true,
+							},
+							
+							{
+								"4a49c135-38b4-17d6-9376-e248e1a5e407",
+								true,
+							},
+						},
+						name = "Compression towers",
+						uuid = "0eff19eb-e2a6-4886-ba88-59a8a4427b39",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "a02c155c-7794-e899-a41c-389d730f75cf",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return eventArgs.keyID==2011246 and eventArgs.state==2 and eventArgs.type==7",
+						dequeueIfLuaFalse = true,
+						name = "2P - Match event",
+						uuid = "4a49c135-38b4-17d6-9376-e248e1a5e407",
+						version = 3,
+					},
+				},
+			},
+			eventType = 29,
+			name = "[Bunker] 2P - Compression towers",
+			uuid = "f9712cda-2a16-c8aa-8992-6ec70c856e18",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal me,s=TensorCore.mGetPlayer(),data.pb4\nif not me or me.localmapid~=917 or not me.pos or not s then return end\nlocal now,p=Now(),me.pos\nlocal function track(list,id)\n    if list and id and id~=\"\" then list[#list+1]=id end\nend\nlocal function pin(x,z,ms,list)\n    if ms<150 or math.abs(x-200)>29 or math.abs(z+700)>29 then return end\n    track(list,TensorCore.getCachedDrawer(0x4020FF50,nil,0x6020FF50,0xFF66FF88,2)\n        :addTimedCircle(ms,x,-480,z,1.3,0,false,true))\n    local h=TensorCore.getHeadingToTarget2(p.x,p.y,p.z,x,-480,z)\n    if math.abs(x-200-7*math.sin(h))>29 or math.abs(z+700-7*math.cos(h))>29 then\n        h=TensorCore.getHeadingToTarget2(200,-480,-700,x,-480,z)\n    end\n    track(list,TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n        :addTimedArrow(ms,x-7*math.sin(h),-480,z-7*math.cos(h),h,4,1,3,3,0,false,Argus2.RenderFlags.FLAG_RENDER_OVERLAY))\nend\nlocal function nearest(spots,life)\n    local best,d\n    for _,q in ipairs(spots) do\n        local r=(q.x-p.x)^2+(q.z-p.z)^2\n        if not d or r<d then best,d=q,r end\n    end\n    if best then pin(best.x,best.z,life) end\nend\nlocal a=s.inside\nif a and now-a.at>=180 then\n    nearest(a.spots,a.life-(now-a.at))\n    s.inside=nil\nend\na=s.blade\nif a and now-a.at>=300 then\n    local left=a.life-(now-a.at)\n    if left<=0 then s.blade=nil\n    elseif s.moves and math.abs(s.moves.at-a.at)<2500 then\n        local land={}\n        for _,q in ipairs(a.centers) do\n            for _,b in ipairs(s.moves.list) do\n                if (b.ox-q.x)^2+(b.oz-q.z)^2<2.25 then land[#land+1]=b break end\n            end\n        end\n        if #land>0 then\n            if a.kind==20890 then\n                nearest(land,left)\n            elseif a.kind==20888 then\n                local hot=TensorCore.getCachedDrawer(0x240000FF,nil,0x390000FF,0xBE3131FF,1.2)\n                for _,b in ipairs(land) do hot:addTimedCircle(left,b.x,-480,b.z,20,0,false,true) end\n            else\n                TensorCore.addAlertText(3200,\"Watch the blade at the gold ring\",0.6,2,false)\n            end\n            s.blade=nil\n        end\n    end\nend\na=s.four\nif a then\n    local age=now-a.at\n    if age>18100 or age<0 then s.four=nil\n    else\n        local n=(a.hits>=2 or age>10900) and 4 or 2\n        local t=a.marks[n]\n        -- Predict from the jump target, then anchor the line on 2P after the actual jump.\n        local b=a.hits==n-1 and a.boss or a.marks[n-1]\n        local life=(n==2 and 10900 or 17750)-age\n        if t and b and not a.beams[n] and life>0 and TensorCore.mGetEntity(b) and TensorCore.mGetEntity(t) then\n            a.beams[n]=TensorCore.getCachedDrawer(0x210000FF,nil,0x350000FF,0xDC3060FF,1.3)\n                :addTimedRectOnEnt(life,b,85,12,t,0,true,false,true)\n        end\n    end\nend\na=s.grid\nif a and now-a.at>550 then\n    local ms=a.life-(now-a.at)\n    s.grid=nil\n    if ms<=0 then return end\n    local xx,zz={},{}\n    local function band(u)\n        local k=math.floor((u+30)/15)\n        if k>=0 and k<=3 and math.abs(u-15*k+22.5)<1 then return k+1 end\n    end\n    for _,q in pairs(a.lanes) do\n        local x,z=q.x,q.z\n        if s.moves and math.abs(s.moves.at-a.at)<2000 then\n            for _,b in ipairs(s.moves.list) do\n                if (b.ox-x)^2+(b.oz-z)^2<1 then x,z=b.x,b.z break end\n            end\n        end\n        local i,j=band(x-200),band(z+700)\n        if i and math.abs(z+700)>32 then xx[i]=true\n        elseif j and math.abs(x-200)>32 then zz[j]=true end\n    end\n    local lane=TensorCore.getCachedDrawer(0x320000FF,nil,0x450000FF,0xBD5050FF,1)\n    s.gridMarks={}\n    local bx,bz,nx,nz=nil,nil,0,0\n    for i=1,4 do\n        local off=(i-2.5)*15\n        if xx[i] then track(s.gridMarks,lane:addTimedRect(ms,200+off,-480,-730,60,0.65,0,0,false,true))\n        else bx=200+off nx=nx+1 end\n        if zz[i] then track(s.gridMarks,lane:addTimedRect(ms,170,-480,-700+off,60,0.65,math.pi/2,0,false,true))\n        else bz=-700+off nz=nz+1 end\n    end\n    if nx==1 and nz==1 then pin(bx,bz,ms,s.gridMarks) end\nend",
+						conditions = 
+						{
+							
+							{
+								"f4ff09f2-96a3-b469-8ea3-ce99345635d3",
+								true,
+							},
+							
+							{
+								"660f01d1-9fb2-1074-b387-b23637ee38ae",
+								true,
+							},
+						},
+						name = "Landing and lane arrows",
+						uuid = "c24f5d7b-a216-64ce-844f-c3f4b15b106b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "f4ff09f2-96a3-b469-8ea3-ce99345635d3",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local s=data.pb4\nreturn s~=nil and (s.inside~=nil or s.grid~=nil or s.blade~=nil or s.four~=nil)",
+						dequeueIfLuaFalse = true,
+						name = "2P - Pending draws",
+						uuid = "660f01d1-9fb2-1074-b387-b23637ee38ae",
+						version = 3,
+					},
+				},
+			},
+			name = "[Bunker] 2P - Landing and lane arrows",
+			throttleTime = 100,
+			uuid = "1cb8792f-ed1e-8f2e-9901-5c9cf19c213e",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif data.pb4 and data.pb4.gridMarks then\n    for _,id in ipairs(data.pb4.gridMarks) do Argus.deleteTimedShape(id) end\nend\nif data.pb3 and data.pb3.orbs then\n    for _,id in pairs(data.pb3.orbs) do\n        if id and id~=\"\" then Argus.deleteTimedShape(id) end\n    end\nend\ndata.pb1,data.pb2,data.pb3,data.pb4=nil,nil,nil,nil",
+						conditions = 
+						{
+							
+							{
+								"cff47d55-e58c-051b-998d-fc5434912a7d",
+								true,
+							},
+							
+							{
+								"bfd85e7b-692c-f7b4-ae69-9916b506f675",
+								true,
+							},
+						},
+						name = "Combat end cleanup",
+						uuid = "7b673b6b-fd17-3ccf-9e01-98d9b31d925e",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							917,
+						},
+						name = "Bunker 917",
+						uuid = "cff47d55-e58c-051b-998d-fc5434912a7d",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return not eventArgs.inCombat and (data.pb1 or data.pb2 or data.pb3 or data.pb4)~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Match event",
+						uuid = "bfd85e7b-692c-f7b4-ae69-9916b506f675",
+						version = 3,
+					},
+				},
+			},
+			eventType = 30,
+			name = "[Bunker] Combat end cleanup",
+			uuid = "fd2fa5ff-3b17-771d-9b6f-d8ea0e135746",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif data.pb4 and data.pb4.gridMarks then\n    for _,id in ipairs(data.pb4.gridMarks) do Argus.deleteTimedShape(id) end\nend\nif data.pb3 and data.pb3.orbs then\n    for _,id in pairs(data.pb3.orbs) do\n        if id and id~=\"\" then Argus.deleteTimedShape(id) end\n    end\nend\ndata.pb1,data.pb2,data.pb3,data.pb4=nil,nil,nil,nil",
+						conditions = 
+						{
+							
+							{
+								"e601fed2-5b8c-ba87-974b-8a167bfc8e86",
+								true,
+							},
+						},
+						name = "Wipe cleanup",
+						uuid = "05ac6182-775d-7762-b94b-e13ddb38f4c4",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return (data.pb1 or data.pb2 or data.pb3 or data.pb4)~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Match event",
+						uuid = "e601fed2-5b8c-ba87-974b-8a167bfc8e86",
+						version = 3,
+					},
+				},
+			},
+			eventType = 9,
+			name = "[Bunker] Wipe cleanup",
+			uuid = "94a9e3d1-597a-9565-90da-a7e3b81bb652",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif data.pb4 and data.pb4.gridMarks then\n    for _,id in ipairs(data.pb4.gridMarks) do Argus.deleteTimedShape(id) end\nend\nif data.pb3 and data.pb3.orbs then\n    for _,id in pairs(data.pb3.orbs) do\n        if id and id~=\"\" then Argus.deleteTimedShape(id) end\n    end\nend\ndata.pb1,data.pb2,data.pb3,data.pb4=nil,nil,nil,nil",
+						conditions = 
+						{
+							
+							{
+								"779eeac2-bc38-c51b-9dfe-f0f6914180dc",
+								true,
+							},
+						},
+						name = "Zone change cleanup",
+						uuid = "c972896b-2941-5429-a732-f367db73af9b",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "return (data.pb1 or data.pb2 or data.pb3 or data.pb4)~=nil",
+						dequeueIfLuaFalse = true,
+						name = "Match event",
+						uuid = "779eeac2-bc38-c51b-9dfe-f0f6914180dc",
+						version = 3,
+					},
+				},
+			},
+			eventType = 11,
+			name = "[Bunker] Zone change cleanup",
+			uuid = "c94a196d-d86e-2203-a02d-8d2d3e4f4ae6",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
