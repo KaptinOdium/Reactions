@@ -7770,6 +7770,154 @@ local tbl =
 			uuid = "c94a196d-d86e-2203-a02d-8d2d3e4f4ae6",
 			version = 2,
 		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal a=eventArgs\nif a.entityContentID~=9985 or (a.spellID~=24973 and a.spellID~=24974) then return end\nif Argus.getEntityModel(a.entityID)~=13033 then return end\nlocal ch=a.channelTimeMax\nif not ch or ch<1 or ch>12 then return end\ndata.nierProgramWave={id=a.entityID,color=a.spellID==24973 and 2632 or 2633,hit=Now()+ch*1000}",
+						conditions = 
+						{
+							
+							{
+								"0f6959c9-07dd-e8f2-9e6c-23291f9a6ff4",
+								true,
+							},
+							
+							{
+								"5341c43c-8b09-62af-97e6-179be932b037",
+								true,
+							},
+						},
+						name = "Track wave snapshot",
+						uuid = "0dfbb360-9130-7878-a859-b3520bfc6326",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "0f6959c9-07dd-e8f2-9e6c-23291f9a6ff4",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "White or black wave",
+						spellIDList = 
+						{
+							24973,
+							24974,
+						},
+						uuid = "5341c43c-8b09-62af-97e6-179be932b037",
+						version = 3,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[NieR] Red Girl - Program Waves",
+			uuid = "f104dde0-3165-518c-ad45-948de740a96f",
+			version = 2,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal p=TensorCore.mGetPlayer()\nif not p or p.localmapid~=966 or not p.alive or not p.pos then return end\nlocal white=TensorCore.hasBuff(p,2632)\nlocal black=TensorCore.hasBuff(p,2633)\nif (not white and not black) or (white and black) then return end\nlocal color=white and 2632 or 2633\nlocal now=Now()\nlocal pos=p.pos\nlocal s=data.nierProgram\n-- Use only the targetable sphere in this player's room. Ignore the duplicate model.\nlocal units=TensorCore.entityList(\"contentid=9983;9984;9985;9986;9987\")\nlocal core,r2\nfor id,e in pairs(units) do\n    if e.contentid==9985 and e.targetable and e.alive and e.pos and\n       math.abs(e.pos.y-pos.y)<2 and Argus.getEntityModel(id)==13033 then\n        local d=(e.pos.x-pos.x)^2+(e.pos.z-pos.z)^2\n        if d<44^2 and (not r2 or d<r2) then core,r2=e,d end\n    end\nend\nif not core then\n    if s and s.moving and now>=s.last and now-s.last<750 then Player:Stop() end\n    data.nierProgram=nil\n    return\nend\nif not s or s.id~=core.id or now<s.last or now-s.last>3000 then\n    s={id=core.id,clear=now+650,move=0,fire=0,switch=0,lock=0}\n    data.nierProgram=s\nend\ns.last=now\nlocal c=core.pos\nlocal px,pz=pos.x-c.x,pos.z-c.z\nlocal wave=data.nierProgramWave\n-- If enabled partway through a cast, reconstruct its deadline from the live channel.\nlocal ci=core.castinginfo\nif ci and type(ci.channeltime)==\"number\" and (ci.channelingid==24973 or ci.channelingid==24974) and\n   (not wave or wave.id~=core.id or wave.hit<now-650) and ci.channeltime>=0 and ci.channeltime<7.7 then\n    wave={id=core.id,color=ci.channelingid==24973 and 2632 or 2633,hit=now+7700-ci.channeltime*1000}\n    data.nierProgramWave=wave\nend\nlocal guard\nif wave and wave.id==core.id and wave.hit-now<=3100 and wave.hit-now>=-600 then guard=wave.color end\nlocal wall,wd,rod,rd,rank\nfor id,e in pairs(units) do\n    local k=e.contentid\n    if k~=9985 and e.targetable and e.alive and e.attackable and e.pos and math.abs(e.pos.y-c.y)<2 then\n        local x,z=e.pos.x-c.x,e.pos.z-c.z\n        local d=(x-px)^2+(z-pz)^2\n        local radius=x*x+z*z\n        if (k==9986 or k==9987) and r2>20^2 and radius>=22^2 and radius<=30^2 and\n           x*px+z*pz>0 and d<20^2 and (not wd or d<wd) then\n            wall,wd=e,d\n        elseif (k==9983 or k==9984) and radius<14^2 and r2<=20^2 then\n            local need=k==9983 and 2632 or 2633\n            if not guard or guard==need then\n                local score=math.sqrt(d)+(color==need and 0 or 2)\n                if e.castinginfo and e.castinginfo.channelingid==24615 then score=score-6 end\n                if not rank or score<rank then rod,rd,rank=e,d,score end\n            end\n        end\n    end\nend\n-- A wall can vanish one pulse before its successor becomes targetable.\nif wall then s.clear=now+650 end\nlocal waiting=not wall and r2>20^2 and now<s.clear\nlocal target=wall or rod or core\nlocal dist=math.sqrt(wd or rd or r2)\nlocal k=target.contentid\nlocal need\nif k==9986 or k==9984 then need=2633\nelseif k==9987 or k==9983 then need=2632 end\n-- Wave is a 22y circle. Work through the outer walls in the attacking color.\nif guard and (not wall or r2<=24^2) then need=guard end\nlocal hold=waiting or (guard and need==guard and color~=guard and r2>22^2 and not wall)\nlocal t=target.pos\nlocal stop=wall and 3.2 or (rod and 6 or 4)\n-- Each movement request has its own nearby endpoint, even if the profile is disabled.\nif not hold and dist>stop+1.3 then\n    if now>=s.move or s.goal~=target.id then\n        local step=math.min(3.8,dist-stop)/dist\n        s.moving=Player:MoveToStraight(pos.x+(t.x-pos.x)*step,pos.y,pos.z+(t.z-pos.z)*step,0.3)\n        s.move=now+500\n        s.goal=target.id\n    end\nelseif s.moving then\n    Player:Stop()\n    s.moving=false\n    s.move=0\nend\nif waiting or now<s.lock or ActionList:IsCasting() then return end\nif s.pending then\n    if color~=s.pending and now<s.confirm then return end\n    s.pending=nil\nend\n-- A switch is a toggle. Wait for the Program buff before issuing another command.\nif need and need~=color then\n    if now<s.switch then return end\n    local swap=ActionList:Get(1,white and 24621 or 24622)\n    if swap and swap:IsReady(p.id) and swap:Cast(p.id) then\n        s.pending=need\n        s.confirm=now+1250\n        s.switch=now+1500\n        s.lock=now+550\n    else s.switch=now+240 end\n    return\nend\nif not target.attackable or dist>9.6 then return end\nif ((k==9986 or k==9984) and white) or ((k==9987 or k==9983) and black) then return end\nif now<s.fire then return end\nlocal fire=ActionList:Get(1,white and 24619 or 24620)\nif not fire or not fire:IsReady(target.id) then return end\n-- Address the entity directly. Don't depend on the user's selected target.\nif dist>0.15 and not fire:IsFacing(target.id) then Player:SetFacing(t.x,t.y,t.z) end\nif fire:Cast(target.id) then\n    s.fire=now+1250\n    s.lock=now+550\nelse s.fire=now+280 end",
+						conditions = 
+						{
+							
+							{
+								"58d3b05d-bc85-b8e1-8bde-9591d9b347a5",
+								true,
+							},
+							
+							{
+								"6351ba8a-e68e-fda4-a453-e72280a387d8",
+								true,
+							},
+						},
+						name = "Advance, switch and fire",
+						uuid = "1b5573dd-cf61-2856-894f-ea3e0052701d",
+						version = 2.1,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							966,
+						},
+						name = "Tower 966",
+						uuid = "58d3b05d-bc85-b8e1-8bde-9591d9b347a5",
+						version = 3,
+					},
+				},
+				
+				{
+					data = 
+					{
+						buffCheckType = 5,
+						buffIDList = 
+						{
+							2632,
+							2633,
+						},
+						category = "Self",
+						dequeueIfLuaFalse = true,
+						matchAnyBuff = true,
+						name = "In hacking program",
+						uuid = "6351ba8a-e68e-fda4-a453-e72280a387d8",
+						version = 3,
+					},
+				},
+			},
+			name = "[NieR] Red Girl - Auto Hacking",
+			throttleTime = 120,
+			uuid = "11e49d28-a93f-1224-a5aa-ad800f3dafc7",
+			version = 2,
+		},
 	}, 
 	inheritedProfiles = 
 	{
