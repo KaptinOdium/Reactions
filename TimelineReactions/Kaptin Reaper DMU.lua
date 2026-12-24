@@ -7,6 +7,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "782ff47e-51cb-9b9a-0a00-28140c34a6ae",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "d12cbef6-16fa-e362-cc83-0baccef1ace6",
 			},
@@ -578,6 +589,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "f6fd8470-bd66-673c-a2ea-aed24f3528a0",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "5572ada8-9777-6604-799a-1aea4c0dc458",
 			},
@@ -656,6 +678,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "4e8e60bc-65d5-8af0-4a36-6f767d679fac",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "7475a844-1c62-7438-a37d-1adab06cb0f4",
 			},
@@ -670,14 +703,39 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "2e39226d-984c-e829-d00d-37436ba33f5d",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "059ba1ed-f782-da79-3c75-c75f2389dc9d",
 			},
 			inheritanceRoot = "store\\anyone\\dmu\\main",
 			objectType = "folder",
 		},
-	}, 
-	[10] = 
+	},
+	
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "eb910d16-af0f-f172-ef64-9f9c4e9b26c6",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+	},
+	
 	{
 		
 		{
@@ -691,8 +749,19 @@ local tbl =
 			objectType = "folder",
 		},
 	},
-	[11] = 
+	
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "c34480a1-ea27-b3f5-9781-5d2b15b15811",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -705,7 +774,7 @@ local tbl =
 			objectType = "folder",
 		},
 	},
-	[12] = 
+	
 	{
 		
 		{
@@ -718,7 +787,7 @@ local tbl =
 			inheritanceRoot = "store\\anyone\\dmu\\main",
 			objectType = "folder",
 		},
-	},
+	}, 
 	[15] = 
 	{
 		
@@ -760,6 +829,17 @@ local tbl =
 	},
 	[17] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "85c85dc7-bcf8-aee3-98c5-b91da42eabf7",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -893,6 +973,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "65e178b2-f457-536e-d14a-235088c3f762",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "583ce9b6-4002-c8c2-38b8-6b58a5192fe6",
 			},
@@ -999,6 +1090,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "5acb2aa4-3280-5c10-3279-210201417694",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "b1dceb7c-f3ca-6fc8-eedb-c29a2fe7932c",
 			},
@@ -1061,6 +1163,17 @@ local tbl =
 	},
 	[38] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "c109dda0-34ab-f6d4-9506-c04e60459cd0",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -1280,6 +1393,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "2e84aad2-aa5a-a79e-4fee-5630c1749a82",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "3953b316-22ec-7a32-1ba6-ed781f65e4c6",
 			},
@@ -1289,6 +1413,17 @@ local tbl =
 	},
 	[44] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "dfa7ee4f-f021-af03-86b5-de91c4a9837f",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -1387,6 +1522,17 @@ local tbl =
 	},
 	[53] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "40aa58b7-46cd-bf73-0245-aa6579b13d27",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -1498,6 +1644,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "8c28ae8a-fa0c-9556-180e-ca582533b4ba",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "e6f6adde-9c64-55fa-3da5-7630ab0cbece",
 			},
@@ -1579,6 +1736,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "0e09eaa7-6d16-5d3b-eb7a-515991f80657",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "769d9f03-d529-d907-3ad4-23e996610873",
 			},
@@ -1633,6 +1801,20 @@ local tbl =
 				uuid = "b7ceafa4-0850-92f0-2ec3-07d6b2621b94",
 			},
 			inheritanceRoot = "store\\anyone\\dmu\\main",
+			objectType = "folder",
+		},
+	},
+	[72] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "b98c623a-be82-1746-d817-70d443a1112a",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
 			objectType = "folder",
 		},
 	},
@@ -2146,6 +2328,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "f520e415-4544-6519-c096-8a0f9623c745",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "store\\anyone\\dmu\\main",
 				uuid = "430c0f85-6d31-23a9-61f7-4b3bc63a6835",
 			},
@@ -2627,6 +2820,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "0a52e29b-c65e-28e7-a624-04714274784b",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "8a08f8e1-1ff3-f57d-4c7c-2a4f1240cf51",
 			},
@@ -2708,6 +2912,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "b80fe169-f55a-3f1d-6064-28e39229db19",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "fd7e5d77-6d0d-13cb-8fe7-8fd938f38667",
 			},
@@ -2728,6 +2943,17 @@ local tbl =
 	},
 	[93] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "4e5480bb-ad55-991f-c57e-9051b6ef64eb",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2786,6 +3012,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "87fb1885-269d-8321-7843-897b0fced235",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "d6cd55e3-2f34-32bf-7049-e441e4c13913",
 			},
@@ -2795,6 +3032,17 @@ local tbl =
 	},
 	[102] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "eddd3f40-434c-990c-eb79-57722114d530",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2860,6 +3108,20 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[106] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "a107124c-6bab-2100-96d2-7996d69a2c7c",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+	},
 	[107] = 
 	{
 		
@@ -2917,6 +3179,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "7b0ed219-7929-8795-418b-9e8b77d65b49",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "91311367-194a-6473-5df5-ec912073e557",
 			},
@@ -2926,6 +3199,17 @@ local tbl =
 	},
 	[113] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "DMU kaptin small draws ",
+				uuid = "3460f061-75cc-6df5-5cce-ebf30498d7b1",
+			},
+			inheritanceRoot = "DMU kaptin small draws ",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -2990,6 +3274,17 @@ local tbl =
 	},
 	[122] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "c005570a-23c8-de46-35a2-9508b98b18fa",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -3068,6 +3363,17 @@ local tbl =
 	},
 	[135] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "7f88e4fe-c93a-7b32-f4ac-c6a02bdbb3ae",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -3179,6 +3485,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "25ec1c03-a403-5b37-959f-6335020192b3",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "e3953ef9-e27f-580d-ac8d-04139256f429",
 			},
@@ -3216,6 +3533,17 @@ local tbl =
 	},
 	[148] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "30078b92-2266-5796-875e-cce8244f4102",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -3412,6 +3740,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "703da260-f8f3-2694-6ac4-c38ec3204350",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "b30f2818-9b3d-232c-90e7-f9c6d097a408",
 			},
@@ -3435,6 +3774,17 @@ local tbl =
 	},
 	[153] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "4ad1616e-91dd-ad52-3bf5-078085eea6de",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -3529,6 +3879,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "e0b4f80a-3929-6df6-1396-7f8cda3ab9fa",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "c3078f12-a539-c67e-5594-4e1465eda842",
 			},
@@ -3563,6 +3924,17 @@ local tbl =
 	},
 	[159] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "cb1d5e58-de57-9e1c-0c60-8c26d081a508",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -3739,6 +4111,17 @@ local tbl =
 	},
 	[171] = 
 	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "0c9a4ba6-ef81-b10a-2d4f-e9a831b18996",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
 		
 		{
 			data = 
@@ -3935,6 +4318,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "3fa00cf8-c3a3-7c6c-b782-1a96a77f58a8",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "b67a2ca0-e856-55f4-a69e-9a1e00651290",
 			},
@@ -4107,6 +4501,20 @@ local tbl =
 			objectType = "folder",
 		},
 	},
+	[204] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "c3542e0b-7385-d3bf-1b8a-7485e43ba1bb",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+	},
 	[208] = 
 	{
 		
@@ -4220,6 +4628,17 @@ local tbl =
 			data = 
 			{
 				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "7d8e8ed1-6413-e35d-67ea-697bc0bcf841",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
+			objectType = "folder",
+		},
+		
+		{
+			data = 
+			{
+				displayPath = "",
 				name = "Lj\\umad\\draws_lpdu",
 				uuid = "8d8fc22f-ef5b-0c0b-5dd3-84413cd70e5f",
 			},
@@ -4288,6 +4707,20 @@ local tbl =
 				uuid = "b29c54ce-2f07-c072-45ea-9480349704fe",
 			},
 			inheritanceRoot = "store\\anyone\\dmu\\main",
+			objectType = "folder",
+		},
+	},
+	[226] = 
+	{
+		
+		{
+			data = 
+			{
+				displayPath = "",
+				name = "Lj\\umad\\rpr_autosim",
+				uuid = "86cb4b03-00a7-3197-db32-28ad0494de33",
+			},
+			inheritanceRoot = "Lj\\umad\\rpr_autosim",
 			objectType = "folder",
 		},
 	},
@@ -4560,6 +4993,8 @@ local tbl =
 	{
 		"store\\anyone\\dmu\\main",
 		"Lj\\umad\\draws_lpdu",
+		"Lj\\umad\\rpr_autosim",
+		"DMU kaptin small draws ",
 	},
 	timelineName = "dmu",
 	version = "1.5.5",
