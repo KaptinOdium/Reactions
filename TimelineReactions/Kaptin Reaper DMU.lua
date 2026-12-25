@@ -92,7 +92,7 @@ local tbl =
 							},
 							name = "Potion hold - expires in 1s",
 							uuid = "35c484ee-6f9f-25c0-a146-8894d161b122",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -110,7 +110,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "519a42ac-c4d3-d77a-933f-f89647d82b34",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -120,7 +120,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "537802d7-15a7-ad48-97f5-ceb2edd54d3f",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -132,7 +132,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "8dcac637-b80c-2a50-a15e-5e3f242fd507",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -143,7 +143,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "0365aa10-b3f3-b778-899c-76b64464308d",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -157,7 +157,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "132dfad6-0987-4428-a48c-1ea8453c43f1",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -168,7 +168,7 @@ local tbl =
 							conditionLua = "-- F03: reserve the opener potion for the first later party burst.\n-- 60s only excludes the opener; actual Arcane Circle cooldown controls release.\nlocal elapsed = TensorReactions_CurrentCombatTimer\nif type(elapsed) ~= \"number\" or elapsed < 0 then return false end\nif elapsed < 60 then return true end\nlocal a = ActionList:Get(1, 24405)\nif not a or a.isoncd ~= true then return false end\nif type(a.cd) ~= \"number\" or type(a.cdmax) ~= \"number\" or a.cdmax <= 0 then return false end\nreturn math.max(0, a.cdmax - a.cd) > 8 and a.cd > 6",
 							name = "Hold until burst",
 							uuid = "e7075fa0-eb55-18fa-80f6-370de9ca99a1",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -182,7 +182,7 @@ local tbl =
 				timerEndOffset = 182.26042222126,
 				timerStartOffset = -15.261765625,
 				uuid = "d1ea0a6f-f4a7-0a2f-9f83-d4ff2e3bac5d",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -237,7 +237,7 @@ local tbl =
 							potType = 4,
 							usePot = true,
 							uuid = "13670da5-58e2-ca91-93b8-d3e213d8449d",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -255,7 +255,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "bafe0d20-b9db-18d0-88bb-0dee988c8a57",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -265,7 +265,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "d22cab38-642f-1434-a17c-e26c849cb94b",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -277,7 +277,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "59a104b3-eb42-69c5-a34d-de516b7db3da",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -288,7 +288,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "e3dcda51-64af-e14f-a7c0-764030c69783",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -302,7 +302,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "290904d0-20ae-8788-aa5e-368ada915afc",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -313,7 +313,7 @@ local tbl =
 							conditionLua = "local a = ActionList:Get(1, 24405)\nif not a or type(a.isoncd) ~= \"boolean\" then return false end\nif not a.isoncd then return true end\nif type(a.cd) ~= \"number\" or type(a.cdmax) ~= \"number\" or a.cdmax <= 0 then return false end\nreturn math.max(0, a.cdmax - a.cd) <= 8 or a.cd <= 6",
 							name = "Arcane Circle window",
 							uuid = "f990da54-93f9-fc3c-9521-f738750684df",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -324,7 +324,7 @@ local tbl =
 							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nif not p or not t or t.alive ~= true or t.attackable ~= true or t.targetable ~= true then return false end\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nreturn TensorCore.getDistance2d(p.pos, t.pos) <= 3 + t.hitradius",
 							name = "Live melee target",
 							uuid = "7ee3810b-b7bb-3f7f-bfb4-b3081d3c4030",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -336,7 +336,7 @@ local tbl =
 				timerEndOffset = 182.238234375,
 				timerStartOffset = 44.738234375,
 				uuid = "1891dbf7-515b-8704-8381-935340b0ee5c",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -381,7 +381,7 @@ local tbl =
 							},
 							name = "Track own successful casts",
 							uuid = "3498814e-8d18-7f5d-a678-bc95a46b437b",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -414,7 +414,7 @@ local tbl =
 								24392,
 							},
 							uuid = "18b2581c-20ec-3cbc-8e1c-16b1134c8000",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -429,7 +429,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "05181fcf-7334-7da3-b682-c77e4644b951",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -441,7 +441,7 @@ local tbl =
 							dequeueIfLuaFalse = true,
 							name = "Own cast",
 							uuid = "3c38d745-4e9c-5bb9-b03d-3c52979f9565",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -454,7 +454,7 @@ local tbl =
 				timerEndOffset = 1200,
 				timerStartOffset = -15.261765480042,
 				uuid = "64535336-0095-5119-b7bc-7f74b4b2cbe9",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -479,7 +479,7 @@ local tbl =
 							},
 							name = "Discard dead cycle",
 							uuid = "f69bfedc-dc88-f1da-8039-6d8497fb2e29",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -497,7 +497,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "11cef048-b68a-152c-927a-e483e18dd3b7",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -510,7 +510,7 @@ local tbl =
 				timerEndOffset = 1200,
 				timerStartOffset = -15.261765480042,
 				uuid = "25d58769-2a25-5c0e-85b0-a04836af27de",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -534,7 +534,7 @@ local tbl =
 							},
 							gVar = "ACR_TensorReaper3_TripleEnshroud",
 							uuid = "6b228643-809a-2945-b3ad-255298251bf3",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -552,7 +552,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "889347a6-1241-670a-abcf-372b74d35e43",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -564,7 +564,7 @@ local tbl =
 				timerEndOffset = -12.461765289307,
 				timerStartOffset = -14.461765289307,
 				uuid = "db24ac94-2630-def8-97f4-ef26253b62fe",
-				version = 2,
+				version = 2.1,
 			},
 		},
 	},
@@ -1237,7 +1237,7 @@ local tbl =
 							},
 							name = "Potion hold - expires in 1s",
 							uuid = "55bf5c47-ee4c-15d3-b56f-aee05f37dd5a",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -1255,7 +1255,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "df9ac8e8-7f90-3f1c-86a5-d1a40c5294b0",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -1265,7 +1265,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "33b5d04e-9f47-76f4-8055-71c2dd529920",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -1277,7 +1277,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "26bf5989-0f36-0715-a41c-1fd2311fb825",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -1288,7 +1288,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "8e91feae-618b-bbec-94ac-572c5d2f994c",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -1302,7 +1302,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "b918343f-4f49-0611-bf72-262cf3e4d91a",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -1315,7 +1315,7 @@ local tbl =
 				timelineIndex = 38,
 				timerEndOffset = 229.93739488292,
 				uuid = "a2dd33aa-2af5-2a5e-89d6-0933bc28eee3",
-				version = 2,
+				version = 2.1,
 			},
 		},
 	},
@@ -1892,7 +1892,7 @@ local tbl =
 							},
 							name = "Cancel pending Gluttony",
 							uuid = "3351f05f-c6c5-a18e-99db-daa7efd4e276",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -1907,7 +1907,7 @@ local tbl =
 							dequeueIfLuaFalse = true,
 							name = "Kefka lost",
 							uuid = "99493a60-d7a6-2505-ab9a-75c18bcb1161",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -1922,7 +1922,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "6e255793-433c-15fb-b848-7112a066679e",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -1935,7 +1935,7 @@ local tbl =
 				timerEndOffset = 1,
 				timerStartOffset = -25,
 				uuid = "dca217f2-0e35-ce5b-8472-391c0326d47b",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -1944,6 +1944,51 @@ local tbl =
 			{
 				actions = 
 				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.kaptinRprDmuTrial.pending = nil\nself.used = true",
+							conditions = 
+							{
+								
+								{
+									"84efbe3d-0e1a-92a7-acb2-e3011e0e0815",
+									true,
+								},
+								
+								{
+									"bf05090a-712d-e5b2-9082-2f6557470423",
+									true,
+								},
+								
+								{
+									"d9abfc61-7a7c-c745-b26a-87d46beabc9a",
+									true,
+								},
+								
+								{
+									"1118eb03-2d67-f6c2-afc5-187563b800a5",
+									true,
+								},
+								
+								{
+									"197c8f97-74d3-2734-81d8-fd7fe7305509",
+									true,
+								},
+								
+								{
+									"e87c3b13-4c10-3ef6-aec7-f9159f68cf6f",
+									true,
+								},
+							},
+							name = "Clear expired Gluttony request",
+							uuid = "ac204410-0b38-6b69-b91c-2efc5c8770ec",
+							version = 2.2,
+						},
+						inheritedIndex = 1,
+					},
 					
 					{
 						data = 
@@ -1979,7 +2024,7 @@ local tbl =
 							},
 							targetType = "Current Target",
 							uuid = "6fb148e6-68ce-9ee4-9323-c11e7d65d88a",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -1997,7 +2042,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "bf05090a-712d-e5b2-9082-2f6557470423",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2007,7 +2052,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "d9abfc61-7a7c-c745-b26a-87d46beabc9a",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2025,7 +2070,7 @@ local tbl =
 							category = "Self",
 							name = "No pending cycle or spender",
 							uuid = "1118eb03-2d67-f6c2-afc5-187563b800a5",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2038,7 +2083,7 @@ local tbl =
 							conditionType = 4,
 							name = "Gluttony ready",
 							uuid = "197c8f97-74d3-2734-81d8-fd7fe7305509",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2046,10 +2091,34 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s = data.kaptinRprDmuTrial\nif s and s.trialActive then return false end\nif not s or not s.known or s.active ~= false or not s.pending then return false end\nlocal q = s.pending\nlocal p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nlocal clock = TensorReactions_CurrentTimer\nlocal age = (Now() - q.at) / 1000\n-- No stale request after death, a timeline resync, target loss or target change.\nif not p or not p.alive or p.id ~= s.playerID\n    or age < 0 or age > 3\n    or clock < 356.48132335556 or clock >= 379.98132335556\n    or math.abs((clock - q.timeline) - age) > 0.75\n    or not t or t.id ~= q.targetID or t.contentid ~= 7131\n    or not t.alive or not t.attackable or not t.targetable then\n  s.pending = nil\n  return false\nend\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nif TensorCore.getDistance2d(p.pos, t.pos) > 3 + t.hitradius then return false end\nif ACR_TensorReaper3_CD ~= true or ACR_TensorReaper3_Gluttony ~= true\n    or ACR_TensorReaper3_SoulGauge ~= true then return false end\nlocal gcd = ActionList:Get(1, 24373)\nlocal gluttony = ActionList:Get(1, 24393)\nif not gcd or not gluttony or type(gcd.recasttime) ~= \"number\"\n    or gcd.recasttime < 1.5 or gcd.recasttime > 3 then return false end\n-- Two complete GCDs plus 1.5s for application/latency, rechecked at every attempt.\nlocal budget = 2 * gcd.recasttime + 1.5\nif clock + budget >= 381.48132335556 then\n  s.pending = nil\n  return false\nend\nlocal design = TensorCore.getBuff(t, 2586, p.id)\nif not design or type(design.duration) ~= \"number\" or design.duration <= budget then return false end\n-- Native validation proves current Soul/resource eligibility; no guessed gauge index.\nreturn gluttony:CanCastResult(t.id) == 0",
+							conditionLua = "local s = data.kaptinRprDmuTrial\nif s and s.trialActive then return false end\nif not s or not s.known or s.active ~= false or not s.pending then return false end\nlocal q = s.pending\nlocal p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nlocal clock = TensorReactions_CurrentTimer\nlocal age = (Now() - q.at) / 1000\n-- No stale request after death, a timeline resync, target loss or target change.\nif not p or not p.alive or p.id ~= s.playerID\n    or age < 0 or age > 3\n    or clock < 356.48132335556 or clock >= 379.98132335556\n    or math.abs((clock - q.timeline) - age) > 0.75\n    or not t or t.id ~= q.targetID or t.contentid ~= 7131\n    or not t.alive or not t.attackable or not t.targetable then\n  return false\nend\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nif TensorCore.getDistance2d(p.pos, t.pos) > 3 + t.hitradius then return false end\nif ACR_TensorReaper3_CD ~= true or ACR_TensorReaper3_Gluttony ~= true\n    or ACR_TensorReaper3_SoulGauge ~= true then return false end\nlocal gcd = ActionList:Get(1, 24373)\nlocal gluttony = ActionList:Get(1, 24393)\nif not gcd or not gluttony or type(gcd.recasttime) ~= \"number\"\n    or gcd.recasttime < 1.5 or gcd.recasttime > 3 then return false end\n-- Two complete GCDs plus 1.5s for application/latency, rechecked at every attempt.\nlocal budget = 2 * gcd.recasttime + 1.5\nif clock + budget >= 381.48132335556 then\n  return false\nend\nlocal design = TensorCore.getBuff(t, 2586, p.id)\nif not design or type(design.duration) ~= \"number\" or design.duration <= budget then return false end\n-- Native validation proves current Soul/resource eligibility; no guessed gauge index.\nreturn gluttony:CanCastResult(t.id) == 0",
 							name = "Fresh Perfectio; two hits fit",
 							uuid = "9bfe0583-12bd-d6b7-82d0-92c3020d5103",
-							version = 3,
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s = data.kaptinRprDmuTrial\nif s and s.trialActive then return false end\nif not s or not s.known or s.active ~= false or not s.pending then return false end\nlocal q = s.pending\nlocal p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nlocal clock = TensorReactions_CurrentTimer\nlocal age = (Now() - q.at) / 1000\n-- No stale request after death, a timeline resync, target loss or target change.\nif not p or not p.alive or p.id ~= s.playerID\n    or age < 0 or age > 3\n    or clock < 356.48132335556 or clock >= 379.98132335556\n    or math.abs((clock - q.timeline) - age) > 0.75\n    or not t or t.id ~= q.targetID or t.contentid ~= 7131\n    or not t.alive or not t.attackable or not t.targetable then\n  return true\nend\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nif TensorCore.getDistance2d(p.pos, t.pos) > 3 + t.hitradius then return false end\nif ACR_TensorReaper3_CD ~= true or ACR_TensorReaper3_Gluttony ~= true\n    or ACR_TensorReaper3_SoulGauge ~= true then return false end\nlocal gcd = ActionList:Get(1, 24373)\nlocal gluttony = ActionList:Get(1, 24393)\nif not gcd or not gluttony or type(gcd.recasttime) ~= \"number\"\n    or gcd.recasttime < 1.5 or gcd.recasttime > 3 then return false end\n-- Two complete GCDs plus 1.5s for application/latency, rechecked at every attempt.\nlocal budget = 2 * gcd.recasttime + 1.5\nreturn clock + budget >= 381.48132335556",
+							name = "Perfectio request expired",
+							uuid = "e87c3b13-4c10-3ef6-aec7-f9159f68cf6f",
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionUUID = "6fb148e6-68ce-9ee4-9323-c11e7d65d88a",
+							category = "Action",
+							comparator = 2,
+							dequeueIfLuaFalse = true,
+							name = "Gluttony unused",
+							uuid = "84efbe3d-0e1a-92a7-acb2-e3011e0e0815",
+							version = 5,
 						},
 					},
 				},
@@ -2061,7 +2130,7 @@ local tbl =
 				timerEndOffset = -1.5,
 				timerStartOffset = -25,
 				uuid = "50e3687a-c7e8-7f21-a43b-a6a78b171dc1",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -2091,7 +2160,7 @@ local tbl =
 							},
 							name = "Arm selected cycle",
 							uuid = "be2bec93-1cec-b073-9d4e-937ba56454ae",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 					
@@ -2119,8 +2188,48 @@ local tbl =
 							},
 							targetType = "Current Target",
 							uuid = "c775a1d4-7431-e7f2-b3e5-bc87a0bffc88",
-							version = 2.1,
+							version = 2.2,
 						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.kaptinRprDmuTrial\ns.trialActive=false\ns.trialAbortedCycle=s.trialCycleAt\ns.trialResult=\"cancelled: target, life, age or clock\"\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"783ccb40-5d94-0796-8bbe-1cfd46bdbd33",
+									true,
+								},
+								
+								{
+									"b255a56c-fe1c-99bf-a992-02235be72874",
+									true,
+								},
+								
+								{
+									"f6869a44-9298-cf42-ba32-911e34bdb9e6",
+									true,
+								},
+								
+								{
+									"bd8c76cb-cab9-3077-b5fd-10f779e52d77",
+									true,
+								},
+								
+								{
+									"d3f8d600-4b17-e9ba-9e0d-a2aee669f911",
+									true,
+								},
+							},
+							name = "Cancel P2 trial before Perfectio",
+							uuid = "24369c58-3534-a603-b8c2-b64eb74b37f3",
+							version = 2.2,
+						},
+						inheritedIndex = 3,
 					},
 					
 					{
@@ -2152,8 +2261,53 @@ local tbl =
 							},
 							targetType = "Current Target",
 							uuid = "f2a2a4c2-c35f-31aa-81cb-7fdba985aefd",
-							version = 2.1,
+							version = 2.2,
 						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "local s=data.kaptinRprDmuTrial\ns.trialActive=false\ns.trialAbortedCycle=s.trialCycleAt\ns.trialResult=\"cancelled: target, life, age or clock\"\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"f19f0189-3a4f-04ee-8a4f-16b654032735",
+									true,
+								},
+								
+								{
+									"b255a56c-fe1c-99bf-a992-02235be72874",
+									true,
+								},
+								
+								{
+									"f6869a44-9298-cf42-ba32-911e34bdb9e6",
+									true,
+								},
+								
+								{
+									"bd8c76cb-cab9-3077-b5fd-10f779e52d77",
+									true,
+								},
+								
+								{
+									"3b27f352-406e-bb35-beeb-841eaccf8742",
+									true,
+								},
+								
+								{
+									"d3f8d600-4b17-e9ba-9e0d-a2aee669f911",
+									true,
+								},
+							},
+							name = "Cancel P2 trial before Gluttony",
+							uuid = "22ca7c6c-c646-d2db-9324-5d128c3eb646",
+							version = 2.2,
+						},
+						inheritedIndex = 5,
 					},
 					
 					{
@@ -2190,7 +2344,7 @@ local tbl =
 							},
 							targetType = "Current Target",
 							uuid = "e9b5ac62-eaa9-12e6-a445-ba996e6b3d73",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -2208,7 +2362,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "b255a56c-fe1c-99bf-a992-02235be72874",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2216,10 +2370,10 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "-- Gauge indices verified against the 2026-09-19 live Reaper dummy capture.\nlocal s = data.kaptinRprDmuTrial\nlocal p, t = TensorCore.mGetPlayer(), TensorCore.mGetTarget()\nlocal now, clock = Now(), TensorReactions_CurrentTimer\nif not s or not p or not t or not p.alive or not p.incombat\n    or not t.alive or not t.attackable or not t.targetable or t.contentid ~= 7131\n    or s.playerID ~= p.id or s.cycleTargetID ~= t.id\n    or s.known ~= true or s.active ~= true\n    or not s.sacrAt or not s.cycleAt or s.sacrAt < s.cycleAt\n    or now < s.sacrAt or now - s.cycleAt > 30000\n    or clock < 356.48132335556 or clock >= 379.98132335556 then return false end\nif ACR_TensorReaper3_CD ~= true or ACR_TensorReaper3_Enshroud ~= true\n    or ACR_TensorReaper3_Gluttony ~= true or ACR_TensorReaper3_SoulGauge ~= true\n    or ACR_TensorReaper3_NoHolds ~= false then return false end\nlocal g = p.gauge\nfor i=1,5 do\n  if type(g[i]) ~= \"number\" or g[i] ~= g[i] or g[i] % 1 ~= 0 then return false end\nend\nlocal soul, shroud, enshroudMs, lemure, void = g[1],g[2],g[3],g[4],g[5]\nif soul < 50 or soul > 100 or shroud < 0 or shroud > 100\n    or enshroudMs <= 0 or enshroudMs > 30000\n    or lemure < 2 or lemure > 5 or void < 0 or void >= 2\n    or s.reapingCount ~= 5-lemure then return false end\nif s.trialActive and (s.trialCycleAt ~= s.cycleAt\n    or s.trialReapings ~= s.reapingCount or s.trialStage ~= \"armed\") then return false end\nif s.trialAbortedCycle == s.cycleAt then return false end\nif TensorCore.hasBuff(p,2587) or TensorCore.hasBuff(p,3858)\n    or TensorCore.hasBuff(p,3860) or TensorCore.hasBuff(p,3857) then return false end\nlocal occulta, design = TensorCore.getBuff(p,3859), TensorCore.getBuff(t,2586,p.id)\nif not occulta or not design or type(occulta.duration)~=\"number\"\n    or type(design.duration)~=\"number\" then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal comm, glut = ActionList:Get(1,24398), ActionList:Get(1,24393)\nlocal reap, perf, ex = ActionList:Get(1,24395), ActionList:Get(1,36973), ActionList:Get(1,36970)\nif not comm or not glut or not reap or not perf or not ex\n    or comm.id~=24398 or glut.id~=24393 or glut.recasttime~=60 then return false end\nif type(comm.cdmax)~=\"number\" or type(comm.cd)~=\"number\"\n    or type(glut.cdmax)~=\"number\" or type(glut.cd)~=\"number\"\n    or type(comm.casttime)~=\"number\" or comm.casttime<=0\n    or type(reap.recasttime)~=\"number\" or reap.recasttime<=0\n    or type(comm.recasttime)~=\"number\" or comm.recasttime<=0\n    or type(perf.recasttime)~=\"number\" or perf.recasttime<=0\n    or type(ex.recasttime)~=\"number\" or ex.recasttime<=0 then return false end\nlocal gcdWait = math.max(0,comm.cdmax-comm.cd)\nlocal glutWait = math.max(0,glut.cdmax-glut.cd)\nlocal horizon, remaining = 381.48132335556-clock, lemure-1\nlocal chosen, zeroFinish, zeroGlut\n-- Each candidate has the same Communio/Perfectio/Gluttony/two-Executioner package.\n-- Conservative trial allowances: 0.10/Reaping, 0.25/Lemure weave, 0.80/hit,\n-- 0.20/proc update, 0.85/weave-lock, and a final 1.20s reserve.\nfor k=0,remaining do\n  local commStart=gcdWait+k*(reap.recasttime+0.10)+0.25*math.floor((void+k)/2)\n  local commHit=commStart+comm.casttime+0.80\n  local perfStart=math.max(commStart+comm.recasttime,commHit+0.20)\n  local glutStart=perfStart+0.85\n  local ex1=math.max(perfStart+perf.recasttime,glutStart+0.85)\n  local ex2=ex1+ex.recasttime\n  local finish=math.max(commHit,perfStart+0.80,glutStart+0.80,ex2+0.80)+1.20\n  local legal=glutWait<=glutStart and commHit+0.20<occulta.duration\n      and commHit+0.20<enshroudMs/1000 and finish<design.duration\n  if k==remaining and (not legal or finish<horizon) then return false end\n  if legal and finish<horizon then chosen=k end\n  if k==0 then zeroFinish,zeroGlut=finish,glutStart end\nend\nif chosen~=0 or comm:CanCastResult(t.id)~=0 then return false end\ns.n01CandidateFinish,s.n01CandidateGlut=zeroFinish,zeroGlut\nreturn true",
+							conditionLua = "-- Gauge indices verified against the 2026-09-19 live Reaper dummy capture.\nlocal s = data.kaptinRprDmuTrial\nlocal p, t = TensorCore.mGetPlayer(), TensorCore.mGetTarget()\nlocal now, clock = Now(), TensorReactions_CurrentTimer\nif not s or not p or not t or not p.alive or not p.incombat\n    or not t.alive or not t.attackable or not t.targetable or t.contentid ~= 7131\n    or s.playerID ~= p.id or s.cycleTargetID ~= t.id\n    or s.known ~= true or s.active ~= true\n    or not s.sacrAt or not s.cycleAt or s.sacrAt < s.cycleAt\n    or now < s.sacrAt or now - s.cycleAt > 30000\n    or clock < 356.48132335556 or clock >= 379.98132335556 then return false end\nif ACR_TensorReaper3_CD ~= true or ACR_TensorReaper3_Enshroud ~= true\n    or ACR_TensorReaper3_Gluttony ~= true or ACR_TensorReaper3_SoulGauge ~= true\n    or ACR_TensorReaper3_NoHolds ~= false then return false end\nlocal g = p.gauge\nfor i=1,5 do\n  if type(g[i]) ~= \"number\" or g[i] ~= g[i] or g[i] % 1 ~= 0 then return false end\nend\nlocal soul, shroud, enshroudMs, lemure, void = g[1],g[2],g[3],g[4],g[5]\nif soul < 50 or soul > 100 or shroud < 0 or shroud > 100\n    or enshroudMs <= 0 or enshroudMs > 30000\n    or lemure < 2 or lemure > 5 or void < 0 or void >= 2\n    or s.reapingCount ~= 5-lemure then return false end\nif s.trialActive and (s.trialCycleAt ~= s.cycleAt\n    or s.trialReapings ~= s.reapingCount or s.trialStage ~= \"armed\") then return false end\nif s.trialAbortedCycle == s.cycleAt then return false end\nif TensorCore.hasBuff(p,2587) or TensorCore.hasBuff(p,3858)\n    or TensorCore.hasBuff(p,3860) or TensorCore.hasBuff(p,3857) then return false end\nlocal occulta, design = TensorCore.getBuff(p,3859), TensorCore.getBuff(t,2586,p.id)\nif not occulta or not design or type(occulta.duration)~=\"number\"\n    or type(design.duration)~=\"number\" then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal comm, glut = ActionList:Get(1,24398), ActionList:Get(1,24393)\nlocal reap, perf, ex = ActionList:Get(1,24395), ActionList:Get(1,36973), ActionList:Get(1,36970)\nif not comm or not glut or not reap or not perf or not ex\n    or comm.id~=24398 or glut.id~=24393 or glut.recasttime~=60 then return false end\nif type(comm.cdmax)~=\"number\" or type(comm.cd)~=\"number\"\n    or type(glut.cdmax)~=\"number\" or type(glut.cd)~=\"number\"\n    or type(comm.casttime)~=\"number\" or comm.casttime<=0\n    or type(reap.recasttime)~=\"number\" or reap.recasttime<=0\n    or type(comm.recasttime)~=\"number\" or comm.recasttime<=0\n    or type(perf.recasttime)~=\"number\" or perf.recasttime<=0\n    or type(ex.recasttime)~=\"number\" or ex.recasttime<=0 then return false end\nlocal gcdWait = math.max(0,comm.cdmax-comm.cd)\nlocal glutWait = math.max(0,glut.cdmax-glut.cd)\nlocal horizon, remaining = 381.48132335556-clock, lemure-1\nlocal chosen\n-- Each candidate has the same Communio/Perfectio/Gluttony/two-Executioner package.\n-- Conservative trial allowances: 0.10/Reaping, 0.25/Lemure weave, 0.80/hit,\n-- 0.20/proc update, 0.85/weave-lock, and a final 1.20s reserve.\nfor k=0,remaining do\n  local commStart=gcdWait+k*(reap.recasttime+0.10)+0.25*math.floor((void+k)/2)\n  local commHit=commStart+comm.casttime+0.80\n  local perfStart=math.max(commStart+comm.recasttime,commHit+0.20)\n  local glutStart=perfStart+0.85\n  local ex1=math.max(perfStart+perf.recasttime,glutStart+0.85)\n  local ex2=ex1+ex.recasttime\n  local finish=math.max(commHit,perfStart+0.80,glutStart+0.80,ex2+0.80)+1.20\n  local legal=glutWait<=glutStart and commHit+0.20<occulta.duration\n      and commHit+0.20<enshroudMs/1000 and finish<design.duration\n  if k==remaining and (not legal or finish<horizon) then return false end\n  if legal and finish<horizon then chosen=k end\nend\nif chosen~=0 or comm:CanCastResult(t.id)~=0 then return false end\nreturn true",
 							name = "Verified resources; package fits",
 							uuid = "5d83b918-2683-a895-9b0b-4ddaee86fe2b",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2230,7 +2384,7 @@ local tbl =
 							category = "Action",
 							name = "Trial armed",
 							uuid = "f6869a44-9298-cf42-ba32-911e34bdb9e6",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2238,10 +2392,10 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not s or not s.trialActive then return false end\nlocal age=(now-s.trialAt)/1000\nif not p or not t or not p.alive or not p.incombat or not t.alive\n    or not t.targetable or not t.attackable or t.contentid~=7131\n    or p.id~=s.playerID or t.id~=s.trialTargetID\n    or s.trialCycleAt~=s.cycleAt or not s.known\n    or age<0 or age>15 or clock<356.48132335556 or clock>=379.98132335556\n    or math.abs((clock-s.trialTimeline)-age)>0.75 then\n  s.trialActive=false\n  s.trialAbortedCycle=s.trialCycleAt\n  s.trialResult=\"cancelled: target, life, age or clock\"\n  return false\nend\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Gluttony~=true\n    or ACR_TensorReaper3_SoulGauge~=true or ACR_TensorReaper3_NoHolds~=false then return false end\nlocal g=p.gauge\nif type(g[1])~=\"number\" or g[1]<50 or g[1]>100\n    or g[3]~=0 or g[4]~=0 or s.active~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal gcd=ActionList:Get(1,24373)\nif not gcd or type(gcd.recasttime)~=\"number\" or gcd.recasttime<1.5 or gcd.recasttime>3\n    or type(gcd.cdmax)~=\"number\" or type(gcd.cd)~=\"number\" then return false end\nlocal wait=math.max(0,gcd.cdmax-gcd.cd)\nif s.trialStage~=\"communio\" or not s.communioAt\n    or s.communioAt<s.trialCycleAt or s.communioTargetID~=t.id then return false end\nlocal budget=wait+2*gcd.recasttime+2.0\nlocal parata,design=TensorCore.getBuff(p,3860),TensorCore.getBuff(t,2586,p.id)\nif not parata or not design or parata.duration<=wait+0.80\n    or design.duration<=budget or clock+budget>=381.48132335556 then return false end\nlocal action=ActionList:Get(1,36973)\nreturn action~=nil and action:CanCastResult(t.id)==0",
+							conditionLua = "local s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not s or not s.trialActive then return false end\nlocal age=(now-s.trialAt)/1000\nif not p or not t or not p.alive or not p.incombat or not t.alive\n    or not t.targetable or not t.attackable or t.contentid~=7131\n    or p.id~=s.playerID or t.id~=s.trialTargetID\n    or s.trialCycleAt~=s.cycleAt or not s.known\n    or age<0 or age>15 or clock<356.48132335556 or clock>=379.98132335556\n    or math.abs((clock-s.trialTimeline)-age)>0.75 then\n  return false\nend\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Gluttony~=true\n    or ACR_TensorReaper3_SoulGauge~=true or ACR_TensorReaper3_NoHolds~=false then return false end\nlocal g=p.gauge\nif type(g[1])~=\"number\" or g[1]<50 or g[1]>100\n    or g[3]~=0 or g[4]~=0 or s.active~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal gcd=ActionList:Get(1,24373)\nif not gcd or type(gcd.recasttime)~=\"number\" or gcd.recasttime<1.5 or gcd.recasttime>3\n    or type(gcd.cdmax)~=\"number\" or type(gcd.cd)~=\"number\" then return false end\nlocal wait=math.max(0,gcd.cdmax-gcd.cd)\nif s.trialStage~=\"communio\" or not s.communioAt\n    or s.communioAt<s.trialCycleAt or s.communioTargetID~=t.id then return false end\nlocal budget=wait+2*gcd.recasttime+2.0\nlocal parata,design=TensorCore.getBuff(p,3860),TensorCore.getBuff(t,2586,p.id)\nif not parata or not design or parata.duration<=wait+0.80\n    or design.duration<=budget or clock+budget>=381.48132335556 then return false end\nlocal action=ActionList:Get(1,36973)\nreturn action~=nil and action:CanCastResult(t.id)==0",
 							name = "Own compressed Communio confirmed",
 							uuid = "af244b6d-6779-d4e7-9e42-536026f9d133",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2257,7 +2411,7 @@ local tbl =
 							category = "Self",
 							name = "No competing spender",
 							uuid = "bd8c76cb-cab9-3077-b5fd-10f779e52d77",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2270,7 +2424,7 @@ local tbl =
 							conditionType = 4,
 							name = "Gluttony ready",
 							uuid = "3b27f352-406e-bb35-beeb-841eaccf8742",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2278,10 +2432,47 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not s or not s.trialActive then return false end\nlocal age=(now-s.trialAt)/1000\nif not p or not t or not p.alive or not p.incombat or not t.alive\n    or not t.targetable or not t.attackable or t.contentid~=7131\n    or p.id~=s.playerID or t.id~=s.trialTargetID\n    or s.trialCycleAt~=s.cycleAt or not s.known\n    or age<0 or age>15 or clock<356.48132335556 or clock>=379.98132335556\n    or math.abs((clock-s.trialTimeline)-age)>0.75 then\n  s.trialActive=false\n  s.trialAbortedCycle=s.trialCycleAt\n  s.trialResult=\"cancelled: target, life, age or clock\"\n  return false\nend\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Gluttony~=true\n    or ACR_TensorReaper3_SoulGauge~=true or ACR_TensorReaper3_NoHolds~=false then return false end\nlocal g=p.gauge\nif type(g[1])~=\"number\" or g[1]<50 or g[1]>100\n    or g[3]~=0 or g[4]~=0 or s.active~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal gcd=ActionList:Get(1,24373)\nif not gcd or type(gcd.recasttime)~=\"number\" or gcd.recasttime<1.5 or gcd.recasttime>3\n    or type(gcd.cdmax)~=\"number\" or type(gcd.cd)~=\"number\" then return false end\nlocal wait=math.max(0,gcd.cdmax-gcd.cd)\nif s.trialStage~=\"perfectio\" or not s.perfectioAt\n    or s.perfectioAt<s.communioAt then return false end\nlocal budget=math.max(wait,0.85)+gcd.recasttime+2.0\nlocal design=TensorCore.getBuff(t,2586,p.id)\nif not design or design.duration<=budget or clock+budget>=381.48132335556 then return false end\nlocal action=ActionList:Get(1,24393)\nreturn action~=nil and action:CanCastResult(t.id)==0",
+							conditionLua = "local s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not s or not s.trialActive then return false end\nlocal age=(now-s.trialAt)/1000\nif not p or not t or not p.alive or not p.incombat or not t.alive\n    or not t.targetable or not t.attackable or t.contentid~=7131\n    or p.id~=s.playerID or t.id~=s.trialTargetID\n    or s.trialCycleAt~=s.cycleAt or not s.known\n    or age<0 or age>15 or clock<356.48132335556 or clock>=379.98132335556\n    or math.abs((clock-s.trialTimeline)-age)>0.75 then\n  return false\nend\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Gluttony~=true\n    or ACR_TensorReaper3_SoulGauge~=true or ACR_TensorReaper3_NoHolds~=false then return false end\nlocal g=p.gauge\nif type(g[1])~=\"number\" or g[1]<50 or g[1]>100\n    or g[3]~=0 or g[4]~=0 or s.active~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal gcd=ActionList:Get(1,24373)\nif not gcd or type(gcd.recasttime)~=\"number\" or gcd.recasttime<1.5 or gcd.recasttime>3\n    or type(gcd.cdmax)~=\"number\" or type(gcd.cd)~=\"number\" then return false end\nlocal wait=math.max(0,gcd.cdmax-gcd.cd)\nif s.trialStage~=\"perfectio\" or not s.perfectioAt\n    or s.perfectioAt<s.communioAt then return false end\nlocal budget=math.max(wait,0.85)+gcd.recasttime+2.0\nlocal design=TensorCore.getBuff(t,2586,p.id)\nif not design or design.duration<=budget or clock+budget>=381.48132335556 then return false end\nlocal action=ActionList:Get(1,24393)\nreturn action~=nil and action:CanCastResult(t.id)==0",
 							name = "Own Perfectio; Gluttony package fits",
 							uuid = "1a22341a-7581-6c5e-85f7-f5c360986f17",
-							version = 3,
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not s or not s.trialActive then return false end\nlocal age=(now-s.trialAt)/1000\nreturn not p or not t or not p.alive or not p.incombat or not t.alive\n    or not t.targetable or not t.attackable or t.contentid~=7131\n    or p.id~=s.playerID or t.id~=s.trialTargetID\n    or s.trialCycleAt~=s.cycleAt or not s.known\n    or age<0 or age>15 or clock<356.48132335556 or clock>=379.98132335556\n    or math.abs((clock-s.trialTimeline)-age)>0.75",
+							name = "P2 trial invalid",
+							uuid = "d3f8d600-4b17-e9ba-9e0d-a2aee669f911",
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionUUID = "f2a2a4c2-c35f-31aa-81cb-7fdba985aefd",
+							category = "Action",
+							comparator = 2,
+							dequeueIfLuaFalse = true,
+							name = "Perfectio unused",
+							uuid = "783ccb40-5d94-0796-8bbe-1cfd46bdbd33",
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionUUID = "e9b5ac62-eaa9-12e6-a445-ba996e6b3d73",
+							category = "Action",
+							comparator = 2,
+							dequeueIfLuaFalse = true,
+							name = "Gluttony unused",
+							uuid = "f19f0189-3a4f-04ee-8a4f-16b654032735",
+							version = 5,
 						},
 					},
 				},
@@ -2293,7 +2484,7 @@ local tbl =
 				timerEndOffset = -1.5,
 				timerStartOffset = -25,
 				uuid = "8b6e82c1-c00e-2611-a129-79e40322dddb",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -2402,7 +2593,7 @@ local tbl =
 							},
 							name = "Potion hold - expires in 1s",
 							uuid = "78a27ba1-79d1-87af-b62a-8daf47f6511d",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -2420,7 +2611,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "a912eac7-cd11-5122-8f4a-1b9a801e7885",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2430,7 +2621,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "734adaaa-59a3-113f-8e5c-4dab1b9a2b17",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2442,7 +2633,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "42893777-1e67-a73b-8800-7b34af234382",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2453,7 +2644,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "3817a58d-47e7-7abe-ab5f-62d6b5cb447c",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2467,7 +2658,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "70001aa9-3d30-1234-8b07-32d232f51d2c",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2478,7 +2669,7 @@ local tbl =
 							conditionLua = "local a = ActionList:Get(1, 24405)\nif not a or a.isoncd ~= true then return false end\nif type(a.cd) ~= \"number\" or type(a.cdmax) ~= \"number\" or a.cdmax <= 0 then return false end\nreturn math.max(0, a.cdmax - a.cd) > 8 and a.cd > 6",
 							name = "Hold until burst",
 							uuid = "f263a13a-4551-fafc-9bb9-7f41de9c5a17",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -2491,7 +2682,7 @@ local tbl =
 				timelineIndex = 77,
 				timerEndOffset = 538.18851940454,
 				uuid = "0182935b-91c7-5cad-b4eb-73f08f23bf05",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -2551,7 +2742,7 @@ local tbl =
 							potType = 4,
 							usePot = true,
 							uuid = "c2a1d12c-14f9-ddcf-8416-2b5ac5bafd71",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -2569,7 +2760,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "6682c746-6800-7f42-b59b-c2588383e21e",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2579,7 +2770,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "b5ab172e-9ccf-839b-a5ef-6795b7d8cfd6",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2591,7 +2782,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "875235f8-26d0-d4a2-879f-1d3bcb769174",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2602,7 +2793,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "891c5c7d-6378-55e5-b69e-64d6229bd849",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2616,7 +2807,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "7f3a6575-4423-83b0-b2ce-27ee5de3d93b",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2627,7 +2818,7 @@ local tbl =
 							conditionLua = "local a = ActionList:Get(1, 24405)\nif not a or type(a.isoncd) ~= \"boolean\" then return false end\nif not a.isoncd then return true end\nif type(a.cd) ~= \"number\" or type(a.cdmax) ~= \"number\" or a.cdmax <= 0 then return false end\nreturn math.max(0, a.cdmax - a.cd) <= 8 or a.cd <= 6",
 							name = "Arcane Circle window",
 							uuid = "69c4ebf0-8b4c-b3b3-b37d-a60c963264b1",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2638,7 +2829,7 @@ local tbl =
 							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nif not p or not t or t.alive ~= true or t.attackable ~= true or t.targetable ~= true then return false end\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nreturn TensorCore.getDistance2d(p.pos, t.pos) <= 3 + t.hitradius",
 							name = "Live melee target",
 							uuid = "ed2ca6ab-3072-e183-94ea-f305527a9fd8",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -2649,7 +2840,7 @@ local tbl =
 							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nif not p or not t then return false end\nlocal fated = TensorCore.hasBuff(p, 4194)\nlocal epic = TensorCore.hasBuff(p, 4192)\nreturn (fated and not epic and t.contentid == 6052)\n  or (epic and not fated and t.contentid == 7691)",
 							name = "Assigned P3 boss",
 							uuid = "15590731-d4b7-dd41-b2f5-4036a1c5bb3f",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -2660,7 +2851,7 @@ local tbl =
 				timelineIndex = 77,
 				timerEndOffset = 70,
 				uuid = "21bb4ff3-6f79-462f-a67a-32d8160f9bc7",
-				version = 2,
+				version = 2.1,
 			},
 		},
 	},
@@ -2683,7 +2874,7 @@ local tbl =
 			{
 				name = "[Opti] Target Boss of your debuff",
 				uuid = "f1c24f07-4fe2-5ed7-9099-0443972c4ff6",
-				version = 2,
+				version = 2.1,
 			},
 			inheritedObjectUUID = "a5eab0c0-8148-2269-a73b-877cd8fcddfc",
 			inheritedOverwrites = 
@@ -2699,7 +2890,7 @@ local tbl =
 							{
 								name = "Target Chaos",
 								uuid = "8467eff0-7ba0-89d7-a89a-36c03773ba2b",
-								version = 2.1,
+								version = 2.2,
 							},
 							inheritedObjectUUID = "1f3b8fe9-7f25-1339-af67-1e4e67d0db96",
 							inheritedOverwrites = 
@@ -2748,7 +2939,7 @@ local tbl =
 							{
 								name = "Target Exdeath",
 								uuid = "a945c54a-97a7-915d-bfd9-811d39f05bd2",
-								version = 2.1,
+								version = 2.2,
 							},
 							inheritedObjectUUID = "a261ce8f-9c82-2df7-8258-d25ce4a5ac87",
 							inheritedOverwrites = 
@@ -2804,7 +2995,7 @@ local tbl =
 								name = "Self Assignment",
 								partyTargetType = "Event Entity",
 								uuid = "ffa58145-ae03-f96f-82ce-51ed924aa0f1",
-								version = 3,
+								version = 5,
 							},
 						},
 					},
@@ -3631,7 +3822,7 @@ local tbl =
 							potType = 4,
 							usePot = true,
 							uuid = "a6657626-855a-88da-8b02-321c62c4817c",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -3649,7 +3840,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "d979b80f-eff0-8213-8ea3-69e795d50fdf",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -3659,7 +3850,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "96cf166a-ef92-7f1c-94ee-b95ae06945f6",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -3671,7 +3862,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "aaaf3712-a482-d45e-93f0-24f0d02aba5c",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -3682,7 +3873,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "427a37dc-3adc-39e1-9354-82d10a30ecef",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -3696,7 +3887,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "671189cf-dc31-27db-b4e5-0fdf478477b0",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -3707,7 +3898,7 @@ local tbl =
 							conditionLua = "local a = ActionList:Get(1, 24405)\nif not a or type(a.isoncd) ~= \"boolean\" then return false end\nif not a.isoncd then return true end\nif type(a.cd) ~= \"number\" or type(a.cdmax) ~= \"number\" or a.cdmax <= 0 then return false end\nreturn math.max(0, a.cdmax - a.cd) <= 8 or a.cd <= 6",
 							name = "Arcane Circle window",
 							uuid = "074fcc6d-0088-8460-8d9b-0e7d7f6542ea",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -3718,7 +3909,7 @@ local tbl =
 							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nif not p or not t or t.alive ~= true or t.attackable ~= true or t.targetable ~= true then return false end\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nreturn TensorCore.getDistance2d(p.pos, t.pos) <= 3 + t.hitradius",
 							name = "Live melee target",
 							uuid = "43359dcd-09e3-d09d-9c06-41bff33fd1d1",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -3729,7 +3920,7 @@ local tbl =
 				timelineIndex = 150,
 				timerEndOffset = 70,
 				uuid = "310d06ca-3785-7ccf-9f9b-b522e86950ba",
-				version = 2,
+				version = 2.1,
 			},
 		},
 	},
@@ -4195,7 +4386,7 @@ local tbl =
 							potType = 4,
 							usePot = true,
 							uuid = "4e3f1b5a-2f42-295c-a265-b16b2fc1f786",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -4213,7 +4404,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "f6d78b14-f42e-d6bf-82f5-0e482a850753",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4223,7 +4414,7 @@ local tbl =
 							category = "Self",
 							conditionType = 7,
 							uuid = "7fcea588-21b9-c1f9-a7bc-3f091adf18ee",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4235,7 +4426,7 @@ local tbl =
 							hpValue = 0.001,
 							name = "Alive",
 							uuid = "70da6582-79fe-17bc-af90-93279991476d",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4246,7 +4437,7 @@ local tbl =
 							conditionLua = "return ACR_TensorReaper3_Potion == true\n  and ACR_TensorReaper3_CD == true\n  and ACR_TensorReaper3_ArcaneCircle == true\n  and ACR_TensorReaper3_NoHolds == false",
 							name = "Potion + burst enabled",
 							uuid = "efcdcb4a-29e6-6e5d-897a-f3f8734fd80e",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4260,7 +4451,7 @@ local tbl =
 							conditionType = 4,
 							name = "Potion <=2s",
 							uuid = "92d46668-742c-dfd0-a1a7-6b23a8744920",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4271,7 +4462,7 @@ local tbl =
 							conditionLua = "local a = ActionList:Get(1, 24405)\nif not a or type(a.isoncd) ~= \"boolean\" then return false end\nif not a.isoncd then return true end\nif type(a.cd) ~= \"number\" or type(a.cdmax) ~= \"number\" or a.cdmax <= 0 then return false end\nreturn math.max(0, a.cdmax - a.cd) <= 8 or a.cd <= 6",
 							name = "Arcane Circle window",
 							uuid = "71bd4006-0795-ad00-a937-bb51857fef49",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4282,7 +4473,7 @@ local tbl =
 							conditionLua = "local p = TensorCore.mGetPlayer()\nlocal t = TensorCore.mGetTarget()\nif not p or not t or t.alive ~= true or t.attackable ~= true or t.targetable ~= true then return false end\nif not p.pos or not t.pos or type(t.hitradius) ~= \"number\" then return false end\nreturn TensorCore.getDistance2d(p.pos, t.pos) <= 3 + t.hitradius",
 							name = "Live melee target",
 							uuid = "f633e16d-e4cc-e99a-98b1-b8630963e5f5",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -4293,7 +4484,7 @@ local tbl =
 				timelineIndex = 171,
 				timerEndOffset = 218.35189786628,
 				uuid = "268d62df-e9a5-819b-9e9c-7e0e9536f7fe",
-				version = 2,
+				version = 2.1,
 			},
 		},
 	},
@@ -4773,7 +4964,7 @@ local tbl =
 							},
 							name = "Capture enrage caster and deadline",
 							uuid = "4ebb2adb-9ff0-0845-8ebc-bb951f34aabb",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -4791,7 +4982,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "f3b30c49-5379-ff29-bf88-2c1db186ec3b",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4802,7 +4993,7 @@ local tbl =
 							conditionLua = "local p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal clock=TensorReactions_CurrentTimer\nif not p or not t or not p.alive or not p.incombat\n    or t.id~=eventArgs.entityID or not t.alive or not t.attackable or not t.targetable\n    or eventArgs.channelTimeMax~=26 then return false end\nlocal c=t.castinginfo\nif not c or c.channelingid~=eventArgs.spellID or c.casttime~=26\n    or type(c.channeltime)~=\"number\" or c.channeltime<0 or c.channeltime>0.75\n    or math.abs(clock+26-c.channeltime-1185.8235474604)>0.75 then return false end\nreturn true",
 							name = "Observed 26s enrage at native deadline",
 							uuid = "70ef87df-8811-a3ae-8678-03c3e00f9ece",
-							version = 3,
+							version = 5,
 						},
 					},
 				},
@@ -4815,7 +5006,7 @@ local tbl =
 				timerEndOffset = -24,
 				timerStartOffset = -28,
 				uuid = "7a99fb18-bb5c-8547-8f81-759fd710aebd",
-				version = 2,
+				version = 2.1,
 			},
 		},
 		
@@ -4824,6 +5015,36 @@ local tbl =
 			{
 				actions = 
 				{
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.kaptinRprTerminal.invalid=true\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"131af574-23e9-caf2-be41-ee8b4604d0d0",
+									true,
+								},
+								
+								{
+									"eb27cf91-4775-870b-bbfe-2a3fd5e3f910",
+									true,
+								},
+								
+								{
+									"2154efd3-6f54-73ba-8011-cb63e38321fb",
+									true,
+								},
+							},
+							name = "Invalidate final trial before Communio",
+							uuid = "6ac2551b-6d00-f965-9c3a-6e6a61b6b462",
+							version = 2.2,
+						},
+						inheritedIndex = 1,
+					},
 					
 					{
 						data = 
@@ -4845,7 +5066,7 @@ local tbl =
 							},
 							name = "Arm final cycle",
 							uuid = "2178ca5f-e29f-9dff-a304-1820d4f4df30",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 					
@@ -4873,8 +5094,48 @@ local tbl =
 							},
 							targetType = "Current Target",
 							uuid = "3d4085f5-06a0-342f-8939-a9608c397774",
-							version = 2.1,
+							version = 2.2,
 						},
+					},
+					
+					{
+						data = 
+						{
+							aType = "Lua",
+							actionLua = "data.kaptinRprTerminal.invalid=true\nself.used=true",
+							conditions = 
+							{
+								
+								{
+									"96588a7d-b883-488f-9b07-d72f0ceb5f0c",
+									true,
+								},
+								
+								{
+									"eb27cf91-4775-870b-bbfe-2a3fd5e3f910",
+									true,
+								},
+								
+								{
+									"15146594-3e92-78d1-b4dc-1469cda20583",
+									true,
+								},
+								
+								{
+									"ee3f084a-43fd-e9f1-9edf-ead867381193",
+									true,
+								},
+								
+								{
+									"2154efd3-6f54-73ba-8011-cb63e38321fb",
+									true,
+								},
+							},
+							name = "Invalidate final trial before Perfectio",
+							uuid = "d9cfcc19-bf08-0032-88fe-f0086ae5074e",
+							version = 2.2,
+						},
+						inheritedIndex = 4,
 					},
 					
 					{
@@ -4906,7 +5167,7 @@ local tbl =
 							},
 							targetType = "Current Target",
 							uuid = "d0d87147-0506-e458-aed0-fba6f9073e18",
-							version = 2.1,
+							version = 2.2,
 						},
 					},
 				},
@@ -4924,7 +5185,7 @@ local tbl =
 							},
 							name = "RPR",
 							uuid = "eb27cf91-4775-870b-bbfe-2a3fd5e3f910",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4932,10 +5193,10 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local e=data.kaptinRprTerminal\nlocal s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif e and e.armAt and (not t or t.id~=e.targetID or not t.alive or not t.targetable) then e.invalid=true end\nif not e or not s or not p or not t or not p.alive or not p.incombat\n    or p.id~=e.playerID or p.id~=s.playerID or t.id~=e.targetID\n    or not t.alive or not t.targetable or not t.attackable\n    or e.invalid or clock<1173.8235474604 or clock>=1185.8235474604 then return false end\nlocal c=t.castinginfo\nlocal age=(now-e.at)/1000\nif not c or c.channelingid~=e.spellID or c.casttime~=26\n    or type(c.channeltime)~=\"number\" or c.channeltime<0 or c.channeltime>26\n    or age<0 or age>28 or math.abs(clock-e.clock-age)>0.75\n    or math.abs((e.deadline-now)/1000-(26-c.channeltime))>0.75 then\n  e.invalid=true\n  return false\nend\nlocal horizon=math.min(1185.8235474604-clock,(e.deadline-now)/1000,26-c.channeltime)\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Enshroud~=true\n    or ACR_TensorReaper3_NoHolds~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal design=TensorCore.getBuff(t,2586,p.id)\nif not design or type(design.duration)~=\"number\" or design.duration<=horizon then return false end\n\nif s.known~=true or s.active~=true or s.cycleTargetID~=t.id\n    or not s.cycleAt or not s.sacrAt or s.sacrAt<s.cycleAt\n    or now<s.sacrAt or now-s.cycleAt>30000 then return false end\nlocal g=p.gauge\nif not g then return false end\nfor i=1,5 do\n  if type(g[i])~=\"number\" or g[i]~=g[i] or g[i]%1~=0 then return false end\nend\nlocal soul,shroud,ensh,lemure,void=g[1],g[2],g[3],g[4],g[5]\n-- Narrow resource state: no unmodeled post-cycle avatar or Enshroud package.\nif soul<0 or soul>=50 or shroud<0 or shroud>=50 or ensh<=horizon*1000\n    or ensh>30000 or lemure<3 or lemure>5 or void<0 or void>=2\n    or s.reapingCount~=5-lemure then return false end\nif e.cycleAt and (e.cycleAt~=s.cycleAt or e.reapings~=s.reapingCount) then return false end\nif TensorCore.hasBuff(p,2587) or TensorCore.hasBuff(p,3858)\n    or TensorCore.hasBuff(p,3860) or TensorCore.hasBuff(p,3857)\n    or TensorCore.hasBuff(p,3905) or TensorCore.hasBuff(p,2594)\n    or TensorCore.hasBuff(p,2592) then return false end\nlocal occulta=TensorCore.getBuff(p,3859)\nif not occulta or type(occulta.duration)~=\"number\" or occulta.duration<=horizon then return false end\nlocal comm,reap,perf=ActionList:Get(1,24398),ActionList:Get(1,24395),ActionList:Get(1,36973)\nif not comm or not reap or not perf or comm.id~=24398\n    or type(comm.cdmax)~=\"number\" or type(comm.cd)~=\"number\"\n    or type(comm.casttime)~=\"number\" or comm.casttime<=0\n    or type(comm.recasttime)~=\"number\" or comm.recasttime<1.5 or comm.recasttime>3\n    or reap.recasttime~=1.5 or type(perf.recasttime)~=\"number\"\n    or perf.recasttime<1.5 or perf.recasttime>3 then return false end\nlocal wait=math.max(0,comm.cdmax-comm.cd)\n-- 7.5 single-target potency bounds; conservative trial timing, not measured latency.\n-- Compare landed prefixes, including consuming ALL Lemure without Communio.\n-- Alternatives get zero added weave cost, so optional skipped-weave paths cannot be missed.\nlocal function reapScore(k)\n  local score=0\n  for i=1,k do\n    local start=wait+(i-1)*(reap.recasttime+0.10)\n    if start+0.80+1.20<horizon then score=score+640 end\n    if (void+i)%2==0 and start+0.85+0.80+1.20<horizon then score=score+280 end\n  end\n  return score\nend\nlocal bestK,bestScore,zeroFinish=nil,-1,nil\nlocal alternative=-1\nfor k=0,lemure-1 do\n  local start=wait+k*(reap.recasttime+0.10)\n  local commHit=start+comm.casttime+0.80\n  local perfStart=math.max(start+comm.recasttime+0.10,commHit+0.20)\n  local finish=perfStart+0.80+1.20\n  local score=reapScore(k)\n  if commHit+1.20<horizon then score=score+1100 end\n  if finish<horizon then score=score+1300 end\n  if k==lemure-1 and finish<horizon then return false end\n  if k==0 then zeroFinish=finish else alternative=math.max(alternative,score) end\n  if score>=bestScore then bestK,bestScore=k,score end\nend\nlocal pure=reapScore(lemure)\n-- Optimistic 1300-potency filler bound if a GCD can follow complete gauge consumption.\nlocal nextGcd=wait+lemure*(reap.recasttime+0.10)\nwhile nextGcd+0.80+1.20<horizon do\n  pure=pure+1300\n  nextGcd=nextGcd+perf.recasttime\nend\nalternative=math.max(alternative,pure)\nif bestK~=0 or bestScore~=2400 or zeroFinish>=horizon\n    or bestScore<=alternative+100 or comm:CanCastResult(t.id)~=0 then return false end\ne.candidateScore,e.alternativeScore,e.finish=bestScore,alternative,zeroFinish\nreturn true",
+							conditionLua = "local e=data.kaptinRprTerminal\nlocal s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not e or not s or not p or not t or not p.alive or not p.incombat\n    or p.id~=e.playerID or p.id~=s.playerID or t.id~=e.targetID\n    or not t.alive or not t.targetable or not t.attackable\n    or e.invalid or clock<1173.8235474604 or clock>=1185.8235474604 then return false end\nlocal c=t.castinginfo\nlocal age=(now-e.at)/1000\nif not c or c.channelingid~=e.spellID or c.casttime~=26\n    or type(c.channeltime)~=\"number\" or c.channeltime<0 or c.channeltime>26\n    or age<0 or age>28 or math.abs(clock-e.clock-age)>0.75\n    or math.abs((e.deadline-now)/1000-(26-c.channeltime))>0.75 then\n  return false\nend\nlocal horizon=math.min(1185.8235474604-clock,(e.deadline-now)/1000,26-c.channeltime)\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Enshroud~=true\n    or ACR_TensorReaper3_NoHolds~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal design=TensorCore.getBuff(t,2586,p.id)\nif not design or type(design.duration)~=\"number\" or design.duration<=horizon then return false end\n\nif s.known~=true or s.active~=true or s.cycleTargetID~=t.id\n    or not s.cycleAt or not s.sacrAt or s.sacrAt<s.cycleAt\n    or now<s.sacrAt or now-s.cycleAt>30000 then return false end\nlocal g=p.gauge\nif not g then return false end\nfor i=1,5 do\n  if type(g[i])~=\"number\" or g[i]~=g[i] or g[i]%1~=0 then return false end\nend\nlocal soul,shroud,ensh,lemure,void=g[1],g[2],g[3],g[4],g[5]\n-- Narrow resource state: no unmodeled post-cycle avatar or Enshroud package.\nif soul<0 or soul>=50 or shroud<0 or shroud>=50 or ensh<=horizon*1000\n    or ensh>30000 or lemure<3 or lemure>5 or void<0 or void>=2\n    or s.reapingCount~=5-lemure then return false end\nif e.cycleAt and (e.cycleAt~=s.cycleAt or e.reapings~=s.reapingCount) then return false end\nif TensorCore.hasBuff(p,2587) or TensorCore.hasBuff(p,3858)\n    or TensorCore.hasBuff(p,3860) or TensorCore.hasBuff(p,3857)\n    or TensorCore.hasBuff(p,3905) or TensorCore.hasBuff(p,2594)\n    or TensorCore.hasBuff(p,2592) then return false end\nlocal occulta=TensorCore.getBuff(p,3859)\nif not occulta or type(occulta.duration)~=\"number\" or occulta.duration<=horizon then return false end\nlocal comm,reap,perf=ActionList:Get(1,24398),ActionList:Get(1,24395),ActionList:Get(1,36973)\nif not comm or not reap or not perf or comm.id~=24398\n    or type(comm.cdmax)~=\"number\" or type(comm.cd)~=\"number\"\n    or type(comm.casttime)~=\"number\" or comm.casttime<=0\n    or type(comm.recasttime)~=\"number\" or comm.recasttime<1.5 or comm.recasttime>3\n    or reap.recasttime~=1.5 or type(perf.recasttime)~=\"number\"\n    or perf.recasttime<1.5 or perf.recasttime>3 then return false end\nlocal wait=math.max(0,comm.cdmax-comm.cd)\n-- 7.5 single-target potency bounds; conservative trial timing, not measured latency.\n-- Compare landed prefixes, including consuming ALL Lemure without Communio.\n-- Alternatives get zero added weave cost, so optional skipped-weave paths cannot be missed.\nlocal function reapScore(k)\n  local score=0\n  for i=1,k do\n    local start=wait+(i-1)*(reap.recasttime+0.10)\n    if start+0.80+1.20<horizon then score=score+640 end\n    if (void+i)%2==0 and start+0.85+0.80+1.20<horizon then score=score+280 end\n  end\n  return score\nend\nlocal bestK,bestScore,zeroFinish=nil,-1,nil\nlocal alternative=-1\nfor k=0,lemure-1 do\n  local start=wait+k*(reap.recasttime+0.10)\n  local commHit=start+comm.casttime+0.80\n  local perfStart=math.max(start+comm.recasttime+0.10,commHit+0.20)\n  local finish=perfStart+0.80+1.20\n  local score=reapScore(k)\n  if commHit+1.20<horizon then score=score+1100 end\n  if finish<horizon then score=score+1300 end\n  if k==lemure-1 and finish<horizon then return false end\n  if k==0 then zeroFinish=finish else alternative=math.max(alternative,score) end\n  if score>=bestScore then bestK,bestScore=k,score end\nend\nlocal pure=reapScore(lemure)\n-- Optimistic 1300-potency filler bound if a GCD can follow complete gauge consumption.\nlocal nextGcd=wait+lemure*(reap.recasttime+0.10)\nwhile nextGcd+0.80+1.20<horizon do\n  pure=pure+1300\n  nextGcd=nextGcd+perf.recasttime\nend\nalternative=math.max(alternative,pure)\nif bestK~=0 or bestScore~=2400 or zeroFinish>=horizon\n    or bestScore<=alternative+100 or comm:CanCastResult(t.id)~=0 then return false end\nreturn true",
 							name = "Terminal package beats remaining Reapings",
 							uuid = "3ef5bece-5553-0891-ba3c-03a7f6b1b143",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4946,7 +5207,7 @@ local tbl =
 							category = "Action",
 							name = "Final cycle armed",
 							uuid = "15146594-3e92-78d1-b4dc-1469cda20583",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4954,10 +5215,10 @@ local tbl =
 						data = 
 						{
 							category = "Lua",
-							conditionLua = "local e=data.kaptinRprTerminal\nlocal s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif e and e.armAt and (not t or t.id~=e.targetID or not t.alive or not t.targetable) then e.invalid=true end\nif not e or not s or not p or not t or not p.alive or not p.incombat\n    or p.id~=e.playerID or p.id~=s.playerID or t.id~=e.targetID\n    or not t.alive or not t.targetable or not t.attackable\n    or e.invalid or clock<1173.8235474604 or clock>=1185.8235474604 then return false end\nlocal c=t.castinginfo\nlocal age=(now-e.at)/1000\nif not c or c.channelingid~=e.spellID or c.casttime~=26\n    or type(c.channeltime)~=\"number\" or c.channeltime<0 or c.channeltime>26\n    or age<0 or age>28 or math.abs(clock-e.clock-age)>0.75\n    or math.abs((e.deadline-now)/1000-(26-c.channeltime))>0.75 then\n  e.invalid=true\n  return false\nend\nlocal horizon=math.min(1185.8235474604-clock,(e.deadline-now)/1000,26-c.channeltime)\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Enshroud~=true\n    or ACR_TensorReaper3_NoHolds~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal design=TensorCore.getBuff(t,2586,p.id)\nif not design or type(design.duration)~=\"number\" or design.duration<=horizon then return false end\n\nif not e.armAt or now<e.armAt or now-e.armAt>10000\n    or e.cycleAt~=s.cycleAt or e.reapings~=s.reapingCount\n    or s.known~=true or s.active~=false or s.communioTargetID~=t.id\n    or not s.communioAt or s.communioAt<e.armAt\n    or (s.perfectioAt and s.perfectioAt>=s.communioAt) then return false end\nlocal g=p.gauge\nif not g or g[3]~=0 or g[4]~=0 then return false end\nlocal parata=TensorCore.getBuff(p,3860)\nlocal action=ActionList:Get(1,36973)\nif not parata or type(parata.duration)~=\"number\" or not action\n    or type(action.cdmax)~=\"number\" or type(action.cd)~=\"number\" then return false end\nlocal wait=math.max(0,action.cdmax-action.cd)\nif wait+0.80+1.20>=horizon or parata.duration<=wait+0.80 then return false end\nreturn action:CanCastResult(t.id)==0",
+							conditionLua = "local e=data.kaptinRprTerminal\nlocal s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif not e or not s or not p or not t or not p.alive or not p.incombat\n    or p.id~=e.playerID or p.id~=s.playerID or t.id~=e.targetID\n    or not t.alive or not t.targetable or not t.attackable\n    or e.invalid or clock<1173.8235474604 or clock>=1185.8235474604 then return false end\nlocal c=t.castinginfo\nlocal age=(now-e.at)/1000\nif not c or c.channelingid~=e.spellID or c.casttime~=26\n    or type(c.channeltime)~=\"number\" or c.channeltime<0 or c.channeltime>26\n    or age<0 or age>28 or math.abs(clock-e.clock-age)>0.75\n    or math.abs((e.deadline-now)/1000-(26-c.channeltime))>0.75 then\n  return false\nend\nlocal horizon=math.min(1185.8235474604-clock,(e.deadline-now)/1000,26-c.channeltime)\nif ACR_TensorReaper3_CD~=true or ACR_TensorReaper3_Enshroud~=true\n    or ACR_TensorReaper3_NoHolds~=false then return false end\nif not p.pos or not t.pos or type(t.hitradius)~=\"number\"\n    or TensorCore.getDistance2d(p.pos,t.pos)>3+t.hitradius then return false end\nlocal design=TensorCore.getBuff(t,2586,p.id)\nif not design or type(design.duration)~=\"number\" or design.duration<=horizon then return false end\n\nif not e.armAt or now<e.armAt or now-e.armAt>10000\n    or e.cycleAt~=s.cycleAt or e.reapings~=s.reapingCount\n    or s.known~=true or s.active~=false or s.communioTargetID~=t.id\n    or not s.communioAt or s.communioAt<e.armAt\n    or (s.perfectioAt and s.perfectioAt>=s.communioAt) then return false end\nlocal g=p.gauge\nif not g or g[3]~=0 or g[4]~=0 then return false end\nlocal parata=TensorCore.getBuff(p,3860)\nlocal action=ActionList:Get(1,36973)\nif not parata or type(parata.duration)~=\"number\" or not action\n    or type(action.cdmax)~=\"number\" or type(action.cd)~=\"number\" then return false end\nlocal wait=math.max(0,action.cdmax-action.cd)\nif wait+0.80+1.20>=horizon or parata.duration<=wait+0.80 then return false end\nreturn action:CanCastResult(t.id)==0",
 							name = "Own Communio confirmed; Perfectio fits",
 							uuid = "c6b4d8df-cfe5-189d-9fb8-81ab589f251d",
-							version = 3,
+							version = 5,
 						},
 					},
 					
@@ -4973,7 +5234,44 @@ local tbl =
 							category = "Self",
 							name = "No pending avatar proc",
 							uuid = "ee3f084a-43fd-e9f1-9edf-ead867381193",
-							version = 3,
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							category = "Lua",
+							conditionLua = "local e=data.kaptinRprTerminal\nif e and e.invalid then return false end\nlocal s=data.kaptinRprDmuTrial\nlocal p,t=TensorCore.mGetPlayer(),TensorCore.mGetTarget()\nlocal now,clock=Now(),TensorReactions_CurrentTimer\nif e and e.armAt and (not t or t.id~=e.targetID or not t.alive or not t.targetable) then return true end\nif not e or not s or not p or not t or not p.alive or not p.incombat\n    or p.id~=e.playerID or p.id~=s.playerID or t.id~=e.targetID\n    or not t.alive or not t.targetable or not t.attackable\n    or e.invalid or clock<1173.8235474604 or clock>=1185.8235474604 then return false end\nlocal c=t.castinginfo\nlocal age=(now-e.at)/1000\nreturn not c or c.channelingid~=e.spellID or c.casttime~=26\n    or type(c.channeltime)~=\"number\" or c.channeltime<0 or c.channeltime>26\n    or age<0 or age>28 or math.abs(clock-e.clock-age)>0.75\n    or math.abs((e.deadline-now)/1000-(26-c.channeltime))>0.75",
+							name = "Final enrage invalid",
+							uuid = "2154efd3-6f54-73ba-8011-cb63e38321fb",
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionUUID = "3d4085f5-06a0-342f-8939-a9608c397774",
+							category = "Action",
+							comparator = 2,
+							dequeueIfLuaFalse = true,
+							name = "Communio unused",
+							uuid = "131af574-23e9-caf2-be41-ee8b4604d0d0",
+							version = 5,
+						},
+					},
+					
+					{
+						data = 
+						{
+							actionUUID = "d0d87147-0506-e458-aed0-fba6f9073e18",
+							category = "Action",
+							comparator = 2,
+							dequeueIfLuaFalse = true,
+							name = "Perfectio unused",
+							uuid = "96588a7d-b883-488f-9b07-d72f0ceb5f0c",
+							version = 5,
 						},
 					},
 				},
@@ -4985,7 +5283,7 @@ local tbl =
 				timerEndOffset = -0.5,
 				timerStartOffset = -12,
 				uuid = "a32b100d-9496-4797-bb42-7c6f6352b61e",
-				version = 2,
+				version = 2.1,
 			},
 		},
 	},
