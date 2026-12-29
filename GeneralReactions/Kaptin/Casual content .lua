@@ -22,7 +22,7 @@ local tbl =
 						},
 						name = "Draw Argus unsafe cones in red",
 						uuid = "c8b6fe92-bdbb-63d3-b92b-2ebdf9303c5a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -37,7 +37,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Heavyweight Needles cones (37386)",
 						uuid = "dac8eed5-ccf7-9990-946c-2fda53aa83bb",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -45,7 +45,7 @@ local tbl =
 			name = "[Tender Valley] Heavyweight Needles Unsafe Cones",
 			timeout = 10,
 			uuid = "6c945190-67b8-6392-a2dc-43143cee4629",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -70,7 +70,7 @@ local tbl =
 						},
 						name = "Draw narrow safe side",
 						uuid = "ec30e0e3-fcc3-48d5-a778-e2c92b6163ac",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -85,7 +85,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Prickly Left or Right",
 						uuid = "b332b018-64c1-3e9b-b428-d98f40076dc2",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -93,7 +93,7 @@ local tbl =
 			name = "[Tender Valley] Prickly Safe Side",
 			timeout = 8,
 			uuid = "e90d1dd3-5379-fa74-bf7c-697518afc310",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -118,7 +118,7 @@ local tbl =
 						},
 						name = "Build early 20y KB safe spots",
 						uuid = "60ff6afe-65f3-107d-b146-5a590d2e8fc0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -133,7 +133,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Barrel or cactus tell",
 						uuid = "0f92d8d8-0f6c-7c3b-815f-be94f53cd665",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -141,7 +141,7 @@ local tbl =
 			name = "[Tender Valley] Barrel Breaker KB Safe + Player Arrow",
 			timeout = 10,
 			uuid = "27ecbd79-ddbf-6a87-a234-27a306fcb773",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -166,7 +166,7 @@ local tbl =
 						},
 						name = "Draw Labyrinth start and O cubes",
 						uuid = "7339e681-22a2-f53a-9f28-718534551910",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -181,7 +181,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Packed Labyrinth pattern or cleanup while armed",
 						uuid = "77b92825-bd38-bc10-b5ec-7b18125ad29a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -189,7 +189,7 @@ local tbl =
 			name = "[Tender Valley] Greatest Labyrinth Safe Cubes",
 			timeout = 18,
 			uuid = "d66b87c0-286e-67b3-8200-704fd6472b1a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -219,7 +219,7 @@ local tbl =
 						},
 						name = "Call and mark required vengeance color",
 						uuid = "239c1997-be23-3828-bb20-c3c3e6c9f27b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -239,7 +239,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "b2e8316c-84a9-0c12-bd9a-76ebb8854be7",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -259,14 +259,14 @@ local tbl =
 							44093,
 						},
 						uuid = "61b10af3-2f87-179d-a183-d9f080f345ce",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Pilgrim 99] Drain Aether Color Guidance",
 			uuid = "a449fd02-6725-1eef-8ea6-223e3725afd8",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -296,7 +296,7 @@ local tbl =
 						},
 						name = "Call movement rule",
 						uuid = "d4868234-708e-039a-88dd-727dd6d5b25d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -316,7 +316,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "0c107925-ebc3-5d7f-8126-a93fd0821887",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -336,14 +336,14 @@ local tbl =
 							44069,
 						},
 						uuid = "d1a82154-f9d4-4d32-a6db-261937a3737e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Pilgrim 99] Puddle Bait / Stand Still TTS",
 			uuid = "6d0f09f7-770b-294a-93dd-22ebeeb48f9d",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -373,7 +373,7 @@ local tbl =
 						},
 						name = "Mark gap between final Bounds blasts",
 						uuid = "b67e9529-2d9a-0f31-bb35-e9de58f9060e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -393,7 +393,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "ebeb98c0-3c23-86af-bc04-04318cf682a8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -405,14 +405,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Bounds rotating circle",
 						uuid = "c8ab34fb-522a-2bc1-a527-43cfeb95628b",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Pilgrim 99] Bounds of Sin Exit Spot",
 			uuid = "896ecf4e-9dda-dae7-9005-9f2057a9f888",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -442,7 +442,7 @@ local tbl =
 						},
 						name = "Store Spinelash marked player",
 						uuid = "505edd5f-27f2-ca11-90f3-a0d87bf9f0eb",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -462,7 +462,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "e33a3390-fd5d-a7cc-91c6-e5679d3d81cf",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -474,14 +474,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Spinelash target icon",
 						uuid = "cca07f26-88e0-4617-9b5e-bf45fa7b856a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Pilgrim 99] Spinelash Marker Capture",
 			uuid = "e13bed3c-692a-2356-ae23-3820939d09ee",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -516,7 +516,7 @@ local tbl =
 						},
 						name = "Draw Spinelash bait lane and cleave",
 						uuid = "bd22ea40-0d85-f384-a55c-3f9aed4aa3af",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -536,7 +536,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "1858e218-bee8-fae8-a1d3-4b032dee6a60",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -554,7 +554,7 @@ local tbl =
 							44086,
 						},
 						uuid = "9eb8596e-00e5-179a-ab53-15c1d92b13b5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -565,14 +565,14 @@ local tbl =
 						conditionLua = "local s=data.pilgrim99\nreturn s and s.spinelashTarget and Now()-(s.spinelashAt or 0)<8000",
 						name = "Spinelash target known",
 						uuid = "b0622157-2810-b3f4-a961-db6dc7431e8e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Pilgrim 99] Spinelash Safe Gold Line & Cleave",
 			uuid = "579d2330-1fb7-a4a8-a37e-fc7a737a8fda",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -602,7 +602,7 @@ local tbl =
 						},
 						name = "Capture crystal travel direction",
 						uuid = "7ecd2787-cd42-245f-9524-e26155cc0d0c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -622,7 +622,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "9d92cc1d-2e8c-c99f-a0c5-ee54ac40d162",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -640,14 +640,14 @@ local tbl =
 							44075,
 						},
 						uuid = "9b387185-6ccb-bf47-aae3-9c77a930f6a5",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Pilgrim 99] Abyssal Blaze Direction Capture",
 			uuid = "51e332dd-f037-e595-9ab8-5aad9857c765",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -677,7 +677,7 @@ local tbl =
 						},
 						name = "Update crystal travel direction",
 						uuid = "db9a2e26-d12e-c89b-8503-18571d8309ce",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -697,7 +697,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "37d45233-3887-14f8-bea1-4c8ff3329789",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -715,14 +715,14 @@ local tbl =
 							44077,
 						},
 						uuid = "edbbb531-a680-4736-a969-dfb7f80fdf6f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Pilgrim 99] Abyssal Blaze Direction Switch",
 			uuid = "8574c7f9-8061-62e7-a7c4-72b738fe2bd6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -752,7 +752,7 @@ local tbl =
 						},
 						name = "Solve crystal safe corner",
 						uuid = "18d304a6-1e0d-e304-b4ea-4b2f9eab443b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -772,7 +772,7 @@ local tbl =
 						},
 						name = "Pilgrim 99 / Final Verse",
 						uuid = "ed7b5fec-9c45-4036-ac1d-781f0a11c697",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -784,14 +784,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Abyssal crystal event object",
 						uuid = "3158ed39-c4a5-a30a-9b44-c65beef1837a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 5,
 			name = "[Pilgrim 99] Abyssal Blaze Safe Corner",
 			uuid = "0573eefc-77aa-aaf8-abc1-39f189911cfd",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -808,7 +808,7 @@ local tbl =
 						actionLua = "local state=data.pilgrim99\nif state then for _,uuid in ipairs(state.drainDraws or {}) do if uuid then Argus.deleteTimedShape(uuid) end end if state.baitDraw then Argus.deleteTimedShape(state.baitDraw) end for _,uuid in ipairs((state.bounds and state.bounds.draws) or {}) do if uuid then Argus.deleteTimedShape(uuid) end end for _,uuid in ipairs(state.spinelashDraws or {}) do if uuid then Argus.deleteTimedShape(uuid) end end for _,uuid in ipairs((state.blaze and state.blaze.draws) or {}) do if uuid then Argus.deleteTimedShape(uuid) end end end data.pilgrim99=nil self.used=true",
 						name = "Remove all Pilgrim guidance",
 						uuid = "e9f7186e-4dda-e2b6-a675-be417b72217f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -818,7 +818,7 @@ local tbl =
 			eventType = 11,
 			name = "[Pilgrim 99] Map Cleanup",
 			uuid = "18c97503-c45b-1417-9d4b-c03a56e559be",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -835,7 +835,7 @@ local tbl =
 						actionLua = "local state=(eventArgs.oldData or {}).pilgrim99\nif state then for _,uuid in ipairs(state.drainDraws or {}) do if uuid then Argus.deleteTimedShape(uuid) end end if state.baitDraw then Argus.deleteTimedShape(state.baitDraw) end for _,uuid in ipairs((state.bounds and state.bounds.draws) or {}) do if uuid then Argus.deleteTimedShape(uuid) end end for _,uuid in ipairs(state.spinelashDraws or {}) do if uuid then Argus.deleteTimedShape(uuid) end end for _,uuid in ipairs((state.blaze and state.blaze.draws) or {}) do if uuid then Argus.deleteTimedShape(uuid) end end end self.used=true",
 						name = "Remove all Pilgrim guidance from old state",
 						uuid = "8ed95a2f-447c-78c9-81d4-07ae3246e03f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -845,7 +845,7 @@ local tbl =
 			eventType = 9,
 			name = "[Pilgrim 99] Wipe Cleanup",
 			uuid = "cd7d49be-c2ab-3a69-a2d6-8eee4e6f3259",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -870,7 +870,7 @@ local tbl =
 						},
 						name = "Arm labyrinth pattern capture",
 						uuid = "20a19bf2-12d5-6ea1-abcb-2bd8cb5453ab",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -885,14 +885,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Greatest Labyrinth cast",
 						uuid = "35640b00-ab05-1c9e-af37-b7fd49716336",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Tender Valley] Greatest Labyrinth Arm + Reset",
 			uuid = "bdc7bf1f-8519-afc8-ae5a-b4b8a5e24ebd",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -917,7 +917,7 @@ local tbl =
 						},
 						name = "Draw walk cue and full 20y KB projection",
 						uuid = "baac14f1-0fb8-a06f-8a08-f70ce087e2e7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -932,7 +932,7 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active Barrel Breaker arrows",
 						uuid = "3a36f625-033b-8974-8e7a-8c9ea123ce21",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
@@ -940,7 +940,7 @@ local tbl =
 			throttleTime = 50,
 			timeout = 1,
 			uuid = "514baa45-d2d9-a03d-b745-8db20c6daf86",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -965,7 +965,7 @@ local tbl =
 						},
 						name = "Cache active cactus geometry",
 						uuid = "13871e0a-efaa-3e59-bd35-ea874e92159d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -980,14 +980,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Active Barrel cactus object",
 						uuid = "21bd511a-0f2d-c47d-8fee-c207421ca70e",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 19,
 			name = "[Tender Valley] Barrel Breaker Early Cactus Capture",
 			uuid = "09b1f089-e74d-6e90-a54f-ad52527e4d58",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1017,7 +1017,7 @@ local tbl =
 						},
 						name = "Identify real twins",
 						uuid = "39c731ef-eeea-97e7-b8df-5987c47da797",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1036,7 +1036,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "4f81385b-c6a4-0188-8267-d8a28e064338",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1054,14 +1054,14 @@ local tbl =
 							23658,
 						},
 						uuid = "8cd4da23-0ab1-49d4-be14-101cfe2fd70f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[NieR] Hansel & Gretel - Upgraded Lance",
 			uuid = "eb5a256d-42af-bc20-acae-c3336d8c6a41",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1086,7 +1086,7 @@ local tbl =
 						},
 						name = "Select unguarded twin",
 						uuid = "58949215-526c-01d7-82cb-38d6f4459150",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1105,14 +1105,14 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "908319f0-d2c4-6260-8efe-74e7f588732a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Hansel & Gretel - Auto Target",
 			throttleTime = 150,
 			uuid = "d26df800-bef8-95fa-b993-555ea6c6e5f7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1142,7 +1142,7 @@ local tbl =
 						},
 						name = "Track displaced clones",
 						uuid = "877c6bc4-e5e0-cbcb-b5aa-fc2bd8831a7f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1161,7 +1161,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "35f886f5-38da-3d0f-bfcd-0fa4370c4a4d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1175,14 +1175,14 @@ local tbl =
 						eventIntValue = 149,
 						name = "Drag 149",
 						uuid = "e374b3ff-3441-3a42-a73b-8cbf446517cb",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 15,
 			name = "[NieR] Red Girl - Child's Play",
 			uuid = "e1d29164-cc78-38e8-a925-366cdc7e8c1a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1212,7 +1212,7 @@ local tbl =
 						},
 						name = "Store clone facing and turn",
 						uuid = "e64167ec-30e7-bfe2-bc77-cf43cf66371f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1231,7 +1231,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "fae3629d-cd82-03e8-bfba-48911a8a63c4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1248,14 +1248,14 @@ local tbl =
 						},
 						name = "Turn 167 / 168",
 						uuid = "0b0eb4a2-c774-92f9-a20f-55f40a223023",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[NieR] Red Girl - CW / CCW",
 			uuid = "d63b839b-094f-69e9-a9b8-8f0ddf56436c",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1285,7 +1285,7 @@ local tbl =
 						},
 						name = "Advance caster only",
 						uuid = "b3676d95-dcdd-748e-9eec-22d3d1880395",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1304,7 +1304,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "310faf1a-6c81-125e-903f-bca368e4cb38",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1322,14 +1322,14 @@ local tbl =
 							24662,
 						},
 						uuid = "70b74ba6-d529-a472-a78f-d96250f52e86",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[NieR] Red Girl - Diffuse Energy",
 			uuid = "9909b16b-37ed-93b2-8cc9-b70e7b558852",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1354,7 +1354,7 @@ local tbl =
 						},
 						name = "Draw rotating cones and safe tip",
 						uuid = "241f51b8-1ab1-75af-9183-cf7fc5265979",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1373,14 +1373,14 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "34fa6940-84c2-02ec-8005-6c74140257a9",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Red Girl - Cleaves + LJ",
 			throttleTime = 80,
 			uuid = "8bed752c-dfe5-7188-9db5-29ae97a7c851",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1397,7 +1397,7 @@ local tbl =
 						actionLua = "self.used=true\nlocal old=eventArgs.oldData\nif old and old.nierDiff then old.nierDiff.clear() end\nif data.nierDiff then data.nierDiff.clear() end\ndata.nierDiff=nil\ndata.nierDrags=nil\ndata.nierTwins=nil",
 						name = "Clear Tower draws",
 						uuid = "0d529929-2753-109b-956b-f90c880962f5",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1407,7 +1407,7 @@ local tbl =
 			eventType = 9,
 			name = "[NieR] Wipe cleanup",
 			uuid = "e4f79313-be35-773f-a267-d3628bcd5447",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1424,7 +1424,7 @@ local tbl =
 						actionLua = "self.used=true\nif data.nierDiff then data.nierDiff.clear() end\ndata.nierDiff=nil\ndata.nierDrags=nil\ndata.nierTwins=nil",
 						name = "Clear Tower state",
 						uuid = "6ce75f59-159b-a5fb-a29c-e151cf6a9da4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1434,7 +1434,7 @@ local tbl =
 			eventType = 11,
 			name = "[NieR] Zone cleanup",
 			uuid = "24c49d4b-da78-c124-bc5e-68c5f93b1499",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1459,7 +1459,7 @@ local tbl =
 						},
 						name = "Manage timed shapes",
 						uuid = "932b779b-ef97-e803-bb11-cb6a616fa321",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1478,14 +1478,14 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "4a52228c-e57e-54f4-a5c6-4973511f9905",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Tower - Floor Draws",
 			throttleTime = 750,
 			uuid = "152e0bdf-aa5e-b7d3-99ce-6dc87e4f98f2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1515,7 +1515,7 @@ local tbl =
 						},
 						name = "Remember personal tether",
 						uuid = "92511e7d-c34f-f9fd-9c8a-5d29090e6aae",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1534,7 +1534,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "419f5845-4d8b-4d83-803c-feb80454c8af",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1546,14 +1546,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "My chain 149",
 						uuid = "887c6b1c-7ebc-7abb-9af8-b8233424f189",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 15,
 			name = "[NieR] Red Girl - My Chain",
 			uuid = "78f80fff-9ab4-84b4-873b-878996b746e3",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1583,7 +1583,7 @@ local tbl =
 						},
 						name = "Collect march and pylons",
 						uuid = "d27a1a75-a052-22a6-9a5a-8831f4a8dfe5",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1602,7 +1602,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "b9dd38b3-8f32-9ecf-947e-23487529c6bf",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1621,14 +1621,14 @@ local tbl =
 							24614,
 						},
 						uuid = "081d6620-0378-0c82-97ba-0e6aa248e639",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[NieR] Red Girl - Chain Direction",
 			uuid = "ab600822-0f94-ad7a-ad41-025b61d9c205",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1658,7 +1658,7 @@ local tbl =
 						},
 						name = "Track marked splashes",
 						uuid = "2177bdda-4eed-102d-b343-280903e86737",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1677,7 +1677,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "0a685da7-52d7-8ac7-9fc9-9dc7b05112ad",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1696,14 +1696,14 @@ local tbl =
 						},
 						name = "Shock or buster",
 						uuid = "63a89122-3f6c-38dc-896a-a33050d057a4",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[NieR] Red Girl - Shock and Busters",
 			uuid = "23ce5d50-1839-d7bf-af53-96251dffa9bc",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1733,7 +1733,7 @@ local tbl =
 						},
 						name = "Mark setup, route and landing",
 						uuid = "d1ff56e5-0024-8e37-b9fe-b81ca28790c7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1752,7 +1752,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "c9b1288b-8f93-3855-9754-7ddebdd588fd",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1764,14 +1764,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "My march ready",
 						uuid = "d03d51bc-7cd0-d4c5-be1d-daaa06eb5ac6",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Red Girl - March Setup LJ",
 			throttleTime = 100,
 			uuid = "ae98e078-3375-3b0d-90a1-cd7bc2a1887b",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1801,7 +1801,7 @@ local tbl =
 						},
 						name = "Remember wall colors",
 						uuid = "26c9e151-4d17-0df9-bb30-25efbdcf60cf",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1820,7 +1820,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "3224e460-a7e8-0224-864e-5cfff486e2b5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1832,14 +1832,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Barrier flags",
 						uuid = "3777feed-e063-c29b-a130-0912cdfe9417",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 14,
 			name = "[NieR] Red Girl - Active Barriers",
 			uuid = "9f367af8-dedc-ba86-8a04-278a02b196f8",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1869,7 +1869,7 @@ local tbl =
 						},
 						name = "Stop matching lances at cover",
 						uuid = "74006bca-97d0-ebad-b7d5-49b0b69ce319",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1888,7 +1888,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "031ace87-7a72-6c79-b990-e66ee04a96a9",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1900,14 +1900,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Visible lances",
 						uuid = "2a224eec-5e6e-67f9-9915-19b8363f2e60",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 22,
 			name = "[NieR] Red Girl - Point Lanes",
 			uuid = "c342556c-d759-82a5-a629-2c48c18fdc71",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -1937,7 +1937,7 @@ local tbl =
 						},
 						name = "Release fired lane",
 						uuid = "7c212a0f-b77e-4c7d-8d56-398530b84855",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -1956,7 +1956,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "47028753-b4fe-1b8a-93bd-021c4e504125",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -1976,14 +1976,14 @@ local tbl =
 							24610,
 						},
 						uuid = "0422d06f-e3e6-6db3-b53a-54ff7bb972c5",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[NieR] Red Girl - Clear Point",
 			uuid = "9e468e98-bb9a-2e9e-8b8d-4c6b5a992222",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2013,7 +2013,7 @@ local tbl =
 						},
 						name = "Read meteor centers",
 						uuid = "2fa7b3af-7c58-23cb-add6-a910a7148b2a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2032,7 +2032,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "7aa0b122-2f73-860f-8653-ea89cd8372db",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2044,14 +2044,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AOE IDs",
 						uuid = "ad1445ce-edad-64fb-98e9-1d843efc0b8d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[NieR] Red Girl - Meteor Colors",
 			uuid = "686eb0d9-a95c-c67a-9dca-236eedee320d",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2081,7 +2081,7 @@ local tbl =
 						},
 						name = "Find cover after walls break",
 						uuid = "d6c3e8c1-7ab7-a8ce-90a0-73963e5c852a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2100,7 +2100,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "c2c268db-edc0-b83f-b354-185584d40ed1",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2112,14 +2112,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Shelter window",
 						uuid = "5b2d26fd-7dbf-84e6-b23f-fd81f5847597",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Red Girl - Meteor Shelter LJ",
 			throttleTime = 120,
 			uuid = "0a8ac742-bef1-a1ad-8316-1d211a30f950",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2149,7 +2149,7 @@ local tbl =
 						},
 						name = "Capture directional puddle",
 						uuid = "5a6bfb49-512e-e647-84ec-532b09f198f5",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2168,7 +2168,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "2b045a3b-eaeb-6df4-94df-22cf92b648ca",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2181,14 +2181,14 @@ local tbl =
 						eventEntityContentID = 108,
 						name = "Tracker 108",
 						uuid = "c04faf86-405b-cb3e-9f62-5396e75c8f58",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 5,
 			name = "[NieR] Lighter Note - Drop Axis",
 			uuid = "d0f70497-9308-222f-816d-7c5537d6cad2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2218,7 +2218,7 @@ local tbl =
 						},
 						name = "Follow drops until lock",
 						uuid = "ad9d3ff6-ce89-81a4-8615-434d97d41d74",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2237,7 +2237,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "a6a0524d-66a7-8efa-b3b5-90332da4997c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2249,14 +2249,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Notes active",
 						uuid = "1edb3ae6-dc05-9ce5-8474-f99bd2b4e47d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Lighter Note - Moving Lanes",
 			throttleTime = 80,
 			uuid = "9a3c71bc-ae90-73e3-af6c-83b157c5b4a9",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2286,7 +2286,7 @@ local tbl =
 						},
 						name = "Advance both directions on hit",
 						uuid = "ab714f45-2760-9828-9980-d72169e7514a",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2305,7 +2305,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "bedc23ca-cde7-381e-b8e5-1f91c4230424",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2323,14 +2323,14 @@ local tbl =
 							23514,
 						},
 						uuid = "c32fd9f3-7e30-95ea-9340-281cba3f8596",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[NieR] Lighter Note - Next Blasts",
 			uuid = "a8f36938-3c85-d25c-9071-c4b1a944eea7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2360,7 +2360,7 @@ local tbl =
 						},
 						name = "Preview beams, pillars and towers",
 						uuid = "9a3737f3-b109-de33-8092-c78acbcd01e2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2379,7 +2379,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "fa2b081d-d907-90db-ba44-3c9fa258dbec",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2391,14 +2391,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Early objects",
 						uuid = "461fb099-b48c-50e0-9808-46fd613add5d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 19,
 			name = "[NieR] Final - Beam and Structure Cues",
 			uuid = "238c4953-14c9-32ae-abf0-cb41493ffa57",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2428,7 +2428,7 @@ local tbl =
 						},
 						name = "Show incoming train lanes",
 						uuid = "aeea10a5-b3f4-309b-81b6-ef4ce1ca5aa7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2447,7 +2447,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "c6563ec5-fd55-0e93-bcde-d2c6d5082395",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2459,14 +2459,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Red signals",
 						uuid = "22e51d6d-5634-a946-a131-da719d33ce27",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 14,
 			name = "[NieR] Final - Train Signals",
 			uuid = "42255313-bb13-884a-8feb-a45e4d5b43f0",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2496,7 +2496,7 @@ local tbl =
 						},
 						name = "Hand off to actual casts",
 						uuid = "e8dc1fc2-0cc4-2ef9-977e-eaf2482e8c7c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2515,7 +2515,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "7771417c-6f6c-4510-aed7-1ff9b05b843b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2527,14 +2527,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AOE IDs",
 						uuid = "1ed8c81f-96e7-7920-a19f-1d2473b7b96c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[NieR] Final - Clear Previews",
 			uuid = "9e9bae9d-eeb6-c64d-ba81-969df4f339b2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2564,7 +2564,7 @@ local tbl =
 						},
 						name = "Line up double knockback",
 						uuid = "e33a7664-52bf-185c-910e-a1e994c56bb5",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2583,7 +2583,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "2e95fdf9-9124-20f3-94f5-491af9ebf5ae",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2595,14 +2595,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AOE IDs",
 						uuid = "3bb45a28-7adb-c591-8c40-fdf104c71815",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[NieR] Final - Pillar Impact LJ",
 			uuid = "c13988b5-3d87-f389-b309-7de4186477eb",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2632,7 +2632,7 @@ local tbl =
 						},
 						name = "Mark second knockback setup",
 						uuid = "5d9ec162-90f3-fcb5-886b-1684d14191fe",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2651,7 +2651,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "5d652f5f-4198-54bb-844b-6d453e40ba3e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2668,14 +2668,14 @@ local tbl =
 							23538,
 						},
 						uuid = "eba6db43-f84a-6fe0-bb5b-4f29a290f9a8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[NieR] Final - Second Pillar LJ",
 			uuid = "2c6bdeda-7622-58a1-8fff-01f9e35c5cf6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2705,7 +2705,7 @@ local tbl =
 						},
 						name = "Line up with current blocks",
 						uuid = "7eba1620-2dca-a25d-a313-9eeacdd61b91",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2724,7 +2724,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "a6b77f3e-828e-9b9f-a8e8-4696f730a706",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2736,14 +2736,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AOE IDs",
 						uuid = "73333ec6-8d89-fcdd-a847-837b6e7e595f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[NieR] Knave - Lunge LJ",
 			uuid = "9313767f-4520-dae6-9e86-ac067c4ea480",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2773,7 +2773,7 @@ local tbl =
 						},
 						name = "Sweep, lance gap and charge",
 						uuid = "b2c8f6de-d422-c3e0-8510-6ba4285047a3",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2792,7 +2792,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "b83e38f9-ca64-1ab6-8526-2e216402ea79",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2804,14 +2804,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AOE IDs",
 						uuid = "61888534-8c43-7015-b5ba-09cb09212cbd",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[NieR] Twins - Safe Side LJ",
 			uuid = "8129dda3-5ff8-eb37-a532-d9690c3c8be9",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2841,7 +2841,7 @@ local tbl =
 						},
 						name = "Stagger blade dodges",
 						uuid = "f1b905d8-c694-f948-954f-9a34c426dab2",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2860,7 +2860,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "8e174137-4729-b486-a5b1-f5b27f897451",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2872,14 +2872,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "AOE IDs",
 						uuid = "b188fcb6-8c6b-a3fb-adcf-d653c7fa2dd5",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[NieR] Flight Units - Lightfast LJ",
 			uuid = "fabd65f0-eaf7-3c04-9b86-7c0a2e32059c",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2909,7 +2909,7 @@ local tbl =
 						},
 						name = "Track live laser facing",
 						uuid = "a2237091-0c05-283f-92d2-6dbb3063cbb9",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2928,7 +2928,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "10d3f54a-c4c1-30e7-ae48-bb1a56893136",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -2941,14 +2941,14 @@ local tbl =
 						eventIntValue = 787,
 						name = "Laser 787",
 						uuid = "3b6bd421-db2c-deb6-bb88-b52078da171d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 27,
 			name = "[NieR] Serial Models - Laser Lines",
 			uuid = "bb090e3c-602d-e75e-b57a-1966831936a1",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -2978,7 +2978,7 @@ local tbl =
 						},
 						name = "Track discs and energy",
 						uuid = "207ee975-51a4-95af-8910-4b86c1583110",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -2997,7 +2997,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "38cff931-5a76-2557-ae4e-a29276f095ef",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3009,14 +3009,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Discs or energy",
 						uuid = "57bab267-fea9-a6ae-8ff7-284d3929a69b",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 22,
 			name = "[NieR] Tower - Moving Hazards",
 			uuid = "da06c924-09a6-44ac-bef7-67421c18b605",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3033,7 +3033,7 @@ local tbl =
 						actionLua = "self.used=true\nlocal root=eventArgs.oldData or data\nlocal s=root.nierFloor\nif s then\n    if s.restorePlane then s.restorePlane() end\n    for u in pairs(s.owned) do s.erase(u) end\n    root.nierFloor=nil\nend\nlocal b=MoogleTelegraphs and MoogleTelegraphs.Settings and MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif b then\n    for _,id in ipairs({23552,23553,23555,23556}) do\n        if type(b[id])==\"table\" and b[id].source==\"KaptinTower966\" then b[id]=nil end\n    end\nend",
 						name = "Release owned handles",
 						uuid = "0047bbc5-740f-b572-9ff1-5fb9c5ce3faf",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3043,7 +3043,7 @@ local tbl =
 			eventType = 9,
 			name = "[NieR] Tower - Clear on Wipe",
 			uuid = "1e8dc414-3347-1932-83f7-46e5d5d68279",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3068,7 +3068,7 @@ local tbl =
 						},
 						name = "Restore visual filters",
 						uuid = "a1d08290-ac65-1e90-9dd9-d03bf389c1a8",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3083,14 +3083,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Leaving Tower",
 						uuid = "b953dd6e-2ac8-2ad3-94f6-2ff328b9cb5d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 11,
 			name = "[NieR] Tower - Restore on Exit",
 			uuid = "a659f28c-31ff-7d9e-8d3a-fbc98a59b3b1",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3120,7 +3120,7 @@ local tbl =
 						},
 						name = "Trace charge to endpoint",
 						uuid = "05870ffe-4fc8-11a6-a917-df2c4a13e861",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3139,7 +3139,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "04171b59-e814-2e29-818f-b00790e52626",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3151,14 +3151,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "March preview",
 						uuid = "49e91735-e714-2402-b37d-7a059561e6b2",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Lunar] Antlion - March Lanes",
 			uuid = "9d7d140d-6b2f-f98e-b6c0-e57114fa44c2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3188,7 +3188,7 @@ local tbl =
 						},
 						name = "Clear hit and highlight next",
 						uuid = "7a88c958-b0fc-6fe8-ace7-1209295ae2cb",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3207,7 +3207,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "7f7c6b3f-8fa7-8f2a-81b6-11a4aaba1488",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3224,14 +3224,14 @@ local tbl =
 							34817,
 						},
 						uuid = "65695844-1e84-c5ac-9591-0f4c273f7ce8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Lunar] Antlion - Next Charge",
 			uuid = "058099a9-398c-053a-b64c-828b45ec9b1d",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3256,7 +3256,7 @@ local tbl =
 						},
 						name = "Clear charge lanes",
 						uuid = "39ca52cc-42be-f35c-ac46-b1221517f12b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3271,14 +3271,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Pending charges",
 						uuid = "f4549e22-dea9-b008-88f1-a36062ec81ab",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 9,
 			name = "[Lunar] Antlion - Wipe Cleanup",
 			uuid = "5cae2ce1-7557-4fa2-aa73-6a16af578ce7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3303,7 +3303,7 @@ local tbl =
 						},
 						name = "Release remaining lanes",
 						uuid = "93c005a8-5aa9-eadc-b64a-3be1b121dee0",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3318,14 +3318,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Leaving Lunar",
 						uuid = "0dfebaa5-5c4a-a72c-ac16-60efa11bfdc7",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 11,
 			name = "[Lunar] Antlion - Exit Cleanup",
 			uuid = "55df46b7-88a8-a7d7-a334-d3f88ab60244",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3355,7 +3355,7 @@ local tbl =
 						},
 						name = "Prepare and retire draw handles",
 						uuid = "b3b03a83-6146-3317-8f9e-ad3dd673f214",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3374,7 +3374,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "8d77668d-aee4-ee46-ba77-2d3d8cadc78e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3386,14 +3386,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Init or cleanup",
 						uuid = "32031193-32a6-f664-aa3e-d57eafeced69",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[Jeuno] Arena drawings",
 			throttleTime = 750,
 			uuid = "9b7d457d-c04d-ebfb-a464-139c74812e82",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3423,7 +3423,7 @@ local tbl =
 						},
 						name = "Read rod orientations",
 						uuid = "f6bcbece-e995-e9ae-a3f3-d7df9375984e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3442,7 +3442,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "b7309f20-b6ad-81f2-8f79-2ff08db64f67",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3454,14 +3454,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Storm rods",
 						uuid = "c18b075e-9528-07fb-8854-b077f00b0aab",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 14,
 			name = "[Jeuno] Prishe - Banish Storm",
 			uuid = "f5f798ab-b0a1-eda3-86ac-411524d31152",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3491,7 +3491,7 @@ local tbl =
 						},
 						name = "Advance confirmed wave",
 						uuid = "d28ebe54-51d1-9e82-b311-97ce15d32f41",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3510,7 +3510,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "83154e80-053e-9ece-9919-4f31fe6dcb98",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3527,14 +3527,14 @@ local tbl =
 							40947,
 						},
 						uuid = "c8730aa1-f015-6840-ae05-15dd2136096a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Jeuno] Prishe - Moving puddles",
 			uuid = "41779f27-e6b3-3811-89d5-0a0a4bcb64c6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3564,7 +3564,7 @@ local tbl =
 						},
 						name = "Remember the three bosses",
 						uuid = "050eea80-d2d2-7e2d-8a06-415455db845f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3583,7 +3583,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "a51818f4-ae95-8ee8-9fd6-e8f5bbfe166d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3602,14 +3602,14 @@ local tbl =
 							41059,
 						},
 						uuid = "ffd84da6-56eb-c963-98ca-1d59608d2169",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Jeuno] Ark Angels - Decisive Battle",
 			uuid = "cc9fed5b-3b54-3958-9788-3aafecda5041",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3639,7 +3639,7 @@ local tbl =
 						},
 						name = "Watch my mark and restore AoE",
 						uuid = "861f38a1-4720-a1ae-8f19-4d2e8b76265d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3658,7 +3658,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "b5fd8080-f916-e342-b772-467b399f7227",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3670,14 +3670,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "My Hero status",
 						uuid = "87f70d93-5b7a-19c5-b77a-f419502024f1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 8,
 			name = "[Jeuno] Ark Angels - Hero marks",
 			uuid = "44f7e008-0a8e-b58f-ad65-b0390a529f07",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3707,7 +3707,7 @@ local tbl =
 						},
 						name = "Target my boss and limit AoE",
 						uuid = "251d3bf9-8f31-bdb6-830b-d55b5638fc5d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3726,7 +3726,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "9811b5b5-9887-b5af-a7f2-989ddefd49c0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3738,14 +3738,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "During assignments",
 						uuid = "ba25fc60-2270-d57d-afb0-77890b4bdb70",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[Jeuno] Ark Angels - Assigned boss",
 			throttleTime = 175,
 			uuid = "77703052-20bf-3807-8361-c699166f5fd6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3775,7 +3775,7 @@ local tbl =
 						},
 						name = "Restore rotation toggles",
 						uuid = "da8b98dc-0011-4adb-8ab0-701b2494a1ab",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3794,7 +3794,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "742c7563-3ff9-434a-b269-fd2778c60cff",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3806,14 +3806,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Assignment active",
 						uuid = "9ede0f4a-ac3b-bb8a-b3d7-d35a6ee287b1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 10,
 			name = "[Jeuno] Ark Angels - Release on death",
 			uuid = "303177c4-bb61-c7f4-8b65-6b18c9f3569e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3843,7 +3843,7 @@ local tbl =
 						},
 						name = "Follow tankbusters",
 						uuid = "357d4a5f-283e-54fd-844f-fdefe5b64f5d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3862,7 +3862,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "6476e479-2324-1e41-b34f-af5d85dad30d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3879,14 +3879,14 @@ local tbl =
 							41079,
 						},
 						uuid = "6df34b8b-e684-0956-9a91-9b2897f8e18c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Jeuno] Ark Angels - Cloudsplitter",
 			uuid = "5a846361-3f6e-6a8c-8454-5c1a9e1b5d77",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -3921,7 +3921,7 @@ local tbl =
 						},
 						name = "Track spin direction",
 						uuid = "ffafa9be-ae95-8c51-bca3-8cff96e2e47e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -3940,7 +3940,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "99f38316-82ad-86f6-8a33-d58140c790e4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3953,7 +3953,7 @@ local tbl =
 						eventEntityContentID = 13643,
 						name = "Actor",
 						uuid = "309b5949-9c4c-7e8c-bc1f-73afd77f176a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -3970,14 +3970,14 @@ local tbl =
 						},
 						name = "Markers",
 						uuid = "90ae0760-4c72-bade-a49c-e4b1d30457f2",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Jeuno] Ark Angels - Havoc Spiral",
 			uuid = "c3c5cfa1-1f35-43b6-899b-a2e8dbfd6a66",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4007,7 +4007,7 @@ local tbl =
 						},
 						name = "Read blades, fans, charges and cones",
 						uuid = "3ceba546-d487-8bdb-862c-3b12a17059bf",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4026,7 +4026,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "6bafba84-35f7-221a-a2fd-47893a567522",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4038,14 +4038,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Attack geometry",
 						uuid = "0eb4a012-4108-104b-adc5-a0e35682eefe",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Jeuno] Ark Angels - Attack patterns",
 			uuid = "98979df8-4dbe-04ba-8cba-78eb17b1217b",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4075,7 +4075,7 @@ local tbl =
 						},
 						name = "Advance volleys and clear resolved hits",
 						uuid = "74bc713f-61dd-71d2-940c-bb9f918e7b2b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4094,7 +4094,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "d18865d1-bdb9-e22b-9211-dbca9aaff52c",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4118,14 +4118,14 @@ local tbl =
 							41087,
 						},
 						uuid = "d7a9d80e-02f3-5bd3-a20c-2021c33aebc1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Jeuno] Ark Angels - Follow-ups",
 			uuid = "5b44ff31-1997-8d92-9654-4f1e1ff2bf31",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4160,7 +4160,7 @@ local tbl =
 						},
 						name = "Mark orb explosions",
 						uuid = "6b04383e-33d5-aebb-868b-debd3ad896b3",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4179,7 +4179,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "f417bbda-ddc3-478e-be2b-5e9ccb265f85",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4192,7 +4192,7 @@ local tbl =
 						eventEntityContentID = 2014407,
 						name = "Actor",
 						uuid = "88416202-d281-36ae-b9b5-b6f9a636f69d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4206,14 +4206,14 @@ local tbl =
 						eventIntValue = 1,
 						name = "Orb appears",
 						uuid = "da6c1973-b0e2-8d61-a369-ba29822fa9e0",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 19,
 			name = "[Jeuno] Ark Angels - Divine Dominion",
 			uuid = "c4c2d617-051e-5610-8342-f0a05097a999",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4248,7 +4248,7 @@ local tbl =
 						},
 						name = "Follow stack targets",
 						uuid = "d1aa6037-4ca1-0002-9441-086ed3a2ea80",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4267,7 +4267,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "5d903e0b-a69b-f7dd-9ad6-ad22b496861e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4286,7 +4286,7 @@ local tbl =
 						},
 						name = "Markers",
 						uuid = "fb4872bc-afa4-f1a3-89e4-e813bab6e712",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4298,14 +4298,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Ark arena",
 						uuid = "e86f2318-fe34-5ec4-b100-65d48c142562",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Jeuno] Ark Angels - Party stacks",
 			uuid = "d21c6faa-0789-b386-bdb0-4e0a78716d09",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4340,7 +4340,7 @@ local tbl =
 						},
 						name = "Warn the tethered player",
 						uuid = "df736a83-ddc2-eb0a-b9e5-915bc7947cde",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4359,7 +4359,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "5c1a06f4-e598-8a6b-b98b-b90c7a741ef0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4373,7 +4373,7 @@ local tbl =
 						eventIntValue = 293,
 						name = "Clone tether",
 						uuid = "dc685907-aa66-becc-b0b4-654bc144a0ad",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4385,14 +4385,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "My tether",
 						uuid = "4a0d6123-5429-12c6-ac16-e75a5905686a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 15,
 			name = "[Jeuno] Ark Angels - Clone tether",
 			uuid = "e3df768e-cd1b-04db-886c-c479df801680",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4422,7 +4422,7 @@ local tbl =
 						},
 						name = "Flag interruptible casts",
 						uuid = "ee003cc3-e1ca-6c36-b918-76c9c44cf171",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4441,7 +4441,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "25cf2f2c-de61-3f8d-a300-44a7175ceed2",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4459,14 +4459,14 @@ local tbl =
 							41100,
 						},
 						uuid = "7f7e86e3-d013-d0c3-a867-b68c6cde07da",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Jeuno] Ark Angels - Interrupts",
 			uuid = "5bb3cbca-02c5-fbae-aeba-c2c21b72df65",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4496,7 +4496,7 @@ local tbl =
 						},
 						name = "Track cleave sequence",
 						uuid = "ead38c1a-f8e2-2562-83db-cc8bc4484a5c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4515,7 +4515,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "3b558a78-251c-a3ed-b9ad-187ddf4bb760",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4536,14 +4536,14 @@ local tbl =
 							42023,
 						},
 						uuid = "e5d2b788-3c15-6197-8bd3-554300629f46",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Jeuno] Shadow Lord - Shadow Spawn",
 			uuid = "602f0fd5-30c1-f2d6-8206-d7f375796948",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4573,7 +4573,7 @@ local tbl =
 						},
 						name = "Show next swing and dodge",
 						uuid = "2b600719-c43c-a6b5-a807-4d44012c4e42",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4592,7 +4592,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "801b1a10-6265-207d-91bd-9eb4058997f8",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4604,14 +4604,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Cleave helpers",
 						uuid = "9625a2af-63dc-e3c5-beeb-4d2f12c1d5f8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Jeuno] Shadow Lord - Giga Slash and Implosion",
 			uuid = "b2373584-f1b7-2bd0-a88c-e931812f21d2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4641,7 +4641,7 @@ local tbl =
 						},
 						name = "Advance confirmed swings",
 						uuid = "ed83c7e8-1552-e2d3-bf57-4b17aa6553da",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4660,7 +4660,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "7b841e32-d354-a781-b1a3-6ef37415f39e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4688,14 +4688,14 @@ local tbl =
 							42030,
 						},
 						uuid = "bfd29941-ad97-b955-97c9-6bfab6ea5507",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Jeuno] Shadow Lord - Cleave follow-ups",
 			uuid = "046b3e9c-b87f-db67-a528-161ba96d382f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4725,7 +4725,7 @@ local tbl =
 						},
 						name = "Trace lanes, waves, spikes and knockbacks",
 						uuid = "cf131030-b4ea-01f4-a291-bb5bdf5db40f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4744,7 +4744,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "f9e5e00c-cd9e-e5c4-b77c-ec9cb9bf061b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4756,14 +4756,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Arena hazards",
 						uuid = "fc5c650d-e336-a5d5-a82f-a6f5866aa176",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Jeuno] Shadow Lord - Umbra and platforms",
 			uuid = "9ccba951-a2f2-8a55-be69-e6207332030e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4793,7 +4793,7 @@ local tbl =
 						},
 						name = "Show knockback start and landing",
 						uuid = "dadacdb5-a110-ec81-b2c8-baa0f058bd58",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4812,7 +4812,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "9e4f4e51-3606-2df3-af8f-e7df9f3b5a55",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4824,14 +4824,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Pending push",
 						uuid = "657d747e-7178-d885-b99a-fc7577cffd1a",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[Jeuno] Shadow Lord - Dark Nebula",
 			throttleTime = 100,
 			uuid = "45ca84fc-688e-1732-9d5a-08e0492b9a41",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4861,7 +4861,7 @@ local tbl =
 						},
 						name = "Show sigils, soaks and incoming damage",
 						uuid = "0af56ac1-335b-d14c-877c-6eb40c577674",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4880,7 +4880,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "1c64b542-07d5-1d5f-b7df-5ceb659222eb",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4907,14 +4907,14 @@ local tbl =
 							41111,
 						},
 						uuid = "ac9cd49b-60b3-a15c-93d3-d8372a005964",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Jeuno] Shadow Lord - Sigils, towers and raid hits",
 			uuid = "c21503a5-3863-7513-b71f-0ef32355e48c",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -4949,7 +4949,7 @@ local tbl =
 						},
 						name = "Follow stack and line busters",
 						uuid = "6ef25136-ad19-4720-943c-8f4853a28883",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -4968,7 +4968,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "caeec8a2-20de-8142-b63a-f8c14e761c9a",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4985,7 +4985,7 @@ local tbl =
 						},
 						name = "Markers",
 						uuid = "88cce319-5b8e-f3f0-a8c9-48d8ef273b8b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -4997,14 +4997,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Throne room",
 						uuid = "f38f7ea6-2bfe-d599-8792-3088180c90e5",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Jeuno] Shadow Lord - Echoes and Rage",
 			uuid = "d31e6066-59e8-fd23-b0c5-c8c3e7fab4a0",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5034,7 +5034,7 @@ local tbl =
 						},
 						name = "Remove completed assignments",
 						uuid = "2df7125e-a488-eee0-a6d7-c02264f217e4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5053,7 +5053,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "8308df57-6edc-c27d-9468-eb3eee7dbe94",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5076,14 +5076,14 @@ local tbl =
 							41111,
 						},
 						uuid = "7149c61f-6199-033c-a40a-23c61fbf70cd",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Jeuno] Shadow Lord - Stack and soak cleanup",
 			uuid = "1dd49482-603a-cdc0-be6d-490889d7e18b",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5113,7 +5113,7 @@ local tbl =
 						},
 						name = "Warn before the transition hit",
 						uuid = "ee611d4e-bb2c-604a-8ed6-a08f78f1de37",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5132,7 +5132,7 @@ local tbl =
 						},
 						name = "Jeuno",
 						uuid = "5bc6fc7b-cc28-9120-84bb-9c56cb7402a1",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5144,14 +5144,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Transition ending",
 						uuid = "c44752ec-2743-5c7e-aa34-b6c65bcd3766",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[Jeuno] Shadow Lord - Tera Slash",
 			throttleTime = 350,
 			uuid = "e5680a4d-0501-3fd6-bb04-8f0644d0bd07",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5176,7 +5176,7 @@ local tbl =
 						},
 						name = "Restore AoE and clear Jeuno",
 						uuid = "b18a4880-a1a2-53ae-8a43-7b9f8bbc6762",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5191,14 +5191,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Jeuno pull",
 						uuid = "0743f0d3-2c1e-d04e-b3c5-034328ce6c2d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 9,
 			name = "[Jeuno] Wipe cleanup",
 			uuid = "aba3f681-9691-438f-8b42-59512aed40b6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5223,7 +5223,7 @@ local tbl =
 						},
 						name = "Release Jeuno state",
 						uuid = "e9227ac3-8bcb-89f9-a170-87d341f0bd4f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5238,14 +5238,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Leaving Jeuno",
 						uuid = "f554aa58-4ba0-2cf1-9b6e-0b4d5f3fa4da",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 11,
 			name = "[Jeuno] Exit cleanup",
 			uuid = "ca976f23-95a8-c387-ad85-a01579f1a7c6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5275,7 +5275,7 @@ local tbl =
 						},
 						name = "Predict the split and mark spreads",
 						uuid = "cb813a69-045b-4873-8ace-d0fa78d80f54",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5294,7 +5294,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "36839f8e-0142-e581-88dc-fad7453551f3",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5316,14 +5316,14 @@ local tbl =
 							35001,
 						},
 						uuid = "9f13c585-67c2-13b4-8d28-9d033009b8d3",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Lunar] Durante - Forsaken Fount and Contrapasso",
 			uuid = "d15f6d3d-122c-a5b0-98cf-5eab9b35fb75",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5353,7 +5353,7 @@ local tbl =
 						},
 						name = "Read orb positions and headings",
 						uuid = "ecd6bcc9-7605-190e-95d0-4022ad9764ea",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5372,7 +5372,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "275f4bdf-6a1f-3407-9432-fb54cbf9a7da",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5385,14 +5385,14 @@ local tbl =
 						eventEntityContentID = 12585,
 						name = "Aetheric Charge",
 						uuid = "09119181-637b-e84d-a529-18c350442c9d",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 5,
 			name = "[Lunar] Durante - Aetheric Charges",
 			uuid = "c28c7003-3c03-9399-8a28-6b9afb0a99da",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5422,7 +5422,7 @@ local tbl =
 						},
 						name = "Read spiral order and blast positions",
 						uuid = "a84a5523-c064-9d96-9954-900d061c83a1",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5441,7 +5441,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "c4179da4-3185-8e8e-9bce-4e1ba3b6c40d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5453,14 +5453,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Durante blasts",
 						uuid = "c5d8fda9-48c2-c3bc-b086-0c94dc905176",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Lunar] Durante - Duplicitous Battery and orbs",
 			uuid = "c7fde664-0475-4e83-ad1a-ed3c92aa26c2",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5490,7 +5490,7 @@ local tbl =
 						},
 						name = "Verify the safe spot against all centers",
 						uuid = "3336a34a-bcb6-d0e9-a892-49eca65b434d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5509,7 +5509,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "72336b54-d474-2ec5-b74b-33fc1829b8eb",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5521,14 +5521,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "All helpers received",
 						uuid = "40d77cc5-bef3-9381-bf36-c4f96d23431c",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[Lunar] Durante - Explosion confirmation",
 			throttleTime = 80,
 			uuid = "44713707-c95f-f484-8d26-3cdf6d5d8040",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5558,7 +5558,7 @@ local tbl =
 						},
 						name = "Swap into the first resolved circle",
 						uuid = "940ebe17-5119-4e31-85a8-fe526ce63b09",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5577,7 +5577,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "c3902f83-4207-89a4-b298-065864a83e0e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5597,14 +5597,14 @@ local tbl =
 							35002,
 						},
 						uuid = "7cfd0734-6ddd-06c8-9363-52393203f088",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Lunar] Durante - Spiral dodge",
 			uuid = "ea67ae18-27b1-6576-b222-d01e08327e7c",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5644,7 +5644,7 @@ local tbl =
 						},
 						name = "Clear unfinished attacks",
 						uuid = "fa894977-0dfe-4973-82b2-9f36f98631b4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5663,7 +5663,7 @@ local tbl =
 						},
 						name = "Lunar Subterrane",
 						uuid = "8517f3b4-c2ed-5e0f-9397-b99bafddcc1b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5676,7 +5676,7 @@ local tbl =
 						eventEntityContentID = 12584,
 						name = "Durante",
 						uuid = "35787b4c-5d08-7156-96bd-ad38126d6d14",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5689,7 +5689,7 @@ local tbl =
 						eventBoolValue = 2,
 						name = "Untargetable",
 						uuid = "d6bb38eb-826d-1444-966d-94f2cf57f5da",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5701,14 +5701,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Main boss",
 						uuid = "a8de9628-4057-489d-89e3-370b481aae06",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 26,
 			name = "[Lunar] Durante - Boss cleanup",
 			uuid = "7f1d5f94-c95c-b991-8aab-1ba7a7e08aa1",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5733,7 +5733,7 @@ local tbl =
 						},
 						name = "Clear Durante draws",
 						uuid = "9cd55d56-a8a3-1090-ac79-2e75753b3be9",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5748,14 +5748,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Durante pull",
 						uuid = "7e59945c-5724-154c-b5a2-7ac6494127e9",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 9,
 			name = "[Lunar] Durante - Wipe cleanup",
 			uuid = "1b59bf0c-587c-ec4f-8c72-6794a8b8145a",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5780,7 +5780,7 @@ local tbl =
 						},
 						name = "Release remaining draws",
 						uuid = "08861d20-71f2-007e-a5dd-b38980a102c1",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5795,14 +5795,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Leaving Lunar",
 						uuid = "6263f55f-7a26-599c-91b0-d9fdadf7c963",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 11,
 			name = "[Lunar] Durante - Exit cleanup",
 			uuid = "4b8f53ba-ac29-c9d0-a9b7-9ca365ef6080",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5837,7 +5837,7 @@ local tbl =
 						},
 						name = "Wing gaps and Refraction",
 						uuid = "a2e724b1-cb96-1791-80f4-aaccac4d824d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5856,7 +5856,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "f065d922-b813-9e3d-950e-fbc5e6fa6888",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5880,7 +5880,7 @@ local tbl =
 							20631,
 						},
 						uuid = "f7911927-2cdc-912b-a6a8-946484402814",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5892,14 +5892,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "813P - Match event",
 						uuid = "af36d581-879f-3fd7-9184-03a01bfd7f41",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Bunker] 813P - Wing gaps and Refraction",
 			uuid = "a35b6f8e-1bb2-0367-9fb9-e618a75bcecb",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -5934,7 +5934,7 @@ local tbl =
 						},
 						name = "Surface Laser puddles",
 						uuid = "0420d8c5-4363-58e8-959d-2e111ab6bc4b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -5953,7 +5953,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "6b59e1ba-a69c-10a2-b2d5-fb40a6609f8b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5970,7 +5970,7 @@ local tbl =
 							20625,
 						},
 						uuid = "c7a3925c-60a1-a592-a42c-4602255746b1",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -5982,14 +5982,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "813P - Match event",
 						uuid = "9a828285-33be-a7d0-b51f-909e54e9e2db",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Bunker] 813P - Surface Laser puddles",
 			uuid = "dae9f3b5-a021-7b30-9eae-640c3a7a169c",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6019,7 +6019,7 @@ local tbl =
 						},
 						name = "Flight Path and Song gaps",
 						uuid = "ffd3881c-e980-9331-9aef-a4f2ebe242ba",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6038,7 +6038,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "d5227f82-8e81-c93a-ba01-710cb625b779",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6050,14 +6050,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "813P - Match event",
 						uuid = "f76436d8-20d1-6534-b6d0-285c086dd0b1",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Bunker] 813P - Flight Path and Song gaps",
 			uuid = "c4432d94-029e-2978-9f56-4a5914bb2040",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6092,7 +6092,7 @@ local tbl =
 						},
 						name = "Laser marks and stacks",
 						uuid = "288dd4bc-6fcc-6de7-bf42-7f1e3d5a140c",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6111,7 +6111,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "ec1dbf83-6c4a-ecd9-9962-066b5793d34b",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6129,7 +6129,7 @@ local tbl =
 						},
 						name = "Marker IDs",
 						uuid = "3210f25f-2b98-70ec-bd87-c7c288e76338",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6141,14 +6141,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "813P - Match event",
 						uuid = "400d1e32-1a6a-524b-9f63-53b9dfbd3427",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Bunker] 813P - Laser marks and stacks",
 			uuid = "6df183d2-0643-a076-a7c0-4dc98b0b7a75",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6183,7 +6183,7 @@ local tbl =
 						},
 						name = "Sharp Turn and sword swipes",
 						uuid = "fa49f1b6-4c15-584e-aafb-f73c295b8fed",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6202,7 +6202,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "2658e28d-e6f2-4762-ad01-57f30a74de7d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6233,7 +6233,7 @@ local tbl =
 							21780,
 						},
 						uuid = "abd1eb9c-2d3f-5886-8de3-ffb18250d257",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6245,14 +6245,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flight Units - Match event",
 						uuid = "6273ff64-a7b2-f101-a79a-2d8243519aa7",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Bunker] Flight Units - Sharp Turn and sword swipes",
 			uuid = "6395b75e-a19f-b65f-8877-0828d2f2dee6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6287,7 +6287,7 @@ local tbl =
 						},
 						name = "Stack lanes and Air Raid step",
 						uuid = "e5b6f3fd-c5a7-e751-b13c-6793f24ec3bf",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6306,7 +6306,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "36c3753c-182c-8a06-a639-c98d7f06ce23",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6324,7 +6324,7 @@ local tbl =
 							20406,
 						},
 						uuid = "32fb93bd-dafd-2a09-aed2-008d4b6a3f69",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6336,14 +6336,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flight Units - Match event",
 						uuid = "272ef3a9-ce74-6ac1-ab1a-9200a9eb17f0",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Bunker] Flight Units - Stack lanes and Air Raid step",
 			uuid = "a4856f79-ad25-b1ef-8394-c7608164842d",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6373,7 +6373,7 @@ local tbl =
 						},
 						name = "Barrage and missile waves",
 						uuid = "c569390f-84b5-3138-afea-1b63a102715f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6392,7 +6392,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "92fc0ee0-69e1-4d32-a783-e9aecdb29d32",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6404,14 +6404,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flight Units - Match event",
 						uuid = "bf00285c-4a6b-ef01-ac90-7eb3b95ea823",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Bunker] Flight Units - Barrage and missile waves",
 			uuid = "3d467a9d-ec85-9e95-8e76-51470394f530",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6446,7 +6446,7 @@ local tbl =
 						},
 						name = "Missile spread",
 						uuid = "8f98f309-3a97-798d-945c-68a6f3c5a5a4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6465,7 +6465,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "3c2581f4-0153-aa09-ad49-0f072210925d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6481,7 +6481,7 @@ local tbl =
 						},
 						name = "Marker IDs",
 						uuid = "379de2df-fce1-3268-8cc4-045be31d8dd0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6493,14 +6493,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flight Units - Match event",
 						uuid = "0c93f7be-5371-82da-9576-fe06f3d6c9cf",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Bunker] Flight Units - Missile spread",
 			uuid = "247c34d1-3b7a-1562-a829-d246ca012c66",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6530,7 +6530,7 @@ local tbl =
 						},
 						name = "Alliance and blade links",
 						uuid = "5afda98b-763b-b7a5-9e40-e8dd0bd1756d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6549,7 +6549,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "27d51523-e48d-aa7c-8027-e744da890373",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6561,14 +6561,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Flight Units - Match event",
 						uuid = "71a117fb-6aa3-ed0d-a89a-fb178e0a73a0",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 15,
 			name = "[Bunker] Flight Units - Alliance and blade links",
 			uuid = "5de53a8b-e2d4-0d7e-8c91-d6ebb2ecd9da",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6603,7 +6603,7 @@ local tbl =
 						},
 						name = "Tank lasers and Voltage",
 						uuid = "28ef3f28-6de4-c180-b0fc-e25ff741e665",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6622,7 +6622,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "bd960ede-3a1e-5180-bd7e-da3e86826b9d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6645,7 +6645,7 @@ local tbl =
 							20460,
 						},
 						uuid = "636ddc98-ec15-c8e0-9be7-f983eeda7df6",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6657,14 +6657,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "905P - Match event",
 						uuid = "b1876309-fc98-b41c-841b-966210ea1c77",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Bunker] 905P - Tank lasers and Voltage",
 			uuid = "980d7f65-572c-f079-a30d-932ac0b08cc9",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6699,7 +6699,7 @@ local tbl =
 						},
 						name = "Turret and jump steps",
 						uuid = "30afa05c-0bc1-60ed-9db5-b3c727e2ca4e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6718,7 +6718,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "fc27d2bf-6b3f-f4ee-863b-a9e880de73d9",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6736,7 +6736,7 @@ local tbl =
 							20478,
 						},
 						uuid = "a0be9aec-fa76-d473-a2e8-65c915021359",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6748,14 +6748,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "905P - Match event",
 						uuid = "73d30a0c-3e60-a4b2-830b-ec54790b2378",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Bunker] 905P - Turret and jump steps",
 			uuid = "fe6acdab-d362-5dac-bf42-a83c6f88eb06",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6785,7 +6785,7 @@ local tbl =
 						},
 						name = "Turrets, jumps and pods",
 						uuid = "6bce22d6-35e5-2162-bae4-02dffc45f672",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6804,7 +6804,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "67a10d79-1ed5-f5ec-beeb-8cfaab3fc8d6",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6816,14 +6816,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "905P - Match event",
 						uuid = "257dad03-d5f4-02e0-afc8-2f5afd27ccd6",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Bunker] 905P - Turrets, jumps and pods",
 			uuid = "20188db3-ff19-c715-b0d5-b49f7c95fd55",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6858,7 +6858,7 @@ local tbl =
 						},
 						name = "Marked players",
 						uuid = "3d125b18-36da-449e-a66e-f1eba0deb7d1",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6877,7 +6877,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "f0a23c7f-978c-d4e7-9a2c-016d7425607e",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6894,7 +6894,7 @@ local tbl =
 						},
 						name = "Marker IDs",
 						uuid = "8013e482-a45a-6ea3-a403-7d3cc44181e4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6906,14 +6906,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "905P - Match event",
 						uuid = "1daa924d-b445-935b-909e-d78ecf035c06",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Bunker] 905P - Marked players",
 			uuid = "a76b199c-3c1a-9656-8ae1-ae3c8cf49680",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -6943,7 +6943,7 @@ local tbl =
 						},
 						name = "Moving orbs",
 						uuid = "5d629720-b830-674b-af0c-92d04d6f03b7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -6962,7 +6962,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "00d29fcd-6971-de51-9445-1f1f7db8b470",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -6974,14 +6974,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "905P - Match event",
 						uuid = "ced1005c-b90c-6f05-9642-5b36f3128cfd",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 22,
 			name = "[Bunker] 905P - Moving orbs",
 			uuid = "e99d5b8b-7c76-fbe5-b8b4-77664650939c",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7011,7 +7011,7 @@ local tbl =
 						},
 						name = "Soak pads",
 						uuid = "1dd3d852-d6af-84bb-b2f7-42bd2707699e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7030,7 +7030,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "47477f4b-1aa9-113c-b005-1ce6c11fe737",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7042,14 +7042,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "905P - Match event",
 						uuid = "1b9deaeb-e11c-b076-b036-4f85296510ee",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 15,
 			name = "[Bunker] 905P - Soak pads",
 			uuid = "8ceb8e0e-c6ca-cf83-b16f-3abb00d93b78",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7084,7 +7084,7 @@ local tbl =
 						},
 						name = "Split, pods and marked hits",
 						uuid = "12708ecd-2b80-33fb-b280-f3e00ef9bb83",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7103,7 +7103,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "9f92bf79-4e39-3e0f-b24f-1b1bae0185f6",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7130,7 +7130,7 @@ local tbl =
 							20901,
 						},
 						uuid = "e0f4efd3-c187-2e0b-b9f6-3e9dd1b63d04",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7142,14 +7142,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Match event",
 						uuid = "429d9f4a-eeec-fca9-8e84-aa8808459190",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[Bunker] 2P - Split, pods and marked hits",
 			uuid = "ef63128f-7f51-695b-aaa9-14dfaeff1f26",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7179,7 +7179,7 @@ local tbl =
 						},
 						name = "Blades and ground circles",
 						uuid = "6c850c66-c7eb-4ad3-9323-39d48c393dd4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7198,7 +7198,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "9f7c8e5b-1e2e-f56f-b186-673238239406",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7210,14 +7210,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Match event",
 						uuid = "6d2dcc89-2ef6-67e8-b283-d298560009be",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 18,
 			name = "[Bunker] 2P - Blades and ground circles",
 			uuid = "c7571d5d-9cad-cd68-aaca-6336bf46bbc3",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7252,7 +7252,7 @@ local tbl =
 						},
 						name = "Four Parts numbers",
 						uuid = "49f45827-da17-b14a-8f78-6d8335bf41a7",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7271,7 +7271,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "f13c08ee-978e-f720-a848-2b2daf7e8c49",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7290,7 +7290,7 @@ local tbl =
 						},
 						name = "Marker IDs",
 						uuid = "60f23e9b-0f2e-df50-90d0-67ac9b1e004f",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7302,14 +7302,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Match event",
 						uuid = "a2b2e8e4-f2f5-563f-ba41-c7abad7cdab3",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 4,
 			name = "[Bunker] 2P - Four Parts numbers",
 			uuid = "1494134f-38ce-baa2-888e-ebffdfe2ad06",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7339,7 +7339,7 @@ local tbl =
 						},
 						name = "Transfer and decoys",
 						uuid = "838ceb3f-7e76-714b-9b1c-b5b27c805c21",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7358,7 +7358,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "aa59d600-fb41-4943-93fa-580710c039a3",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7370,14 +7370,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Match event",
 						uuid = "7ff83968-d81c-e753-b162-70dbf4f081af",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 15,
 			name = "[Bunker] 2P - Transfer and decoys",
 			uuid = "f64db269-7ce2-af85-9588-b9b778979202",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7412,7 +7412,7 @@ local tbl =
 						},
 						name = "Resolve hits",
 						uuid = "75427a9c-e831-4bb0-ba88-cea6947a5d1f",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7431,7 +7431,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "fb75e9b5-95cc-57c8-b31b-f4549e89bed0",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7451,7 +7451,7 @@ local tbl =
 							20904,
 						},
 						uuid = "5b302bdc-e4e3-95d1-bbcf-c50ec1526b6d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7463,14 +7463,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Match event",
 						uuid = "da487087-dd4f-3bc4-bff7-32adccf6c0fb",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 2,
 			name = "[Bunker] 2P - Resolve hits",
 			uuid = "2d60335a-9102-ec85-9fb3-8245e8bec8b4",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7500,7 +7500,7 @@ local tbl =
 						},
 						name = "Compression towers",
 						uuid = "0eff19eb-e2a6-4886-ba88-59a8a4427b39",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7519,7 +7519,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "a02c155c-7794-e899-a41c-389d730f75cf",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7531,14 +7531,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Match event",
 						uuid = "4a49c135-38b4-17d6-9376-e248e1a5e407",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 29,
 			name = "[Bunker] 2P - Compression towers",
 			uuid = "f9712cda-2a16-c8aa-8992-6ec70c856e18",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7568,7 +7568,7 @@ local tbl =
 						},
 						name = "Landing and lane arrows",
 						uuid = "c24f5d7b-a216-64ce-844f-c3f4b15b106b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7587,7 +7587,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "f4ff09f2-96a3-b469-8ea3-ce99345635d3",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7599,14 +7599,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "2P - Pending draws",
 						uuid = "660f01d1-9fb2-1074-b387-b23637ee38ae",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[Bunker] 2P - Landing and lane arrows",
 			throttleTime = 100,
 			uuid = "1cb8792f-ed1e-8f2e-9901-5c9cf19c213e",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7636,7 +7636,7 @@ local tbl =
 						},
 						name = "Combat end cleanup",
 						uuid = "7b673b6b-fd17-3ccf-9e01-98d9b31d925e",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7655,7 +7655,7 @@ local tbl =
 						},
 						name = "Bunker 917",
 						uuid = "cff47d55-e58c-051b-998d-fc5434912a7d",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7667,14 +7667,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Match event",
 						uuid = "bfd85e7b-692c-f7b4-ae69-9916b506f675",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 30,
 			name = "[Bunker] Combat end cleanup",
 			uuid = "fd2fa5ff-3b17-771d-9b6f-d8ea0e135746",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7699,7 +7699,7 @@ local tbl =
 						},
 						name = "Wipe cleanup",
 						uuid = "05ac6182-775d-7762-b94b-e13ddb38f4c4",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7714,14 +7714,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Match event",
 						uuid = "e601fed2-5b8c-ba87-974b-8a167bfc8e86",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 9,
 			name = "[Bunker] Wipe cleanup",
 			uuid = "94a9e3d1-597a-9565-90da-a7e3b81bb652",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7746,7 +7746,7 @@ local tbl =
 						},
 						name = "Zone change cleanup",
 						uuid = "c972896b-2941-5429-a732-f367db73af9b",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7761,14 +7761,14 @@ local tbl =
 						dequeueIfLuaFalse = true,
 						name = "Match event",
 						uuid = "779eeac2-bc38-c51b-9dfe-f0f6914180dc",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 11,
 			name = "[Bunker] Zone change cleanup",
 			uuid = "c94a196d-d86e-2203-a02d-8d2d3e4f4ae6",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7798,7 +7798,7 @@ local tbl =
 						},
 						name = "Track wave snapshot",
 						uuid = "0dfbb360-9130-7878-a859-b3520bfc6326",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7817,7 +7817,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "0f6959c9-07dd-e8f2-9e6c-23291f9a6ff4",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7835,14 +7835,14 @@ local tbl =
 							24974,
 						},
 						uuid = "5341c43c-8b09-62af-97e6-179be932b037",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 3,
 			name = "[NieR] Red Girl - Program Waves",
 			uuid = "f104dde0-3165-518c-ad45-948de740a96f",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7872,7 +7872,7 @@ local tbl =
 						},
 						name = "Advance, switch and fire",
 						uuid = "1b5573dd-cf61-2856-894f-ea3e0052701d",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7891,7 +7891,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "58d3b05d-bc85-b8e1-8bde-9591d9b347a5",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7909,14 +7909,14 @@ local tbl =
 						matchAnyBuff = true,
 						name = "In hacking program",
 						uuid = "6351ba8a-e68e-fda4-a453-e72280a387d8",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			name = "[NieR] Red Girl - Auto Hacking",
 			throttleTime = 120,
 			uuid = "11e49d28-a93f-1224-a5aa-ad800f3dafc7",
-			version = 2,
+			version = 2.1,
 		},
 	},
 	
@@ -7946,7 +7946,7 @@ local tbl =
 						},
 						name = "Track first pylon positions",
 						uuid = "8e4fb96f-d5e4-c334-b672-a8c663cb0ebb",
-						version = 2.1,
+						version = 2.2,
 					},
 				},
 			},
@@ -7965,7 +7965,7 @@ local tbl =
 						},
 						name = "Tower 966",
 						uuid = "0d2b8e44-f2a4-7e3e-bda6-18e957d80eda",
-						version = 3,
+						version = 5,
 					},
 				},
 				
@@ -7978,14 +7978,2270 @@ local tbl =
 						eventEntityContentID = 9983,
 						name = "Pylon 9983",
 						uuid = "9a043f75-4faa-4769-a30e-64d8029a5f4f",
-						version = 3,
+						version = 5,
 					},
 				},
 			},
 			eventType = 5,
 			name = "[NieR] Red Girl - Early Pylons",
 			uuid = "8970fb23-8885-fdff-99ff-70a9c7720d4c",
-			version = 2,
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s then\n    s={red=K.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2),\n       green=K.getCachedDrawer(0x6040FF40,0x8040FF40,0x9040FF40,0xFF40FF40,2),\n       danger=K.getMoogleDrawer()}\n    data.kaptinWind1368=s\n    function s.hide()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n        s.tip=nil\n    end\n    function s.go(x,y,z,ms)\n        if ms<60 then return end\n        local me=K.mGetPlayer()\n        if not me or not me.pos or math.abs(me.pos.y-y)>6 then return end\n        local tip={x=x,y=y,z=z}\n        local u,v=x-me.pos.x,z-me.pos.z\n        local r=math.sqrt(u*u+v*v)\n        if r<0.7 then u,v,r=0,1,1 end\n        local scale=math.min(7,math.max(3,r))/r\n        local base={x=x-u*scale,y=y,z=z-v*scale}\n        local h=K.getHeadingToTarget(base,tip)\n        local f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n        local length=r*scale\n        local head=math.min(2.6,length*0.52)\n        if not s.arrow or not s.red:updateTimedArrow(s.arrow,ms,base.x,y,base.z,h,length-head,0.9,head,2.7,0,false,f) then\n            s.arrow=s.red:addTimedArrow(ms,base.x,y,base.z,h,length-head,0.9,head,2.7,0,false,f)\n        end\n        if not s.dot or not s.green:updateTimedCircle(s.dot,ms,x,y,z,1.05,0,false,true,f) then\n            s.dot=s.green:addTimedCircle(ms,x,y,z,1.05,0,false,true,f)\n        end\n        s.tip=tip\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal me=K.mGetPlayer()\nif not me or not me.pos then return end\nlocal m=me.pos\nlocal aoe=s.danger\nlocal e=K.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nlocal ms=math.floor(eventArgs.channelTimeMax*1000+270)\nif eventArgs.entityContentID~=14778 and id~=50186 then return end\nif id==50214 or id==50204 or id==50185 then\n    local target=eventArgs.targetID\n    if target and target>0 and target~=eventArgs.entityID then\n        if id==50185 then\n            s.green:addTimedCircleOnEnt(ms,target,6,0,false,true)\n        else aoe:addTimedCircleOnEnt(ms,target,5) end\n    end\n    return\nend\nif not p then return end\nlocal x,z,h=p.x,p.z,p.h\nif math.abs(x)>55 or math.abs(z+720)>55 then return end\nif id==50208 then\n    aoe:addTimedRect(ms,x,30,z,80,12,K.convertHeading(h))\n    local ux,uz=math.sin(h),math.cos(h)\n    local side=(m.x-x)*uz-(m.z-z)*ux\n    local front=(m.x-x)*ux+(m.z-z)*uz\n    if math.abs(side)<7.5 and front>=-0.8 then\n        local off=(side<0 and -9 or 9)-side\n        local a,b=m.x+off*uz,m.z-off*ux\n        if math.abs(a)>22 or math.abs(b+720)>22 then a,b=x-ux*4,z-uz*4 end\n        if math.abs(a)<22 and math.abs(b+720)<22 then s.go(a,30,b,ms) end\n    end\nelseif id==50194 or id==50196 then\n    -- Group all eight short-lived helpers by column, never by arrival order.\n    local v=s.stone\n    if not v or v.id~=id or now-v.at>1300 then\n        v={id=id,at=now,north={},south={},n=0} s.stone=v\n    end\n    local i=math.floor((x+24)/12)+1\n    if i<1 or i>4 or math.abs(x-(12*i-30))>0.5 then return end\n    local row=math.cos(h)>0 and v.south or v.north\n    if row[i] then return end\n    row[i]=math.abs(z+720)\n    if id==50196 then row[i]=(z+720)*(row==v.north and -1 or 1) end\n    v.n=v.n+1\n    if v.n==8 then\n        local gap=id==50196 and 9 or 38\n        for j=1,4 do\n            if v.south[j]+v.north[j]>gap then\n                local tx=12*j-30\n                if id==50194 then s.walls=v end\n                -- Short preview only on wall creation. Do not bait the wind into the open.\n                s.go(tx,30,-720,id==50196 and ms or 5300)\n                return\n            end\n        end\n    end\nelseif id==50198 then\n    local v=s.walls\n    s.hide()\n    if not v or now-v.at>12500 then return end\n    -- A recess flanked on BOTH sides stops either wind. Never guess its direction.\n    local score,tx,tz=math.huge\n    for side=-1,1,2 do\n        local r=side==-1 and v.north or v.south\n        for j=2,3 do\n            local edge=math.max(r[j-1],r[j+1])\n            if r[j]-edge>4 then\n                local a,b=12*j-30,-720+side*(r[j]+edge)/2\n                local cost=(a-m.x)^2+(b-m.z)^2\n                if cost<score then score,tx,tz=cost,a,b end\n            end\n        end\n    end\n    if tx then s.go(tx,30,tz,ms+10800) end\nelseif id==50200 then\n    s.hide()\n    s.fire={at=now,links={}}\nelseif id==50201 or id==50202 then\n    -- This cast is the actual pad. A missed tether can never skip this landing.\n    s.go(x,30,z,ms+120)\nelseif id==50203 then\n    aoe:addTimedCircle(ms,x,30,z,10)\n    local a,b=-x,-720-z\n    local len=math.sqrt(a*a+b*b)\n    if len>0.5 then s.go(x+a*12/len,30,z+b*12/len,ms) end\nelseif id==50186 then\n    -- Proximity source only. Its full range is not a lethal radius.\n    aoe:addTimedCircle(ms,x,30,z,1.25,0,false,true)\nelseif id>=50188 and id<=50191 then\n    local v=s.rubble\n    if not v or now-v.at>10000 then v={at=now,hits={},n=0} s.rubble=v end\n    local w=({[50188]=8,[50189]=12,[50190]=3,[50191]=5})[id]\n    local l=id==50190 and 25 or id==50191 and 35 or 0\n    v.n=v.n+1\n    v.hits[v.n]={x=x,z=z,w=w,l=l,u=math.sin(h),v=math.cos(h),ends=now+ms}\nend\n\nif id>=50188 and id<=50191 then\n    local v=s.rubble\n    -- Recheck only as each staggered helper appears. Keep a safe spot locked.\n    local function clear(a,b,pad)\n        for j=v.n,1,-1 do\n            local q=v.hits[j]\n            if now>=q.ends then break end\n            local dx,dz=a-q.x,b-q.z\n            if q.l==0 then\n                if dx*dx+dz*dz<(q.w+pad)^2 then return false end\n            else\n                local d=dx*q.u+dz*q.v\n                if d>=-pad and d<=q.l+pad and math.abs(dx*q.v-dz*q.u)<q.w+pad then return false end\n            end\n        end\n        return true\n    end\n    if v.tx and clear(v.tx,v.tz,1.15) then s.go(v.tx,30,v.tz,ms) return end\n    for _,pad in ipairs({1.6,0.9}) do\n        for r=0,30,1 do\n            for j=0,31 do\n                local a,b=m.x+r*math.sin(j*math.pi/16),m.z+r*math.cos(j*math.pi/16)\n                if math.abs(a)<22 and math.abs(b+720)<22 and clear(a,b,pad) then\n                    v.tx,v.tz=a,b\n                    s.go(a,30,b,ms)\n                    return\n                end\n                if r==0 then break end\n            end\n        end\n    end\n    s.hide()\nend",
+						conditions = 
+						{
+							
+							{
+								"fe5f35f8-69c5-d4d3-9ae2-5a8512770e85",
+								true,
+							},
+							
+							{
+								"36265ad7-284e-c507-8568-8d284fc3a334",
+								true,
+							},
+						},
+						name = "Mark the open column and sheltered pocket",
+						uuid = "90ad421c-eff6-aad2-934b-9283a4e95d42",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "fe5f35f8-69c5-d4d3-9ae2-5a8512770e85",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic IDs",
+						spellIDList = 
+						{
+							50214,
+							50204,
+							50185,
+							50208,
+							50194,
+							50196,
+							50198,
+							50200,
+							50201,
+							50202,
+							50203,
+							50186,
+							50188,
+							50189,
+							50190,
+							50191,
+						},
+						uuid = "36265ad7-284e-c507-8568-8d284fc3a334",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Shantotto - Quake, wind, blizzard and rubble",
+			uuid = "dc84fc94-29bb-4dca-b880-879eb1f45600",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nlocal id=eventArgs.newTetherID\nif not s or eventArgs.sourceEntityContentID~=108 or eventArgs.newTargetContentID~=108 then return end\nlocal src=K.mGetEntity(eventArgs.sourceEntityID)\nlocal a=src and src.pos\nif not a or math.abs(a.y-30)>2 or math.abs(a.x)>27 or math.abs(a.z+720)>31 then return end\nif id==382 then\n    -- The small meteor drops at the source, not at the off-platform caster.\n    s.danger:addTimedCircle(3970,a.x,30,a.z,6)\n    return\nend\nif id~=383 and id~=384 then return end\nlocal v=s.fire\nif not v or Now()-v.at>16500 then return end\nlocal dest=K.mGetEntity(eventArgs.newTargetID)\nlocal b=dest and dest.pos\nif not b or math.abs(b.x)>24 or math.abs(b.z+720)>29 then return end\nlocal dx,dz=a.x-b.x,a.z-b.z\nif math.abs(dx*dx+dz*dz-156.25)>3 then return end\nv.links[#v.links+1]={x=a.x,z=a.z,nx=b.x,nz=b.z}\nif #v.links==1 then s.go(a.x,30,a.z,6500) end",
+						conditions = 
+						{
+							
+							{
+								"a50f03f1-f830-1703-ad74-4b62381a828f",
+								true,
+							},
+							
+							{
+								"12688fa1-b781-c685-bf87-e148bb256e83",
+								true,
+							},
+							
+							{
+								"33c56250-5545-2ea1-b05f-9f215d32b504",
+								true,
+							},
+						},
+						name = "Map linked fire pads and meteor drops",
+						uuid = "5c32c729-db04-e9f8-ad68-a30ba59e2056",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "a50f03f1-f830-1703-ad74-4b62381a828f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 5,
+						eventIntValue = 382,
+						name = "Event 382",
+						uuid = "12688fa1-b781-c685-bf87-e148bb256e83",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 2,
+						dequeueIfLuaFalse = true,
+						eventArgType = 5,
+						eventIntValue = 384,
+						name = "Event 384",
+						uuid = "33c56250-5545-2ea1-b05f-9f215d32b504",
+						version = 5,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[Windurst] Shantotto - Doorway order and meteors",
+			uuid = "1f30b52f-6343-154a-ae5d-659e069391c3",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nlocal v=s and s.fire\nif not v or Now()-v.at>40000 then return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nif not p then return end\nfor i=1,#v.links do\n    local q=v.links[i]\n    if (q.x-p.x)^2+(q.z-p.z)^2<1 then\n        s.go(q.nx,30,q.nz,3220)\n        return\n    end\nend\n-- Get out as the final donut resolves, before the short ice cast.\nfor i=1,#v.links do\n    local q=v.links[i]\n    if (q.nx-p.x)^2+(q.nz-p.z)^2<1 then\n        local u,w=-p.x,-720-p.z\n        local r=math.sqrt(u*u+w*w)\n        if r>0.5 then s.go(p.x+u*12/r,30,p.z+w*12/r,3300) end\n        return\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"a13215ee-a8a5-d92c-896e-c8c8c8e87f53",
+								true,
+							},
+							
+							{
+								"0a20416c-1d78-5777-b74f-090997abd9b8",
+								true,
+							},
+						},
+						name = "Step to next pad after impact",
+						uuid = "785c9a40-6eb0-7fc0-a78a-1433d5e6aa76",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "a13215ee-a8a5-d92c-896e-c8c8c8e87f53",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic IDs",
+						spellIDList = 
+						{
+							50201,
+							50202,
+						},
+						uuid = "0a20416c-1d78-5777-b74f-090997abd9b8",
+						version = 5,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Windurst] Shantotto - Follow the fire jumps",
+			uuid = "5da04433-25f9-50de-8fe1-f62baef9ae1b",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s then\n    s={red=K.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2),\n       green=K.getCachedDrawer(0x6040FF40,0x8040FF40,0x9040FF40,0xFF40FF40,2),\n       danger=K.getMoogleDrawer()}\n    data.kaptinWind1368=s\n    function s.hide()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n        s.tip=nil\n    end\n    function s.go(x,y,z,ms)\n        if ms<60 then return end\n        local me=K.mGetPlayer()\n        if not me or not me.pos or math.abs(me.pos.y-y)>6 then return end\n        local tip={x=x,y=y,z=z}\n        local u,v=x-me.pos.x,z-me.pos.z\n        local r=math.sqrt(u*u+v*v)\n        if r<0.7 then u,v,r=0,1,1 end\n        local scale=math.min(7,math.max(3,r))/r\n        local base={x=x-u*scale,y=y,z=z-v*scale}\n        local h=K.getHeadingToTarget(base,tip)\n        local f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n        local length=r*scale\n        local head=math.min(2.6,length*0.52)\n        if not s.arrow or not s.red:updateTimedArrow(s.arrow,ms,base.x,y,base.z,h,length-head,0.9,head,2.7,0,false,f) then\n            s.arrow=s.red:addTimedArrow(ms,base.x,y,base.z,h,length-head,0.9,head,2.7,0,false,f)\n        end\n        if not s.dot or not s.green:updateTimedCircle(s.dot,ms,x,y,z,1.05,0,false,true,f) then\n            s.dot=s.green:addTimedCircle(ms,x,y,z,1.05,0,false,true,f)\n        end\n        s.tip=tip\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal me=K.mGetPlayer()\nif not me or not me.pos then return end\nlocal m=me.pos\nlocal aoe=s.danger\nlocal e=K.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nlocal ms=math.floor(eventArgs.channelTimeMax*1000+270)\nif eventArgs.entityContentID~=14529 and eventArgs.entityContentID~=14530 then return end\nif id==50163 or id==50158 then\n    local t=eventArgs.targetID\n    if t and t>0 and t~=eventArgs.entityID then\n        if id==50158 then s.green:addTimedCircleOnEnt(ms+3150,t,6,0,false,true)\n        else aoe:addTimedCircleOnEnt(ms,t,6) end\n    end\n    return\nend\nif not p or math.abs(p.x)>32 or math.abs(p.z-360)>32 then return end\nlocal x,z,h=p.x,p.z,p.h\nif id==50124 or id==50125 then\n    s.spin=nil s.tiles=nil s.hide()\nelseif id==50131 or id==50136 then\n    s.innerFirst=id==50131\n    s.ringAt=now\nelseif id==50137 or id==50138 then\n    -- Alternating checkerboards are formed by full rows AND columns.\n    local b=s.tiles\n    if not b or now-b.at>1800 then\n        b={at=now,n=0,wave=1,first=now+3500,second=now+5500,\n           [1]={x={},z={}},[2]={x={},z={}}} s.tiles=b\n    end\n    local r=b[id-50136]\n    local row=math.abs(math.sin(h))>0.9\n    local list=row and r.z or r.x\n    local q=math.floor((row and z-360 or x)/10+0.5)\n    if math.abs(q)>2 or list[q] then return end\n    list[q]=true b.n=b.n+1\n    if s.spin and b.n==10 then s.pickTile(now) end\nelseif id==50130 then\n    aoe:addTimedCone(ms,0,-450,360,45,math.pi/2,K.convertHeading(h))\nelseif id==50146 then\n    local u,v=math.sin(h),math.cos(h)\n    aoe:addTimedCone(ms,0,-450,360,50,math.pi,K.convertHeading(h))\n    -- Stay 4y from the dividing line and cross on the actual first hit.\n    local side=math.max(-12,math.min(12,m.x*v-(m.z-360)*u))\n    local bx,bz=side*v,360-side*u\n    s.ruling={at=now,x=bx+4*u,z=bz+4*v,h=K.convertHeading(h+math.pi)}\n    s.go(bx-4*u,-450,bz-4*v,ms+140)\nelseif id==50140 then\n    s.grid={at=now,tiles={},n=0}\nelseif id==50143 then\n    local q=s.spear\n    if not q or now-q.at>1200 then q={at=now,n=0} s.spear=q end\n    local u,v=x/25,(z-360)/25\n    local d=u*math.cos(h)-v*math.sin(h)\n    if math.abs(d+0.707)>0.035 or math.abs(u*math.sin(h)+v*math.cos(h)+0.707)>0.035 then return end\n    if q[eventArgs.entityID] then return end\n    q[eventArgs.entityID]=true q.n=q.n+1\n    if q.n==4 then\n        -- Only this four-spear orientation is confirmed; stay in its occupied gaps.\n        local a,b=-4,11\n        local score,tx,tz=math.huge\n        for i=1,4 do\n            local cost=(a-m.x)^2+(360+b-m.z)^2\n            if cost<score then score,tx,tz=cost,a,360+b end\n            a,b=b,-a\n        end\n        s.go(tx,-450,tz,ms)\n    end\nelseif id==50160 then\n    if eventArgs.targetID and eventArgs.targetID>0 then\n        aoe:addTimedRectOnEnt(ms,eventArgs.entityID,60,6,eventArgs.targetID,0,true)\n    end\nelseif id==50686 then\n    -- Show the two shielding systems, including when Alexander is untargetable.\n    aoe:addTimedCircleOnEnt(ms+6300,eventArgs.entityID,2,0,false,true)\nelseif id==50152 or id==50169 then\n    if id==50152 then aoe:addTimedCircle(ms,x,-450,z,7)\n    else s.green:addTimedCircle(ms,x,-450,z,2.1,0,false,true) end\nelseif id==50156 then\n    if not s.electric or now-s.electric.at>14000 then\n        aoe:addTimedCircle(ms,x,-450,z,18)\n    end\nend\nif not s.pickTile then\n    function s.pickTile(t)\n        local b,r=s.tiles,s.spin\n        if not b or b.n~=10 or not r or t-b.at>5600 or t-r.at>14200 then return end\n        local a=b[b.wave]\n        if not a then return end\n        local endAt=b.wave==1 and b.first or b.second\n        local life=endAt-t\n        if life<50 then return end\n        local player=K.mGetPlayer()\n        if not player or not player.pos then return end\n        local p0=player.pos\n        local score,tx,tz=math.huge\n        -- A 5y step crosses one row and one column. Reject any cell the\n        -- rotating cone sweeps before the next grid hit.\n        local start=r.firstHit or r.at+2040\n        local k0=math.max(0,math.floor((t-start)/670))\n        local k1=math.min(17,math.ceil((endAt-start)/660))\n        local function valid(wave,x,z,lo,hi)\n            if wave.x[math.floor(x/10+0.5)] or wave.z[math.floor(z/10+0.5)] then return false end\n            local rad=math.sqrt(x*x+z*z)\n            for k=lo,hi do\n                local h1=r.h+r.dir*k*math.pi/9\n                if x*math.sin(h1)+z*math.cos(h1)>0.57*rad then return false end\n            end\n            return true\n        end\n        for i=-3,3 do\n            if i~=0 then\n                local x1=i*5-(i>0 and 2.5 or -2.5)\n                if not a.x[math.floor(x1/10+0.5)] then\n                    for j=-3,3 do\n                        if j~=0 then\n                            local z1=j*5-(j>0 and 2.5 or -2.5)\n                            if not a.z[math.floor(z1/10+0.5)] then\n                                local rad=math.sqrt(x1*x1+z1*z1)\n                                local safe=valid(a,x1,z1,k0,k1)\n                                if safe and b.wave==1 then\n                                    -- Reserve an adjacent diagonal on the return board, reachable within 2s.\n                                    safe=false\n                                    for u=-5,5,10 do\n                                        for v=-5,5,10 do\n                                            if valid(b[2],x1+u,z1+v,math.max(0,k1-1),math.min(17,math.ceil((b.second-start)/660))) then\n                                                safe=true\n                                            end\n                                        end\n                                    end\n                                end\n                                local cost=(x1-p0.x)^2+(360+z1-p0.z)^2+rad*2\n                                if b.wave==2 and b.tx then cost=cost+4*((x1-b.tx)^2+(360+z1-b.tz)^2) end\n                                if safe and cost<score then score,tx,tz=cost,x1,360+z1 end\n                            end\n                        end\n                    end\n                end\n            end\n        end\n        if tx then\n            if b.wave==1 then b.tx,b.tz=tx,tz end\n            s.go(tx,-450,tz,life+100)\n        else s.hide() end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"0b1d7e60-f868-7ce0-b076-18c70c645a65",
+								true,
+							},
+							
+							{
+								"4533d918-e231-91e6-a9d9-c65ed765f47e",
+								true,
+							},
+						},
+						name = "Track attack geometry and stage the dodges",
+						uuid = "2ef2f4ec-3c02-fcff-b871-b4a5dad2b9c5",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "0b1d7e60-f868-7ce0-b076-18c70c645a65",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic IDs",
+						spellIDList = 
+						{
+							50124,
+							50125,
+							50130,
+							50131,
+							50136,
+							50137,
+							50138,
+							50140,
+							50143,
+							50146,
+							50152,
+							50156,
+							50158,
+							50160,
+							50163,
+							50169,
+							50686,
+						},
+						uuid = "4533d918-e231-91e6-a9d9-c65ed765f47e",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Alexander - Divine Arrow, ruling, spear and adds",
+			uuid = "96e26e3f-f308-b200-86a1-7d2290787ab4",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s or eventArgs.entityContentID~=(eventArgs.spellID==50156 and 14530 or 14529) then return end\nlocal id,now=eventArgs.spellID,Now()\nif id==50146 then\n    local q=s.ruling\n    if q and now-q.at<=8200 then\n        s.danger:addTimedCone(2950,0,-450,360,50,math.pi,q.h)\n        s.go(q.x,-450,q.z,2950) s.ruling=nil\n    end\nelseif id==50141 then\n    local g=s.grid\n    if not g or not g.tx or now-g.at>18500 then return end\n    local e=K.mGetEntity(eventArgs.entityID)\n    if e and e.pos and math.abs(e.pos.x)<1 and math.abs(e.pos.z-360)<1 then\n        s.go(g.tx,-450,g.tz,2000)\n        s.grid=nil\n    end\nelseif id>=50126 and id<=50129 then\n    local dir=(id==50126 or id==50128) and -1 or 1\n    local h=eventArgs.heading\n    local r={h=h,at=now,dir=dir,grid=id>=50128,step=0}\n    s.spin=r\n    if r.grid then s.pickTile(now)\n    else\n        local a=h-dir*math.rad(68)\n        s.go(6*math.sin(a),-450,360+6*math.cos(a),6200)\n    end\nelseif id==50130 or id==50478 then\n    local r=s.spin\n    if not r or now-r.at>14000 then return end\n    local h=eventArgs.heading\n    if id==50130 then r.firstHit=now r.h=h end\n    local d=(r.dir*(h-r.h)+0.04)%(math.pi*2)\n    local step=math.floor(d*9/math.pi+0.5)\n    if step>17 or step<r.step then return end\n    r.step=step\n    if step<17 then\n        local nextH=K.convertHeading(h+r.dir*math.pi/9)\n        s.danger:addTimedCone(660,0,-450,360,45,math.pi/2,nextH)\n    end\n    if r.grid then return end\n    if not s.ringAt or math.abs(s.ringAt-r.at)>850 then return end\n    if step>=6 and not r.across then\n        r.across=true\n        local a=r.h+r.dir*math.rad(41)\n        local range=s.innerFirst and 12 or 6\n        s.go(range*math.sin(a),-450,360+range*math.cos(a),4200)\n    end\nelseif id>=50131 and id<=50136 then\n    local r=s.spin\n    if not r or r.grid or now-r.at>14200 then return end\n    if id==50131 or id==50135 then\n        -- Inner first: move in after the point-blank. Outer first: move out after the middle ring.\n        local a=r.h+r.dir*math.rad(95)\n        local range=id==50131 and 6 or 12\n        s.go(range*math.sin(a),-450,360+range*math.cos(a),id==50131 and 4020 or 2020)\n    end\nelseif id==50137 or id==50138 then\n    local b=s.tiles\n    if not b or now-b.at>5900 then return end\n    if id==50137 and b.wave==1 then b.wave=2 s.pickTile(now)\n    elseif id==50138 and b.wave==2 then b.wave=3 s.hide() end\nelseif id==50156 then\n    local q=s.electric\n    if q and q.nextX and now-q.at<11300 and not q.swapped then\n        q.swapped=true\n        s.go(q.nextX,-450,q.nextZ,3190)\n        for _,v in ipairs(q.later) do s.danger:addTimedCircle(3190,v.x,-450,v.z,18) end\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"d5f27244-54fc-b51f-8520-917ee3637b26",
+								true,
+							},
+							
+							{
+								"ceba84be-8b52-95c8-9f62-3b6dc4091a04",
+								true,
+							},
+						},
+						name = "Advance arrow on the resolved hit",
+						uuid = "ba06a609-57ba-8f37-aff6-838c824ca405",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "d5f27244-54fc-b51f-8520-917ee3637b26",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Mechanic IDs",
+						spellIDList = 
+						{
+							50126,
+							50127,
+							50128,
+							50129,
+							50130,
+							50478,
+							50131,
+							50132,
+							50133,
+							50134,
+							50135,
+							50136,
+							50137,
+							50138,
+							50141,
+							50146,
+							50156,
+						},
+						uuid = "ceba84be-8b52-95c8-9f62-3b6dc4091a04",
+						version = 5,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Windurst] Alexander - Rotate and cross after impact",
+			uuid = "5eab60f7-15cd-f08b-884c-f4f08a97be03",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nlocal g=s and s.grid\nlocal idx=eventArgs.a1\nif not g or g.n>=3 or Now()-g.at>9500 or idx<20 or idx>44 or eventArgs.a2~=1 or eventArgs.a3~=2 then return end\nif g.tiles[idx] then return end\ng.tiles[idx]=true g.n=g.n+1\nif g.n<3 then return end\nlocal sameX,sameZ=true,true\nfor i in pairs(g.tiles) do\n    if math.floor(i/5)~=math.floor(idx/5) then sameX=false end\n    if i%5~=idx%5 then sameZ=false end\nend\nif not sameX and not sameZ then return end\nlocal me=TensorCore.mGetPlayer()\nif not me or not me.pos then return end\nlocal x,z=me.pos.x,me.pos.z-360\nlocal sign=((sameZ and x or z)<0) and -1 or 1\n-- First wave hits lanes -20, 0 and 20. Cross into the centre lane on its actual hit.\ng.tx,g.tz=sameZ and 2.5*sign or 0,360+(sameZ and 0 or 2.5*sign)\ns.go(sameZ and 7.5*sign or 0,-450,360+(sameZ and 0 or 7.5*sign),8970)",
+						conditions = 
+						{
+							
+							{
+								"2b62d1d1-48e4-b7ed-9d12-33bf843f86a5",
+								true,
+							},
+							
+							{
+								"4e80e6b3-1ba5-8236-aaec-f963dd698c6d",
+								true,
+							},
+							
+							{
+								"b741fb81-9c3b-4d67-9f6e-f302129fa14f",
+								true,
+							},
+							
+							{
+								"e0c1c9cb-0a1f-0bef-b2c6-4ded67b28ed8",
+								true,
+							},
+							
+							{
+								"12371099-f2e3-f096-a4c6-d82dd1623999",
+								true,
+							},
+						},
+						name = "Find the first open row or column",
+						uuid = "993ffdda-5952-8a82-836d-4754693af901",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "2b62d1d1-48e4-b7ed-9d12-33bf843f86a5",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventIntValue = 20,
+						name = "Event 20",
+						uuid = "4e80e6b3-1ba5-8236-aaec-f963dd698c6d",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 2,
+						dequeueIfLuaFalse = true,
+						eventIntValue = 44,
+						name = "Event 44",
+						uuid = "b741fb81-9c3b-4d67-9f6e-f302129fa14f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventIntValue = 1,
+						name = "Event 1",
+						uuid = "e0c1c9cb-0a1f-0bef-b2c6-4ded67b28ed8",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						eventIntValue = 2,
+						name = "Event 2",
+						uuid = "12371099-f2e3-f096-a4c6-d82dd1623999",
+						version = 5,
+					},
+				},
+			},
+			eventType = 14,
+			name = "[Windurst] Alexander - Radiant Sacrament lanes",
+			uuid = "c63acc4a-b26f-e93c-bbad-3f5ac0129f72",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nif not s or eventArgs.sourceEntityContentID~=14530 or eventArgs.newTargetContentID~=14529 then return end\nlocal e=TensorCore.mGetEntity(eventArgs.sourceEntityID)\nlocal me=TensorCore.mGetPlayer()\nif not e or not e.pos or not me or not me.pos then return end\nlocal now=Now()\nlocal x,z=e.pos.x,e.pos.z-360\nif math.abs(math.abs(x)-12.5)>1 or math.abs(math.abs(z)-12.5)>1 then return end\nlocal q=s.electric\nif not q or now-q.at>14000 then q={at=now,early={},later={},ids={}} s.electric=q end\nif q.ids[e.id] then return end\nq.ids[e.id]=true\nlocal first=now-q.at<1600\nlocal list=first and q.early or q.later\nlist[#list+1]={x=x,z=360+z}\nif first then s.danger:addTimedCircle(9040,x,-450,360+z,18) end\nif #list~=2 or math.abs(list[1].x+x)>1 or math.abs(list[1].z+z-360)>1 then return end\nlocal tx,tz=4.5,-4.5*(x*z>0 and 1 or -1)\nif me.pos.x*tx+(me.pos.z-360)*tz<0 then tx,tz=-tx,-tz end\nif first then s.go(tx,-450,360+tz,9140)\nelse q.nextX,q.nextZ=tx,360+tz end",
+						conditions = 
+						{
+							
+							{
+								"8049a177-14d8-bd60-8f55-8e1032451993",
+								true,
+							},
+							
+							{
+								"624be0c9-0f6b-e70d-af39-f6fe8f4328ac",
+								true,
+							},
+						},
+						name = "Cross when the first two systems explode",
+						uuid = "b6ba6999-5d45-8eb4-9937-25fc31b49c11",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "8049a177-14d8-bd60-8f55-8e1032451993",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 5,
+						eventIntValue = 428,
+						name = "Event 428",
+						uuid = "624be0c9-0f6b-e70d-af39-f6fe8f4328ac",
+						version = 5,
+					},
+				},
+			},
+			eventType = 15,
+			name = "[Windurst] Alexander - Electrify pairs",
+			uuid = "851d178f-7820-6db3-ad6c-ad7e12919da8",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal a=eventArgs\nif a.contentID~=14529 or (a.aoeID~=50165 and a.aoeID~=50150) or a.duration<=0 then return end\nif math.abs(a.x)>27 or math.abs(a.z-360)>27 then return end\nTensorCore.getMoogleDrawer():addTimedCircle(a.duration*1000,a.x,-450,a.z,a.aoeID==50165 and 6 or 5)",
+						conditions = 
+						{
+							
+							{
+								"19323c3b-f349-ba24-b83a-9c41d50b3e4f",
+								true,
+							},
+						},
+						name = "Use the fixed impact position",
+						uuid = "1f7a5291-2eec-1e19-8785-55f02aa25090",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "19323c3b-f349-ba24-b83a-9c41d50b3e4f",
+						version = 5,
+					},
+				},
+			},
+			eventType = 18,
+			name = "[Windurst] Alexander - Holy II and Holy Flame",
+			uuid = "c3965ae2-30e1-ae7c-8a0f-83edc87e1635",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not e or not e.pos or (e.pos.x+820)^2+(e.pos.z+820)^2>28^2 then return end\nlocal s=data.kWindProm\nif not s then s={} data.kWindProm=s end\nlocal m=eventArgs.markerID\nif m==689 or m==690 then\n    s.turnAt=Now()\n    s.turn=m==689 and -1 or 1\nelse\n    TensorCore.getMoogleDrawer():addTimedCircleOnEnt(m==344 and 5100 or 5200,eventArgs.entityID,6,0,false,true)\nend",
+						conditions = 
+						{
+							
+							{
+								"5b607b8d-1ac7-94a9-9e64-ed9bbed2a706",
+								true,
+							},
+							
+							{
+								"95460b1e-cac7-fa8a-8b72-8aa2c1b18f19",
+								true,
+							},
+						},
+						name = "Mark players and track turns",
+						uuid = "2ea6fe36-a9ad-f4e1-8b28-4ef9ba1eba8e",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							344,
+							466,
+							689,
+							690,
+						},
+						name = "Promathia markers",
+						uuid = "5b607b8d-1ac7-94a9-9e64-ed9bbed2a706",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "95460b1e-cac7-fa8a-8b72-8aa2c1b18f19",
+						version = 5,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Windurst] Promathia - Comet, Meteor and wind direction",
+			uuid = "1dfff078-852c-6ee1-af2d-b270c1878941",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal entity=TensorCore.mGetEntity(eventArgs.entityID)\nif not entity or not entity.pos then return end\nlocal s=data.kWindProm\nif not s then s={} data.kWindProm=s end\nif not s.refresh then\n    s.aoe=TensorCore.getMoogleDrawer()\n    s.lj=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n    s.go=TensorCore.getCachedDrawer(0xAA00FF30,0xEE00FF30,0xFF00FF30,0xFFFFFFFF,1.5)\n    s.flag=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n    s.shapes={}\n    s.wheel=0\n    s.bastion=0\n    -- Fixed arena origin. All solver coordinates are relative to its centre.\n    function s.hide()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n    end\n    function s.show(x,z,ttl)\n        local u,v=x-s.px,z-s.pz\n        local r=math.sqrt(u*u+v*v)\n        if r<0.5 then u,v=x,z r=math.sqrt(u*u+v*v) end\n        if r<0.5 then u,v,r=0,1,1 end\n        local a,b=x-7*u/r,z-7*v/r\n        if a*a+b*b>22*22 then\n            local k=7/math.sqrt(x*x+z*z)\n            a,b=x-x*k,z-z*k\n        end\n        a,b,x,z=a-820,b-820,x-820,z-820\n        local h=TensorCore.getHeadingToTarget2(a,-900,b,x,-900,z)\n        if not s.arrow or not s.lj:updateTimedArrow(s.arrow,ttl,a,-900,b,h,4,1,3,3,0,false,s.flag) then\n            s.arrow=s.lj:addTimedArrow(ttl,a,-900,b,h,4,1,3,3,0,false,s.flag)\n        end\n        if not s.dot or not s.go:updateTimedCircle(s.dot,ttl,x,-900,z,0.75,0,false,true,s.flag) then\n            s.dot=s.go:addTimedCircle(ttl,x,-900,z,0.75,0,false,true,s.flag)\n        end\n    end\n    function s.insert(id,x,z,h,stop)\n        local j=1\n        while s.shapes[j] and s.shapes[j].stop>s.now do j=j+1 end\n        local o=s.shapes[j]\n        if not o then o={} s.shapes[j]=o end\n        o.id,o.x,o.z,o.h,o.stop,o.shown=id,x,z,h,stop,false\n        o.predicted=false\n        o.dx,o.dz=math.sin(h),math.cos(h)\n        return o\n    end\n    function s.island(x,z)\n        if z>5 then return 0,13 end\n        return x<0 and -11.258 or 11.258,-6.5\n    end\n    function s.try(x,z,extra)\n        local v=(x-s.px)^2+(z-s.pz)^2+extra\n        if v<s.best then s.best,s.tx,s.tz=v,x,z end\n    end\n    function s.finish(stop)\n        if s.tx and stop>s.now then s.show(s.tx,s.tz,stop-s.now) else s.hide() end\n    end\n    function s.rect(o,x,z,len,width)\n        local u,v=x-o.x,z-o.z\n        local d=u*o.dx+v*o.dz\n        return d>=-0.7 and d<len+0.7 and math.abs(u*o.dz-v*o.dx)<width/2+0.7\n    end\n    function s.refresh(now)\n        s.now=now\n        local p=TensorCore.mGetPlayer()\n        if not p or not p.pos or not p.alive then s.hide() return end\n        s.px,s.pz=p.pos.x+820,p.pos.z+820\n        s.best,s.tx,s.tz=1e9,nil,nil\n        local wave,jump,wing,fan,links,soak,escape,add=1e12,nil,nil,nil,0,0,0,0\n        local ax,az=s.island(s.px,s.pz)\n        for _,o in ipairs(s.shapes) do\n            if o.stop>now then\n                local id=o.id\n                if id==50320 then wave=math.min(wave,o.stop)\n                elseif id==50331 then jump=o\n                elseif id==50332 then links=math.max(links,o.stop)\n                elseif id==50328 then fan=o\n                elseif id==50329 then wing=o\n                elseif id==50335 then soak=o.stop\n                elseif id==50565 then escape=o.stop\n                elseif id>=50351 and id<=50355 and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                    add=math.max(add,o.stop)\n                end\n            end\n        end\n        -- Only expose the next explosion wave. Re-evaluate once that wave hits.\n        if wave<1e12 then\n            for _,o in ipairs(s.shapes) do\n                if o.id==50320 and o.stop>now and o.stop<wave+450 and not o.shown then\n                    s.aoe:addTimedCircle(o.stop-now,o.x-820,-900,o.z-820,16,0,false,true)\n                    o.shown=true\n                end\n            end\n            -- Stay close enough to rotate to the next opposite pair within\n            -- three seconds. Four-puddle patterns require the outer band.\n            local n=0\n            for _,o in ipairs(s.shapes) do\n                if o.id==50320 and o.stop>now and o.stop<wave+450 then n=n+1 end\n            end\n            for i=0,47 do\n                local h=i*math.pi/24\n                for r=9,(n<=2 and 10.5 or 19.5),1.5 do\n                    local x,z=r*math.sin(h),r*math.cos(h)\n                    local safe=true\n                    for _,o in ipairs(s.shapes) do\n                        if o.id==50320 and o.stop>now and o.stop<wave+450 and\n                           (x-o.x)^2+(z-o.z)^2<17^2 then safe=false break end\n                    end\n                    if safe then s.try(x,z,0.1*r*r) end\n                end\n            end\n            s.finish(wave) return\n        end\n        -- Snap to the side of the boss facing away from the cleave. Each Link\n        -- defines its own 5y lane and can face either way in the second jump.\n        if jump or links>now then\n            local j=jump or s.lastJump\n            if not j or now-j.stop>3200 then s.hide() return end\n            if links>now then\n                for _,o in ipairs(s.shapes) do\n                    if o.id==50332 and o.stop>now and o.dx*j.dx+o.dz*j.dz>0.95 then\n                        local x,z=o.x-j.dx*4,o.z-j.dz*4\n                        local d2=(x-j.x)^2+(z-j.z)^2\n                        if x*x+z*z<21^2 and d2<7^2 then\n                            local safe=true\n                            for _,line in ipairs(s.shapes) do\n                                if line.id==50332 and line.stop>now and s.rect(line,x,z,50,5) then safe=false break end\n                            end\n                            if safe then s.try(x,z,d2) end\n                        end\n                    end\n                end\n                s.finish(links)\n            else\n                s.show(j.x-4*j.dx,j.z-4*j.dz,j.stop-now)\n            end\n            return\n        end\n        if wing or fan then\n            if not wing or not fan then s.hide() return end\n            local r=s.wheel>now and 16 or (s.bastion>now and 6 or 10)\n            for i=0,7 do\n                local h=fan.h+(i+0.5)*math.pi/4\n                local a,b=r*math.sin(h),r*math.cos(h)\n                if a*wing.dx+b*wing.dz < -1 then s.try(a+wing.x,b+wing.z,0) end\n            end\n            s.finish(wing.stop) return\n        end\n        if escape>now then\n            local r=math.sqrt(s.px*s.px+s.pz*s.pz)\n            if r>0.1 then s.show(s.px*5/r,s.pz*5/r,escape-now) else s.show(0,0,escape-now) end\n            return\n        end\n        if soak>now then\n            for _,o in ipairs(s.shapes) do\n                if o.id==50335 and o.stop>now then s.try(o.x*0.82,o.z*0.82,0) end\n            end\n            s.finish(soak) return\n        end\n        if add>now and (s.px-ax)^2+(s.pz-az)^2<10^2 then\n            -- Platform axes follow its direction from centre. Sample inside\n            -- the 14y square and test all live attacks on this platform.\n            local waveEnd=1e12\n            for _,o in ipairs(s.shapes) do\n                if o.id==50351 and o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                    waveEnd=math.min(waveEnd,o.stop)\n                end\n            end\n            local count=0\n            for _,o in ipairs(s.shapes) do\n                if o.id==50355 and o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then count=count+1 end\n                if o.id==50351 and o.stop>now and o.stop<waveEnd+450 and not o.shown then\n                    s.aoe:addTimedCircle(o.stop-now,o.x-820,-900,o.z-820,6,0,false,true)\n                    o.shown=true\n                end\n            end\n            if count>0 and count<3 then s.hide() return end\n            for i=-5,5 do\n                for j=-5,5 do\n                    local x,z=ax+(i*az+j*ax)/13,az+(j*az-i*ax)/13\n                    local safe=true\n                    for _,o in ipairs(s.shapes) do\n                        if o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                            if o.id==50351 and o.stop<waveEnd+450 and (x-o.x)^2+(z-o.z)^2<6.75^2 then safe=false break end\n                            if o.id==50355 and s.rect(o,x,z,7,7) then safe=false break end\n                            if (o.id==50353 or o.id==50354) and s.rect(o,x,z,16,6) then safe=false break end\n                        end\n                    end\n                    if safe then s.try(x,z,0.2*(i*i+j*j)) end\n                end\n            end\n            s.finish(math.min(add,waveEnd)) return\n        end\n        if s.wheel>now+450 then\n            for i=0,23 do\n                local h=(i+0.5)*math.pi/12\n                s.try(16*math.sin(h),16*math.cos(h),0)\n            end\n            s.finish(s.wheel) return\n        end\n        s.hide()\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal p=entity.pos\nlocal x,z,h=p.x+820,p.z+820,TensorCore.convertHeading(p.h)\nlocal ttl=math.floor(eventArgs.channelTimeMax*1000+260)\ns.now=now\nif id==50321 or id==50322 then\n    -- The collapse countdown starts when the short cast finishes.\n    s.pending=id\n    return\nend\nlocal o=s.insert(id,x,z,h,now+ttl)\nif id==50331 then\n    s.lastJump=o\n    s.aoe:addTimedRect(ttl,p.x,-900,p.z,50,50,h,0,false,true)\nelseif id==50332 then\n    s.aoe:addTimedRect(ttl,p.x,-900,p.z,50,5,h,0,false,true)\nelseif id==50329 then\n    s.aoe:addTimedRect(ttl,p.x,-900,p.z,50,50,h,0,false,true)\nelseif id==50328 then\n    s.aoe:addTimedCone(ttl,p.x,-900,p.z,40,math.pi/8,h,0,false,true)\nelseif id==50335 then\n    s.go:addTimedCircle(ttl,p.x,-900,p.z,4,0,false,true)\nelseif id==50565 then\n    s.aoe:addTimedCircle(ttl,p.x,-900,p.z,8,0,false,true)\nelseif id==50353 or id==50354 then\n    if id==50353 or not s.forecast or now>s.forecast then\n        s.aoe:addTimedRect(ttl,p.x,-900,p.z,16,6,h,0,false,true)\n    end\n    if id==50353 and s.turnAt and now-s.turnAt<1200 then\n        for n=1,3 do\n            local f=s.insert(50354,x,z,h+s.turn*n*math.pi/6,now+ttl+n*1410)\n            f.predicted=true\n        end\n    end\nelseif id==50355 then\n    s.aoe:addTimedRect(ttl,p.x,-900,p.z,7,7,h,0,false,true)\nend\ns.refresh(now)",
+						conditions = 
+						{
+							
+							{
+								"05cef6f7-8ac1-0a88-8441-6c8ff7ad45fe",
+								true,
+							},
+							
+							{
+								"f9be5555-c8bc-e6ef-ae35-a2b0cf8cc0da",
+								true,
+							},
+						},
+						name = "Draw attacks and red LJ arrow",
+						uuid = "2bc366eb-735a-b74c-a8b9-0594b2b8b1be",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Promathia casts",
+						spellIDList = 
+						{
+							50320,
+							50321,
+							50322,
+							50328,
+							50329,
+							50331,
+							50332,
+							50335,
+							50565,
+							50351,
+							50353,
+							50354,
+							50355,
+						},
+						uuid = "05cef6f7-8ac1-0a88-8441-6c8ff7ad45fe",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "f9be5555-c8bc-e6ef-ae35-a2b0cf8cc0da",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Promathia - Puddles, cleaves, towers and adds",
+			uuid = "411aa643-036f-fb3e-a129-fc367b6a3e1a",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kWindProm\nif not s or not s.refresh then return end\nlocal id,now=eventArgs.spellID,Now()\nif id==50321 then\n    s.wheel=now+10650\n    s.ring=s.aoe:addTimedCircle(10650,-820,-900,-820,13,0,false,true)\nelseif id==50322 then\n    s.bastion=now+10650\nelseif id==50323 then\n    s.wheel=0\n    if s.ring then Argus.deleteTimedShape(s.ring) s.ring=nil end\nelseif id==50324 then\n    s.bastion=0\nelse\n    -- Several helpers can resolve a wave simultaneously. Retire only that\n    -- wave, so subsequent finish notifications cannot clear the next one.\n    for _,o in ipairs(s.shapes) do\n        if o.id==id and o.stop<=now+450 then o.stop=0 end\n    end\n    if id==50353 or id==50354 then\n        for _,o in ipairs(s.shapes) do\n            if o.id==50354 and o.predicted and o.stop>now and o.stop<now+1800 then\n                s.aoe:addTimedRect(o.stop-now,o.x-820,-900,o.z-820,16,6,TensorCore.convertHeading(o.h),0,false,true)\n                s.forecast=o.stop\n                break\n            end\n        end\n    end\nend\ns.refresh(now)",
+						conditions = 
+						{
+							
+							{
+								"7f76c317-a87e-fb58-a261-9c7db38a0b05",
+								true,
+							},
+							
+							{
+								"0c0a6d8a-dd14-e793-81a1-07ba3b0d30d7",
+								true,
+							},
+						},
+						name = "Resolve wave and advance arrow",
+						uuid = "703e0213-c0e5-96e4-b06c-e0c6ac69d1fb",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Promathia casts",
+						spellIDList = 
+						{
+							50320,
+							50321,
+							50322,
+							50323,
+							50324,
+							50328,
+							50329,
+							50331,
+							50332,
+							50335,
+							50565,
+							50351,
+							50353,
+							50354,
+							50355,
+						},
+						uuid = "7f76c317-a87e-fb58-a261-9c7db38a0b05",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "0c0a6d8a-dd14-e793-81a1-07ba3b0d30d7",
+						version = 5,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Windurst] Promathia - Rings and wave changes",
+			uuid = "2f2fdedf-2931-6986-b5fe-e56808f96b4e",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"a8d2e5b5-d810-50fd-9766-7a9cdd1cf07a",
+								true,
+							},
+							
+							{
+								"6e0294f3-a149-cba1-b64a-e4eabf37e913",
+								true,
+							},
+							
+							{
+								"e33684da-f492-4059-8c99-6e7f1a825554",
+								true,
+							},
+							
+							{
+								"1b861818-986d-cf0b-a6bf-f08bf6ebf51c",
+								true,
+							},
+						},
+						name = "Target matching body part",
+						setTarget = true,
+						targetType = "Detection Target",
+						uuid = "6e06ab4c-26de-bbb7-b46b-ffc6206c142a",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "a8d2e5b5-d810-50fd-9766-7a9cdd1cf07a",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						dequeueIfLuaFalse = true,
+						name = "In combat",
+						uuid = "6e0294f3-a149-cba1-b64a-e4eabf37e913",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos then return false end\nlocal v=p.pos\nif math.abs(v.x-820)>31 or math.abs(v.z+820)>21 then return false end\nif math.abs(v.y+879)>1.5 and math.abs(v.y+900)>1.5 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t then return true end\nif t.contentid~=14729 then return false end\nreturn not t.targetable or not t.alive or not t.attackable or\n    Argus.getEntityModel(t.id)~=(v.y>-889 and 19858 or 19859)",
+						dequeueIfLuaFalse = true,
+						name = "Wrong floor or no target",
+						uuid = "e33684da-f492-4059-8c99-6e7f1a825554",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.detectionTargetID\nlocal e=id and TensorCore.mGetEntity(id)\nif not e or e.contentid~=14729 or not e.targetable or not e.attackable or not e.alive then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.pos or not e.pos or math.abs(e.pos.y-p.pos.y)>2 then return false end\nreturn Argus.getEntityModel(id)==(p.pos.y>-889 and 19858 or 19859)",
+						dequeueIfLuaFalse = true,
+						name = "Live head or tail on this level",
+						uuid = "e0a6046e-a2c2-740d-bf3e-24a5004adc76",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"e0a6046e-a2c2-740d-bf3e-24a5004adc76",
+								true,
+							},
+						},
+						dequeueIfLuaFalse = true,
+						filterTargetType = "ContentID",
+						name = "Shinryu on my floor",
+						partyTargetContentID = 14729,
+						uuid = "1b861818-986d-cf0b-a6bf-f08bf6ebf51c",
+						version = 5,
+					},
+				},
+			},
+			name = "[Windurst] Shinryu - Head / tail by floor",
+			throttleTime = 400,
+			timeout = 0.35,
+			uuid = "21ff7d67-cfbb-925a-9460-b4d54725c91d",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 5400,
+						alertText = "BREATH  /  LOWER FLOOR  -  TAIL",
+						conditions = 
+						{
+							
+							{
+								"a1ec6fde-df6b-6edf-b20c-20d930a0034e",
+								true,
+							},
+							
+							{
+								"4d1a73cf-7a4f-67f8-8aa1-7ed428af986a",
+								true,
+							},
+						},
+						uuid = "840136ad-7a7a-8a71-8efc-10396908425f",
+						version = 2.2,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 5400,
+						alertText = "TAIL SWEEP  /  UPPER FLOOR  -  HEAD",
+						conditions = 
+						{
+							
+							{
+								"a1ec6fde-df6b-6edf-b20c-20d930a0034e",
+								true,
+							},
+							
+							{
+								"6fb342b5-53b8-20ae-895c-92597b60a6a2",
+								true,
+							},
+						},
+						uuid = "9ea6a23f-5f29-863c-83b0-37361471f77e",
+						version = 2.2,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 5400,
+						alertText = "LIGHT  /  UPPER FLOOR  -  HEAD",
+						conditions = 
+						{
+							
+							{
+								"a1ec6fde-df6b-6edf-b20c-20d930a0034e",
+								true,
+							},
+							
+							{
+								"9ddc7e72-5cc5-3147-b793-8e9da4946c67",
+								true,
+							},
+							
+							{
+								"4d405f81-daa9-3225-b03d-8313e7148934",
+								true,
+							},
+						},
+						uuid = "6e38885e-b058-7391-98a0-2d9f47fc3b78",
+						version = 2.2,
+					},
+				},
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 5400,
+						alertText = "DARK  /  LOWER FLOOR  -  TAIL",
+						conditions = 
+						{
+							
+							{
+								"a1ec6fde-df6b-6edf-b20c-20d930a0034e",
+								true,
+							},
+							
+							{
+								"9ddc7e72-5cc5-3147-b793-8e9da4946c67",
+								true,
+							},
+							
+							{
+								"b579aadf-acac-f062-971c-d89f650b8e68",
+								true,
+							},
+						},
+						uuid = "ef58e927-bc36-a985-bbd9-44b7d65db319",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "a1ec6fde-df6b-6edf-b20c-20d930a0034e",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49107",
+						spellIDList = 
+						{
+							49107,
+						},
+						uuid = "4d1a73cf-7a4f-67f8-8aa1-7ed428af986a",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49110, 49130",
+						spellIDList = 
+						{
+							49110,
+							49130,
+						},
+						uuid = "6fb342b5-53b8-20ae-895c-92597b60a6a2",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49113",
+						spellIDList = 
+						{
+							49113,
+						},
+						uuid = "9ddc7e72-5cc5-3147-b793-8e9da4946c67",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal _,a=Argus.getEntityAuras(p.id)\nreturn a==2900",
+						dequeueIfLuaFalse = true,
+						name = "Light cloak",
+						uuid = "4d405f81-daa9-3225-b03d-8313e7148934",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p then return false end\nlocal _,a=Argus.getEntityAuras(p.id)\nreturn a==2901",
+						dequeueIfLuaFalse = true,
+						name = "Dark cloak",
+						uuid = "b579aadf-acac-f062-971c-d89f650b8e68",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Shinryu - Floor calls",
+			timeout = 0.35,
+			uuid = "80aa4e94-db75-d518-a6b9-b7fe2bb9412a",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos or math.abs(p.pos.y-v.y)>1.5 then return end\nlocal now=Now()\nlocal s=data.kapWindGrid\nif not s then s={} data.kapWindGrid=s end\nif not s.t or now-s.t>1100 or now<s.t then\n    s.t,s.y,s.col,s.row,s.x,s.z=now,v.y,nil,nil,nil,nil\nend\nif math.abs(s.y-v.y)>1.5 or s.x then return end\nif math.abs(v.x-790)<0.4 then s.row=v.z\nelseif math.abs(v.z+840)<0.4 then s.col=v.x end\nif not s.row or not s.col then return end\nlocal cx=p.pos.x<820 and 810 or 830\nlocal cz=p.pos.z< -820 and -830 or -810\nlocal sx=(cx-s.col)%20<10 and 3 or -3\nlocal sz=(cz-s.row)%20<10 and 3 or -3\ns.x,s.z=cx-sx,cz-sz\nlocal x,y,z,ms=cx+sx,s.y+0.07,cz+sz,math.max(100,eventArgs.channelTimeMax*1000-(now-s.t))\n\nlocal dx,dz=x-820,z+820\nlocal dist=math.sqrt(dx*dx+dz*dz)\nif dist<0.1 then return end\nlocal a,b=x-6*dx/dist,z-6*dz/dist\nlocal h=TensorCore.getHeadingToTarget2(a,y,b,x,y,z)\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nTensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2):addTimedArrow(ms,a,y,b,h,3.8,0.86,2.2,2.25,0,false,f)\nTensorCore.getStaticFlatDrawer(0xD047F252):addTimedCircle(ms,x,y,z,0.82,0,false,true,f)",
+						conditions = 
+						{
+							
+							{
+								"2f2c10d4-b7b7-97b2-8982-8b1d0b19200f",
+								true,
+							},
+							
+							{
+								"2e5b3ec1-fbef-3078-8d9f-81a7c7091002",
+								true,
+							},
+						},
+						name = "First safe corner",
+						uuid = "8ca3a9fb-bc5d-4c3e-9e66-0f71a8f0b04b",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "2f2c10d4-b7b7-97b2-8982-8b1d0b19200f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49126",
+						spellIDList = 
+						{
+							49126,
+						},
+						uuid = "2e5b3ec1-fbef-3078-8d9f-81a7c7091002",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Shinryu - Starflare first tile",
+			timeout = 0.35,
+			uuid = "08df3085-fdf2-c323-96c2-040e208203b5",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal s=data.kapWindGrid\nif not s or not s.x or math.abs(v.y-s.y)>1.5 or Now()-s.t>6300 then return end\nlocal x,y,z,ms=s.x,s.y+0.07,s.z,1850\ns.x,s.z=nil,nil\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos or math.abs(p.pos.y-s.y)>1.5 then return end\n\nlocal dx,dz=x-820,z+820\nlocal dist=math.sqrt(dx*dx+dz*dz)\nif dist<0.1 then return end\nlocal a,b=x-6*dx/dist,z-6*dz/dist\nlocal h=TensorCore.getHeadingToTarget2(a,y,b,x,y,z)\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nTensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2):addTimedArrow(ms,a,y,b,h,3.8,0.86,2.2,2.25,0,false,f)\nTensorCore.getStaticFlatDrawer(0xD047F252):addTimedCircle(ms,x,y,z,0.82,0,false,true,f)",
+						conditions = 
+						{
+							
+							{
+								"222c3dde-61c4-7b1e-b142-91ae8387ab90",
+								true,
+							},
+							
+							{
+								"88fea73c-4b58-c0d3-a209-493d68c4ae71",
+								true,
+							},
+						},
+						name = "Cross after first impact",
+						uuid = "0f55f2c3-8dcb-f140-a8f7-76d96a99508f",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "222c3dde-61c4-7b1e-b142-91ae8387ab90",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49126",
+						spellIDList = 
+						{
+							49126,
+						},
+						uuid = "88fea73c-4b58-c0d3-a209-493d68c4ae71",
+						version = 5,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Windurst] Shinryu - Starflare step through",
+			timeout = 0.35,
+			uuid = "58c430b2-4014-8fd8-9132-7fa60cdb4af4",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nTensorCore.getMoogleFlatDrawer():addTimedCircleOnEnt(6110,eventArgs.entityID,6,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"cceaeb5d-f91e-2997-ad84-d8b91b827f5e",
+								true,
+							},
+							
+							{
+								"b44108af-05a9-2704-b430-6bd45347cb5e",
+								true,
+							},
+							
+							{
+								"3d2ced18-b932-16e0-a396-09fa8b8a46c8",
+								true,
+							},
+						},
+						name = "Track assigned player",
+						uuid = "1529e5e3-cf5c-4590-bd96-2d188aa26867",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "cceaeb5d-f91e-2997-ad84-d8b91b827f5e",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							344,
+						},
+						name = "Marker 344",
+						uuid = "b44108af-05a9-2704-b430-6bd45347cb5e",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not p or not p.pos or not e or not e.pos or not p.alive then return false end\nlocal v=e.pos\nreturn math.abs(v.x-820)<31 and math.abs(v.z+820)<21 and math.abs(v.y-p.pos.y)<2 and\n (math.abs(v.y+879)<2 or math.abs(v.y+900)<2)",
+						dequeueIfLuaFalse = true,
+						name = "Player in final arena",
+						uuid = "3d2ced18-b932-16e0-a396-09fa8b8a46c8",
+						version = 5,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Windurst] Shinryu - Dark Nova busters",
+			timeout = 0.35,
+			uuid = "4f6b4861-701b-fcba-8e0a-5c7fc1f74c0f",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nTensorCore.getStaticFlatDrawer(0x6647F252):addTimedCircleOnEnt(8240,eventArgs.entityID,6,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"002655db-265d-7cab-b91f-08b2853b18d3",
+								true,
+							},
+							
+							{
+								"9462c012-29cf-086b-9ecc-cf5ca04fba91",
+								true,
+							},
+							
+							{
+								"97fce317-1a3d-e04f-b88f-3ddaf1ec4718",
+								true,
+							},
+						},
+						name = "Track assigned player",
+						uuid = "74295867-2fad-ca33-b792-cc8988d12fe0",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "002655db-265d-7cab-b91f-08b2853b18d3",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							305,
+						},
+						name = "Marker 305",
+						uuid = "9462c012-29cf-086b-9ecc-cf5ca04fba91",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local p=TensorCore.mGetPlayer()\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nif not p or not p.pos or not e or not e.pos or not p.alive then return false end\nlocal v=e.pos\nreturn math.abs(v.x-820)<31 and math.abs(v.z+820)<21 and math.abs(v.y-p.pos.y)<2 and\n (math.abs(v.y+879)<2 or math.abs(v.y+900)<2)",
+						dequeueIfLuaFalse = true,
+						name = "Player in final arena",
+						uuid = "97fce317-1a3d-e04f-b88f-3ddaf1ec4718",
+						version = 5,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Windurst] Hollow King - Super Nova stack",
+			timeout = 0.35,
+			uuid = "24687326-f4d6-d0cf-b364-41227f6234cd",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive then return end\nlocal color=TensorCore.hasBuff(p,2852) and 0xA00000FF or 0x7847F252\nTensorCore.getStaticFlatDrawer(color):addTimedCircle(eventArgs.channelTimeMax*1000,v.x,v.y+0.08,v.z,2,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"8cbb6197-bc8c-e3b0-b1d2-690dc7fbf2f7",
+								true,
+							},
+							
+							{
+								"7f757d41-be4a-dac6-bc00-6e75ea848ec8",
+								true,
+							},
+						},
+						name = "Soak or avoid",
+						uuid = "d0d93e8a-4705-6b52-9242-8a238aeaf0c1",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "8cbb6197-bc8c-e3b0-b1d2-690dc7fbf2f7",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49140",
+						spellIDList = 
+						{
+							49140,
+						},
+						uuid = "7f757d41-be4a-dac6-bc00-6e75ea848ec8",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Celestial Trail towers",
+			timeout = 0.35,
+			uuid = "8ed306ac-89f0-909b-97e1-b83f1d199bd9",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal x,y,z,ms=1640-v.x+(v.x<820 and 1 or -1),v.y+0.08,-834,eventArgs.channelTimeMax*1000\nif math.abs(math.abs(v.x-820)-15)>0.5 or math.abs(v.z+845)>0.5 then return end\nTensorCore.getMoogleFlatDrawer():addTimedRect(ms,v.x,y,v.z,70,36,TensorCore.convertHeading(v.h),0,false,true)\n\nlocal dx,dz=x-820,z+820\nlocal dist=math.sqrt(dx*dx+dz*dz)\nif dist<0.1 then return end\nlocal a,b=x-6*dx/dist,z-6*dz/dist\nlocal h=TensorCore.getHeadingToTarget2(a,y,b,x,y,z)\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nTensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2):addTimedArrow(ms,a,y,b,h,3.8,0.86,2.2,2.25,0,false,f)\nTensorCore.getStaticFlatDrawer(0xD047F252):addTimedCircle(ms,x,y,z,0.82,0,false,true,f)",
+						conditions = 
+						{
+							
+							{
+								"1a6f0372-2bc4-ddbf-83e9-f028b7db7bfc",
+								true,
+							},
+							
+							{
+								"f4aa6cd7-e099-b269-b517-7230a818a63d",
+								true,
+							},
+						},
+						name = "Diagonal and safe front corner",
+						uuid = "edc3237f-78d4-71b0-930d-404a4d1df508",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "1a6f0372-2bc4-ddbf-83e9-f028b7db7bfc",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49155, 49156",
+						spellIDList = 
+						{
+							49155,
+							49156,
+						},
+						uuid = "f4aa6cd7-e099-b269-b517-7230a818a63d",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Swordscross",
+			timeout = 0.35,
+			uuid = "a0d53a0c-94b7-f6d4-ad56-7726f2dcd927",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal h=TensorCore.restoreHeading(v.h)\nif math.abs(math.abs(h)-1.1781)>0.04 then return end\nlocal x,y,z,ms=820+(h>0 and 5 or -5),v.y+0.08,-833,eventArgs.channelTimeMax*1000\n\nlocal dx,dz=x-820,z+820\nlocal dist=math.sqrt(dx*dx+dz*dz)\nif dist<0.1 then return end\nlocal a,b=x-6*dx/dist,z-6*dz/dist\nlocal h=TensorCore.getHeadingToTarget2(a,y,b,x,y,z)\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nTensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2):addTimedArrow(ms,a,y,b,h,3.8,0.86,2.2,2.25,0,false,f)\nTensorCore.getStaticFlatDrawer(0xD047F252):addTimedCircle(ms,x,y,z,0.82,0,false,true,f)",
+						conditions = 
+						{
+							
+							{
+								"db23be0c-b9d6-c4d2-a2f9-57b26444e16c",
+								true,
+							},
+							
+							{
+								"a1b68370-9234-1086-8c58-9e9a9abda2c2",
+								true,
+							},
+						},
+						name = "Inner gap between cleaves",
+						uuid = "6e855757-eb1b-3409-936c-b7c496755f0a",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "db23be0c-b9d6-c4d2-a2f9-57b26444e16c",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49162",
+						spellIDList = 
+						{
+							49162,
+						},
+						uuid = "a1b68370-9234-1086-8c58-9e9a9abda2c2",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Cataclysmic Blade",
+			timeout = 0.35,
+			uuid = "b51c5b8b-d000-7c0c-b23e-55aa9c5e37b7",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\ndata.kapWindBurstUntil=Now()+eventArgs.channelTimeMax*1000+4400\nTensorCore.getMoogleFlatDrawer():addTimedCircle(eventArgs.channelTimeMax*1000,v.x,v.y+0.08,v.z,10,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"d0134780-5239-f4cd-b965-f648bdecaac8",
+								true,
+							},
+							
+							{
+								"400f1aac-d7ff-394d-9142-59c4410eec07",
+								true,
+							},
+						},
+						name = "Opening circles",
+						uuid = "6e05d261-bf60-2149-aeb4-b2badb612f28",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "d0134780-5239-f4cd-b965-f648bdecaac8",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49171",
+						spellIDList = 
+						{
+							49171,
+						},
+						uuid = "400f1aac-d7ff-394d-9142-59c4410eec07",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Burst first hits",
+			timeout = 0.35,
+			uuid = "ade252a5-4ed1-a331-a47a-4af979060914",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos then return end\nlocal side=(p.pos.x-820)*(v.x-820)+(p.pos.z+820)*(v.z+820)\nif side<0 or (side==0 and v.x<820) then return end\nlocal x,y,z,ms=v.x+(v.x<820 and -2.5 or 2.5),v.y+0.08,v.z,3840\n\nlocal dx,dz=x-820,z+820\nlocal dist=math.sqrt(dx*dx+dz*dz)\nif dist<0.1 then return end\nlocal a,b=x-6*dx/dist,z-6*dz/dist\nlocal h=TensorCore.getHeadingToTarget2(a,y,b,x,y,z)\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nTensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2):addTimedArrow(ms,a,y,b,h,3.8,0.86,2.2,2.25,0,false,f)\nTensorCore.getStaticFlatDrawer(0xD047F252):addTimedCircle(ms,x,y,z,0.82,0,false,true,f)",
+						conditions = 
+						{
+							
+							{
+								"e527fc26-f668-9b23-a327-2c2991c5fa9f",
+								true,
+							},
+							
+							{
+								"6f5d1288-50bf-bafd-bc59-78766104b0dc",
+								true,
+							},
+						},
+						name = "Enter the nearer cleared center",
+						uuid = "2a312542-2ade-3809-af66-5bbb4f69b186",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "e527fc26-f668-9b23-a327-2c2991c5fa9f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49171",
+						spellIDList = 
+						{
+							49171,
+						},
+						uuid = "6f5d1288-50bf-bafd-bc59-78766104b0dc",
+						version = 5,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Windurst] Hollow King - Burst move in",
+			timeout = 0.35,
+			uuid = "1c003525-5194-9d16-a7ff-8fd816f47de2",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal h=TensorCore.restoreHeading(v.h)\nif math.abs(math.abs(h)-0.7854)>0.04 then return end\nlocal wait=(data.kapWindBurstUntil or 0)-Now()\nif wait<0 or wait>2300 then wait=0 end\nlocal x,y,z,ms=820+(h>0 and 8 or -8),v.y+0.08,-835,eventArgs.channelTimeMax*1000-wait\n\nlocal dx,dz=x-820,z+820\nlocal dist=math.sqrt(dx*dx+dz*dz)\nif dist<0.1 then return end\nlocal a,b=x-6*dx/dist,z-6*dz/dist\nlocal h=TensorCore.getHeadingToTarget2(a,y,b,x,y,z)\nlocal f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\nTensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2):addTimedArrow(ms,a,y,b,h,3.8,0.86,2.2,2.25,wait,false,f)\nTensorCore.getStaticFlatDrawer(0xD047F252):addTimedCircle(ms,x,y,z,0.82,wait,false,true,f)",
+						conditions = 
+						{
+							
+							{
+								"4d2a1568-9315-8f07-a610-68fbee0aa4f1",
+								true,
+							},
+							
+							{
+								"3b1ddb87-9a9f-a00d-b28d-8287a3f079bb",
+								true,
+							},
+						},
+						name = "Front pocket on donut side",
+						uuid = "75690f2b-ff05-12d5-be63-d1994a99d2ea",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "4d2a1568-9315-8f07-a610-68fbee0aa4f1",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49159",
+						spellIDList = 
+						{
+							49159,
+						},
+						uuid = "3b1ddb87-9a9f-a00d-b28d-8287a3f079bb",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Twin Blaze",
+			timeout = 0.35,
+			uuid = "5a026f7a-a472-5df6-b05f-d887b5f1f922",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nTensorCore.getMoogleFlatDrawer():addTimedCircle(eventArgs.channelTimeMax*1000,v.x,v.y+0.08,v.z,6,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"2e69c1d8-a059-9ca7-a4dc-08ff2118e3de",
+								true,
+							},
+							
+							{
+								"60967e22-4e86-28c6-97ed-c5f8a63cbf5f",
+								true,
+							},
+						},
+						name = "Initial exaflare circles",
+						uuid = "c9db5938-7abe-467c-b516-b2b7867149bb",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "2e69c1d8-a059-9ca7-a4dc-08ff2118e3de",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49168",
+						spellIDList = 
+						{
+							49168,
+						},
+						uuid = "60967e22-4e86-28c6-97ed-c5f8a63cbf5f",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Cosmic Flame starts",
+			timeout = 0.35,
+			uuid = "a55d0b14-dc05-3280-961a-92dee30d8916",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nlocal h=math.sin(eventArgs.heading)\nif math.abs(h)<0.99 then return end\nlocal x=v.x+(h>0 and 8 or -8)\nif math.abs(x-820)>30 or math.abs(v.z+820)>18.2 then return end\nTensorCore.getMoogleFlatDrawer():addTimedCircle(2030,x,v.y+0.08,v.z,6,0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"93bffbdb-7cf2-c31d-b378-5fb752fe22a5",
+								true,
+							},
+							
+							{
+								"0334f875-b028-eebb-899f-68988f31b624",
+								true,
+							},
+						},
+						name = "Next exaflare hit",
+						uuid = "5a111825-168b-0bf8-916d-c28dc7996672",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "93bffbdb-7cf2-c31d-b378-5fb752fe22a5",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49168, 49169",
+						spellIDList = 
+						{
+							49168,
+							49169,
+						},
+						uuid = "0334f875-b028-eebb-899f-68988f31b624",
+						version = 5,
+					},
+				},
+			},
+			eventType = 2,
+			name = "[Windurst] Hollow King - Cosmic Flame steps",
+			timeout = 0.35,
+			uuid = "3484f1e9-0556-37ad-883f-11e629f658a3",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal v=e and e.pos\nif not v then return end\n\nTensorCore.getMoogleFlatDrawer():addTimedRect(eventArgs.channelTimeMax*1000,v.x,v.y+0.08,v.z,60,15,TensorCore.convertHeading(v.h),0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"4d157d0a-1ccb-5cce-934f-e2c846ef33e6",
+								true,
+							},
+							
+							{
+								"ad2ce09b-5043-3991-8f1e-3c2e6bd0d727",
+								true,
+							},
+						},
+						name = "Locked beam lanes",
+						uuid = "4e033efe-3624-0242-bd48-e8d683a7bd1d",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "4d157d0a-1ccb-5cce-934f-e2c846ef33e6",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Action IDs 49165",
+						spellIDList = 
+						{
+							49165,
+						},
+						uuid = "ad2ce09b-5043-3991-8f1e-3c2e6bd0d727",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Hollow King - Atomic Ray",
+			timeout = 0.35,
+			uuid = "4d91d1d1-11ea-7e12-af9f-9dd64a5b15a3",
+			version = 2.1,
 		},
 	}, 
 	inheritedProfiles = 
