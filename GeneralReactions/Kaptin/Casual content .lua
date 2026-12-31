@@ -8250,7 +8250,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s then\n    s={red=K.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2),\n       green=K.getCachedDrawer(0x6040FF40,0x8040FF40,0x9040FF40,0xFF40FF40,2),\n       danger=K.getMoogleDrawer()}\n    data.kaptinWind1368=s\n    local function clearArrow()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n    end\n    function s.hide()\n        clearArrow()\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n        s.tip=nil\n    end\n    -- Fixed destination. Leave just a dot for a player already on it.\n    function s.go(x,y,z,ms)\n        if ms<60 then return end\n        local me=K.mGetPlayer()\n        if not me or me.alive==false or not me.pos or math.abs(me.pos.y-y)>6 then s.hide() return end\n        local tip={x=x,y=y,z=z}\n        local u,v=x-me.pos.x,z-me.pos.z\n        local r=math.sqrt(u*u+v*v)\n        local f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n        ms=math.ceil(ms)\n        if r<0.92 then\n            clearArrow()\n        else\n            local length=math.min(7,r)\n            local base={x=x-u*length/r,y=y,z=z-v*length/r}\n            local h=K.getHeadingToTarget(base,tip)\n            local head=math.min(2.15,length*0.52)\n            local w=math.min(0.74,head*0.46)\n            -- Timeouts on updates are measured from each shape's creation.\n            if not s.arrow or not s.red:updateTimedArrow(s.arrow,ms+TimeSince(s.arrowAt),base.x,y,base.z,h,length-head,w,head,head*1.14,0,false,f) then\n                s.arrowAt=Now()\n                s.arrow=s.red:addTimedArrow(ms,base.x,y,base.z,h,length-head,w,head,head*1.14,0,false,f)\n            end\n        end\n        if not s.dot or not s.green:updateTimedCircle(s.dot,ms+TimeSince(s.dotAt),x,y,z,0.92,0,false,true,f) then\n            s.dotAt=Now()\n            s.dot=s.green:addTimedCircle(ms,x,y,z,0.92,0,false,true,f)\n        end\n        s.tip=tip\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal me=K.mGetPlayer()\nif not me or not me.pos then return end\nlocal m=me.pos\nlocal aoe=s.danger\nlocal e=K.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nlocal ms=math.floor(eventArgs.channelTimeMax*1000+270)\nif eventArgs.entityContentID~=14529 and eventArgs.entityContentID~=14530 then return end\nif id==50158 then\n    local t=eventArgs.targetID\n    if t and t>0 and t~=eventArgs.entityID then\n        s.green:addTimedCircleOnEnt(ms+3150,t,6,0,false,true)\n    end\n    return\nend\nif not p or math.abs(p.x)>32 or math.abs(p.z-360)>32 then return end\nlocal x,z,h=p.x,p.z,p.h\nif id==50124 or id==50125 then\n    s.spin=nil s.tiles=nil s.hide()\nelseif id==50131 or id==50136 then\n    s.innerFirst=id==50131\n    s.ringAt=now\nelseif id==50137 or id==50138 then\n    -- Alternating checkerboards are formed by full rows AND columns.\n    local b=s.tiles\n    if not b or now-b.at>1800 then\n        b={at=now,n=0,wave=1,first=now+3500,second=now+5500,\n           [1]={x={},z={}},[2]={x={},z={}}} s.tiles=b\n    end\n    local r=b[id-50136]\n    local row=math.abs(math.sin(h))>0.9\n    local list=row and r.z or r.x\n    local q=math.floor((row and z-360 or x)/10+0.5)\n    if math.abs(q)>2 or list[q] then return end\n    list[q]=true b.n=b.n+1\n    if s.spin and s.spin.grid and b.n==10 then s.pickTile(now) end\nelseif id==50146 then\n    local u,v=math.sin(h),math.cos(h)\n    -- Stay 4y from the dividing line and cross on the actual first hit.\n    local side=math.max(-12,math.min(12,m.x*v-(m.z-360)*u))\n    local bx,bz=side*v,360-side*u\n    s.ruling={at=now,x=bx+4*u,z=bz+4*v,h=K.convertHeading(h+math.pi)}\n    s.go(bx-4*u,-450,bz-4*v,ms+140)\nelseif id==50140 then\n    s.grid={at=now,tiles={},n=0}\nelseif id==50143 then\n    local q=s.spear\n    if not q or now-q.at>1200 then q={at=now,n=0} s.spear=q end\n    local u,v=x/25,(z-360)/25\n    local d=u*math.cos(h)-v*math.sin(h)\n    if math.abs(math.abs(d)-0.707)>0.035 or math.abs(u*math.sin(h)+v*math.cos(h)+0.707)>0.035 then return end\n    local hand=d>0 and 1 or -1\n    if q.hand and q.hand~=hand then return end\n    q.hand=hand\n    if q[eventArgs.entityID] then return end\n    q[eventArgs.entityID]=true q.n=q.n+1\n    if q.n==4 then\n        -- Mirror the four occupied gaps using the sign of the spear cross product.\n        local a,b=4*q.hand,11\n        local score,tx,tz=math.huge\n        for i=1,4 do\n            local cost=(a-m.x)^2+(360+b-m.z)^2\n            if cost<score then score,tx,tz=cost,a,360+b end\n            a,b=b,-a\n        end\n        s.go(tx,-450,tz,ms)\n    end\nelseif id==50686 then\n    -- Do not switch to the other casting generator before its buff arrives.\n    s.shield=s.shield or {}\n    s.shield[eventArgs.entityID]=now+ms+1200\nelseif id==50169 then\n    s.green:addTimedCircle(ms,x,-450,z,2.1,0,false,true)\nend\nif not s.pickTile then\n    function s.pickTile(t)\n        local b,r=s.tiles,s.spin\n        if not b or b.n~=10 or not r or t-b.at>5600 or t-r.at>14200 then return end\n        local a=b[b.wave]\n        if not a then return end\n        local endAt=b.wave==1 and b.first or b.second\n        local life=endAt-t\n        if life<50 then return end\n        local player=K.mGetPlayer()\n        if not player or not player.pos then return end\n        local p0=player.pos\n        local score,tx,tz=math.huge\n        -- A 5y step crosses one row and one column. Reject any cell the\n        -- rotating cone sweeps before the next grid hit.\n        local start=r.firstHit or r.at+2040\n        local k0=math.max(0,math.floor((t-start)/670))\n        local k1=math.min(17,math.ceil((endAt-start)/660))\n        local function valid(wave,x,z,lo,hi)\n            if wave.x[math.floor(x/10+0.5)] or wave.z[math.floor(z/10+0.5)] then return false end\n            local rad=math.sqrt(x*x+z*z)\n            for k=lo,hi do\n                local h1=r.h+r.dir*k*math.pi/9\n                if x*math.sin(h1)+z*math.cos(h1)>0.57*rad then return false end\n            end\n            return true\n        end\n        -- Solve both boards together, including the 5y x 5y diagonal cross.\n        -- Reserve a reachable return tile. Never choose a different side mid-cross.\n        if b.wave==2 then\n            if b.nextX then s.go(b.nextX,-450,b.nextZ,life+120) else s.hide() end\n            return\n        end\n        local bx,bz\n        local k2=math.min(17,math.ceil((b.second-start)/660))\n        for x=-17.5,17.5,5 do\n            for z=-17.5,17.5,5 do\n                if valid(a,x,z,k0,k1) then\n                    for u=-5,5,10 do\n                        for v=-5,5,10 do\n                            local xx,zz=x+u,z+v\n                            if valid(b[2],xx,zz,math.max(0,k1-1),k2) then\n                                local cross=true\n                                for j=0,4 do\n                                    local h=r.h+r.dir*(k1-0.7+j*0.52)*math.pi/9\n                                    local px,pz=x+u*j/4,z+v*j/4\n                                    if px*math.sin(h)+pz*math.cos(h)>0.57*math.sqrt(px*px+pz*pz) then cross=false break end\n                                end\n                                local cost=(x-p0.x)^2+(360+z-p0.z)^2+0.15*(x*x+z*z+xx*xx+zz*zz)\n                                if cross and cost<score then score,tx,tz,bx,bz=cost,x,360+z,xx,360+zz end\n                            end\n                        end\n                    end\n                end\n            end\n        end\n        if tx then\n            b.tx,b.tz,b.nextX,b.nextZ=tx,tz,bx,bz\n            s.go(tx,-450,tz,life+120)\n        else s.hide() end\n    end\nend",
+						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s then\n    s={red=K.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2),\n       green=K.getCachedDrawer(0x6040FF40,0x8040FF40,0x9040FF40,0xFF40FF40,2),\n       danger=K.getMoogleDrawer()}\n    data.kaptinWind1368=s\n    local function clearArrow()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n    end\n    function s.hide()\n        clearArrow()\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n        s.tip=nil\n    end\n    -- Fixed destination. Leave just a dot for a player already on it.\n    function s.go(x,y,z,ms)\n        if ms<60 then return end\n        local me=K.mGetPlayer()\n        if not me or me.alive==false or not me.pos or math.abs(me.pos.y-y)>6 then s.hide() return end\n        local tip={x=x,y=y,z=z}\n        local u,v=x-me.pos.x,z-me.pos.z\n        local r=math.sqrt(u*u+v*v)\n        local f=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n        ms=math.ceil(ms)\n        if r<0.92 then\n            clearArrow()\n        else\n            local length=math.min(7,r)\n            local base={x=x-u*length/r,y=y,z=z-v*length/r}\n            local h=K.getHeadingToTarget(base,tip)\n            local head=math.min(2.15,length*0.52)\n            local w=math.min(0.74,head*0.46)\n            -- Timeouts on updates are measured from each shape's creation.\n            if not s.arrow or not s.red:updateTimedArrow(s.arrow,ms+TimeSince(s.arrowAt),base.x,y,base.z,h,length-head,w,head,head*1.14,0,false,f) then\n                s.arrowAt=Now()\n                s.arrow=s.red:addTimedArrow(ms,base.x,y,base.z,h,length-head,w,head,head*1.14,0,false,f)\n            end\n        end\n        if not s.dot or not s.green:updateTimedCircle(s.dot,ms+TimeSince(s.dotAt),x,y,z,0.92,0,false,true,f) then\n            s.dotAt=Now()\n            s.dot=s.green:addTimedCircle(ms,x,y,z,0.92,0,false,true,f)\n        end\n        s.tip=tip\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal me=K.mGetPlayer()\nif not me or not me.pos then return end\nlocal m=me.pos\nlocal aoe=s.danger\nif not s.preview then s.preview=K.getCachedDrawer(0,0,0,0xBB38CBFF,1.6) end\nlocal e=K.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nlocal ms=math.floor(eventArgs.channelTimeMax*1000+270)\nif eventArgs.entityContentID~=14529 and eventArgs.entityContentID~=14530 then return end\n-- Replace only the Alexander omens this pack draws. Never overwrite user entries.\n-- Normal combat end, wipe, zone change and boss death release the owned entries.\nif not s.alexOmen and MoogleTelegraphs and MoogleTelegraphs.Settings then\n    local block=MoogleTelegraphs.Settings.aoeIDUserBlacklist\n    if block then\n        s.alexOmen=true\n        for _,n in ipairs({50130,50131,50132,50133,50134,50135,50136,50137,50138,50143,50146,50147,50150,50152,50156,50158,50160,50163,50165,50169,50219,50478,50849}) do\n            if block[n]==nil then block[n]={label=\"Windurst • Alexander \"..n,source=\"KaptinCasual1368\"} end\n        end\n    end\nend\nif not s.openRuling then\n    function s.openRuling(t)\n        local a=s.ruling\n        if not a or a.open or t>=a.ends then return end\n        local q=s.electric\n        if q and not q.done and t-q.at<12400 then return end\n        local g=s.grid\n        if g and g.n==25 and (g.count or 0)<25 and t-g.at<16900 then return end\n        a.open=true\n        if a.mark then Argus.deleteTimedShape(a.mark) end\n        a.mark=s.danger:addTimedCone(a.ends-t,0,-450,360,50,math.pi,a.h1,0,false,true)\n        s.go(a.firstX,-450,a.firstZ,a.ends-t+90)\n    end\n    function s.drawBoard(b,w,t)\n        local ms=(w==1 and b.first or b.second)-t\n        if ms<=0 then return end\n        local a=b[w]\n        b.marks={}\n        for col in pairs(a.x) do\n            local tag=s.danger:addTimedRect(ms,col*10,-450,330,60,10,0,0,false,true)\n            if tag then b.marks[#b.marks+1]=tag end\n        end\n        for row in pairs(a.z) do\n            local tag=s.danger:addTimedRect(ms,-30,-450,360+row*10,60,10,math.pi/2,0,false,true)\n            if tag then b.marks[#b.marks+1]=tag end\n        end\n    end\nend\nif id==50158 then\n    local t=eventArgs.targetID\n    if t and t>0 and t~=eventArgs.entityID then\n        s.green:addTimedCircleOnEnt(ms+3250,t,6,0,false,true)\n    end\n    return\nelseif id==50163 then\n    local t=eventArgs.targetID\n    if t and t>0 and t~=eventArgs.entityID and eventArgs.targetContentID==0 then\n        local paint=t==me.id and K.getCachedDrawer(0x2030CBFF,0x3530CBFF,0x7530CBFF,0xFF30CBFF,3) or aoe\n        paint:addTimedCircleOnEnt(ms,t,6,0,false,true)\n    end\n    return\nelseif id==50160 then\n    local t=eventArgs.targetID\n    if t and t>0 and t~=eventArgs.entityID then\n        s.beamTarget=t\n        s.bolt=aoe:addTimedRectOnEnt(ms+110,eventArgs.entityID,60,6,t,0,true,false,true)\n    end\n    return\nend\nif not p or math.abs(p.x)>32 or math.abs(p.z-360)>32 then return end\nlocal x,z,h=p.x,p.z,p.h\nif id==50124 or id==50125 then\n    s.spin=nil s.tiles=nil s.ringAt=nil s.hide()\nelseif id==50130 then\n    if s.firstFan then Argus.deleteTimedShape(s.firstFan) s.firstFan=nil end\n    if data.kapAlexFan then Argus.deleteTimedShape(data.kapAlexFan) data.kapAlexFan=nil end\n    aoe:addTimedCone(ms,0,-450,360,45,math.pi/2,K.convertHeading(h),0,false,true)\nelseif id==50131 or id==50136 then\n    s.innerFirst=id==50131\n    s.ringAt=now\n    s.preview:addTimedDonut(ms,0,-450,360,10,23,0,false,true)\n    if id==50131 then\n        aoe:addTimedCircle(ms,0,-450,360,10,0,false,true)\n        s.preview:addTimedDonut(ms,0,-450,360,23,36,0,false,true)\n    else\n        aoe:addTimedDonut(ms,0,-450,360,23,36,0,false,true)\n        s.preview:addTimedCircle(ms,0,-450,360,10,0,false,true)\n    end\nelseif id==50137 or id==50138 then\n    -- Alternating checkerboards are formed by full rows AND columns.\n    local b=s.tiles\n    if not b or now-b.at>1800 then\n        b={at=now,n=0,wave=1,first=now+3500,second=now+5500,\n           [1]={x={},z={}},[2]={x={},z={}}} s.tiles=b\n    end\n    local r=b[id-50136]\n    local row=math.abs(math.sin(h))>0.9\n    local list=row and r.z or r.x\n    local q=math.floor((row and z-360 or x)/10+0.5)\n    if math.abs(q)>2 or list[q] then return end\n    list[q]=true b.n=b.n+1\n    if b.n==10 then\n        s.drawBoard(b,1,now)\n        for col in pairs(b[2].x) do s.preview:addTimedRect(3430,col*10,-450,330,60,10,0,0,false,true) end\n        for row in pairs(b[2].z) do s.preview:addTimedRect(3430,-30,-450,360+row*10,60,10,math.pi/2,0,false,true) end\n        if s.spin and s.spin.grid then s.pickTile(now) end\n    end\nelseif id==50146 then\n    local u,v=math.sin(h),math.cos(h)\n    -- Stay 4y from the dividing line and cross on the actual first hit.\n    local side=math.max(-12,math.min(12,m.x*v-(m.z-360)*u))\n    local bx,bz=side*v,360-side*u\n    s.ruling={at=now,ends=now+ms,firstX=bx-4*u,firstZ=bz-4*v,x=bx+4*u,z=bz+4*v,\n              h1=K.convertHeading(h),h=K.convertHeading(h+math.pi)}\n    s.openRuling(now)\n    local edge=K.getCachedDrawer(0,0,0,0xBB38CBFF,1.6)\n    edge:addTimedCone(ms,0,-450,360,50,math.pi,s.ruling.h,0,false,true)\n    if not s.ruling.open then\n        s.ruling.mark=s.preview:addTimedCone(ms,0,-450,360,50,math.pi,s.ruling.h1,0,false,true)\n    end\nelseif id==50140 then\n    s.grid={at=now,tiles={},n=0}\nelseif id==50143 then\n    local q=s.spear\n    if not q or now-q.at>1200 then q={at=now,n=0} s.spear=q end\n    if q[eventArgs.entityID] or q.n>=4 then return end\n    local dx,dz=math.sin(h),math.cos(h)\n    if math.abs(math.abs(dx)-0.707)>0.04 or math.abs(math.abs(dz)-0.707)>0.04 then return end\n    local ax,az=dx>0 and 1 or -1,dz>0 and 1 or -1\n    q[eventArgs.entityID]=true q.n=q.n+1\n    q[q.n]={x=x,z=z,ax=ax,az=az}\n    -- Right triangle with two 25y legs. Mark all three edges and shade the danger side.\n    local tx,tz=x+25*ax,z+25*az\n    local edge=K.getCachedDrawer(0xA00067FF,0xA00067FF,0xCB0067FF,0xFF0067FF,2)\n    edge:addTimedLine(ms,x,-450,z,tx,-450,z,2.5,2.5,0)\n    edge:addTimedLine(ms,x,-450,z,x,-450,tz,2.5,2.5,0)\n    edge:addTimedLine(ms,tx,-450,z,x,-450,tz,2.5,2.5,0)\n    -- A tapered tip spanning the hypotenuse, pointed at the origin.\n    aoe:addTimedArrow(ms,(tx+x)/2,-450,(tz+z)/2,K.convertHeading(h+math.pi),0.01,0.01,25/math.sqrt(2),25*math.sqrt(2))\n    if q.n==4 then\n        local score,bx,bz=math.huge\n        for a=-21,21,3 do for b=339,381,3 do\n            local ok=true\n            for i=1,4 do\n                local v=q[i]\n                local u,w=(a-v.x)*v.ax,(b-v.z)*v.az\n                if u> -3 and w> -3 and u+w<29.25 then ok=false break end\n            end\n            local cost=(a-m.x)^2+(b-m.z)^2+0.12*(a*a+(b-360)^2)\n            if ok and cost<score then score,bx,bz=cost,a,b end\n        end end\n        if bx then s.go(bx,-450,bz,ms) end\n    end\nelseif id==50219 then\n    aoe:addTimedCircle(ms,x,-450,z,3,0,false,true)\nelseif id==50686 then\n    -- Do not switch to the other casting generator before its buff arrives.\n    s.shield=s.shield or {}\n    s.shield[eventArgs.entityID]=now+ms+1200\n    K.getCachedDrawer(0x202525FF,0x302525FF,0x602525FF,0xFF4040FF,2):addTimedCircleOnEnt(ms+1200,eventArgs.entityID,2,0,false,true)\nelseif id==50169 or id==50152 then\n    local q=s.shocks\n    if not q or now-q.at>1800 then q={at=now,ends=now+ms,items={}} s.shocks=q end\n    local v={x=x,z=z,ring=id==50169}\n    q.items[eventArgs.entityID]=v\n    if v.ring then\n        v.mark=aoe:addTimedDonut(ms,x,-450,z,7,18,0,false,true)\n        v.center=s.green:addTimedCircle(ms,x,-450,z,2.1,0,false,true)\n        local cost=(m.x-x)^2+(m.z-z)^2\n        if not q.cost or cost<q.cost then\n            q.cost=cost q.pick=eventArgs.entityID\n            s.go(x,-450,z,ms)\n        end\n    else v.mark=aoe:addTimedCircle(ms,x,-450,z,7,0,false,true) end\nelseif id==50156 then\n    local q=s.electric\n    if not q or now-q.at>13000 or not q.ids[eventArgs.entityID] or\n        (q.ids[eventArgs.entityID]==1 and not q.shapes) or\n        (q.ids[eventArgs.entityID]==2 and not q.swapped) then\n        aoe:addTimedCircle(ms,x,-450,z,18,0,false,true)\n    end\nend\nif not s.pickTile then\n    function s.pickTile(t)\n        local b,r=s.tiles,s.spin\n        if not b or b.n~=10 or not r or t-b.at>5600 or t-r.at>14200 then return end\n        local a=b[b.wave]\n        if not a then return end\n        local endAt=b.wave==1 and b.first or b.second\n        local life=endAt-t\n        if life<50 then return end\n        local player=K.mGetPlayer()\n        if not player or not player.pos then return end\n        local p0=player.pos\n        local score,tx,tz=math.huge\n        -- A 5y step crosses one row and one column. Reject any cell the\n        -- rotating cone sweeps before the next grid hit.\n        local start=r.firstHit or r.at+2040\n        local k0=math.max(0,math.floor((t-start)/670))\n        local k1=math.min(17,math.ceil((endAt-start)/660))\n        local function valid(wave,x,z,lo,hi)\n            if wave.x[math.floor(x/10+0.5)] or wave.z[math.floor(z/10+0.5)] then return false end\n            local rad=math.sqrt(x*x+z*z)\n            for k=lo,hi do\n                local h1=r.h+r.dir*k*math.pi/9\n                if x*math.sin(h1)+z*math.cos(h1)>0.57*rad then return false end\n            end\n            return true\n        end\n        -- Solve both boards together, including the 5y x 5y diagonal cross.\n        -- Reserve a reachable return tile. Never choose a different side mid-cross.\n        if b.wave==2 then\n            if b.nextX then s.go(b.nextX,-450,b.nextZ,life+120) else s.hide() end\n            return\n        end\n        local bx,bz\n        local k2=math.min(17,math.ceil((b.second-start)/660))\n        for x=-17.5,17.5,5 do\n            for z=-17.5,17.5,5 do\n                if valid(a,x,z,k0,k1) then\n                    for u=-5,5,10 do\n                        for v=-5,5,10 do\n                            local xx,zz=x+u,z+v\n                            if valid(b[2],xx,zz,math.max(0,k1-1),k2) then\n                                local cross=true\n                                for j=0,4 do\n                                    local h=r.h+r.dir*(k1-0.7+j*0.52)*math.pi/9\n                                    local px,pz=x+u*j/4,z+v*j/4\n                                    if px*math.sin(h)+pz*math.cos(h)>0.57*math.sqrt(px*px+pz*pz) then cross=false break end\n                                end\n                                local cost=(x-p0.x)^2+(360+z-p0.z)^2+0.15*(x*x+z*z+xx*xx+zz*zz)\n                                if cross and cost<score then score,tx,tz,bx,bz=cost,x,360+z,xx,360+zz end\n                            end\n                        end\n                    end\n                end\n            end\n        end\n        if tx then\n            b.tx,b.tz,b.nextX,b.nextZ=tx,tz,bx,bz\n            s.go(tx,-450,tz,life+120)\n        else s.hide() end\n    end\nend",
 						conditions = 
 						{
 							
@@ -8311,6 +8311,13 @@ local tbl =
 							50158,
 							50169,
 							50686,
+							50130,
+							50152,
+							50156,
+							50160,
+							50163,
+							50219,
+							50161,
 						},
 						uuid = "4533d918-e231-91e6-a9d9-c65ed765f47e",
 						version = 5,
@@ -8334,7 +8341,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s or eventArgs.entityContentID~=(eventArgs.spellID==50156 and 14530 or 14529) then return end\nlocal id,now=eventArgs.spellID,Now()\nif id==50146 then\n    local q=s.ruling\n    if q and now-q.at<=8200 then\n        s.go(q.x,-450,q.z,2950) s.ruling=nil\n    end\nelseif id==50141 then\n    local g=s.grid\n    if not g or not g.tx or now-g.at>18500 then return end\n    local e=K.mGetEntity(eventArgs.entityID)\n    local me=K.mGetPlayer()\n    if not e or not e.pos or not me or not me.pos then return end\n    -- If someone has sidestepped down the safe strip, cross at their feet.\n    -- Only a resolved middle-row hit can open the corresponding lane.\n    local row=g.tx==0\n    local function coords(p)\n        if row then return p.x,p.z-360 end\n        return p.z-360,p.x\n    end\n    local hit,depth=coords(e.pos)\n    if math.abs(depth)<=1 and math.abs(hit)<21 then\n        g.cleared=g.cleared or {}\n        g.cleared[math.floor(hit/10+0.5)*10]=true\n    end\n    local along,side=coords(me.pos)\n    local lane=math.floor(along/10+0.5)*10\n    if not g.cleared or not g.cleared[lane] then return end\n    local cross=side<0 and -2.5 or 2.5\n    local aim=lane+math.max(-2.5,math.min(2.5,along-lane))\n    aim=math.max(-17.5,math.min(17.5,aim))\n    s.go(row and aim or cross,-450,360+(row and cross or aim),1900)\n    s.grid=nil\nelseif id>=50126 and id<=50129 then\n    local dir=(id==50126 or id==50128) and -1 or 1\n    local h=eventArgs.heading\n    local r={h=h,at=now,dir=dir,grid=id>=50128,step=0}\n    s.spin=r\n    if r.grid then s.pickTile(now)\n    else\n        local a=h-dir*math.rad(68)\n        s.go(6*math.sin(a),-450,360+6*math.cos(a),6200)\n    end\nelseif id==50130 or id==50478 then\n    local r=s.spin\n    if not r or now-r.at>14000 then return end\n    local h=eventArgs.heading\n    if id==50130 then r.firstHit=now r.h=h end\n    local d=(r.dir*(h-r.h)+0.04)%(math.pi*2)\n    local step=math.floor(d*9/math.pi+0.5)\n    if step>17 or step<r.step then return end\n    r.step=step\n    if step<17 then\n        local nextH=K.convertHeading(h+r.dir*math.pi/9)\n        s.danger:addTimedCone(660,0,-450,360,45,math.pi/2,nextH)\n    end\n    if r.grid then return end\n    if not s.ringAt or math.abs(s.ringAt-r.at)>850 then return end\n    if step>=6 and not r.across then\n        r.across=true\n        local a=r.h+r.dir*math.rad(41)\n        local range=s.innerFirst and 12 or 6\n        s.go(range*math.sin(a),-450,360+range*math.cos(a),4200)\n    end\nelseif id>=50131 and id<=50136 then\n    local r=s.spin\n    if not r or r.grid or now-r.at>14200 then return end\n    if id==50131 or id==50135 then\n        -- Inner first: move in after the point-blank. Outer first: move out after the middle ring.\n        local a=r.h+r.dir*math.rad(95)\n        local range=id==50131 and 6 or 12\n        s.go(range*math.sin(a),-450,360+range*math.cos(a),id==50131 and 4020 or 2020)\n    end\nelseif id==50137 or id==50138 then\n    local b=s.tiles\n    if not b or now-b.at>5900 then return end\n    if id==50137 and b.wave==1 then b.wave=2 s.pickTile(now)\n    elseif id==50138 and b.wave==2 then b.wave=3 s.hide() end\nelseif id==50156 then\n    local q=s.electric\n    if q and q.nextX and now-q.at<11300 and not q.swapped then\n        q.swapped=true\n        s.go(q.nextX,-450,q.nextZ,3190)\n\n    end\nend",
+						actionLua = "self.used=true\nlocal K=TensorCore\nlocal s=data.kaptinWind1368\nif not s or eventArgs.entityContentID~=(eventArgs.spellID==50156 and 14530 or 14529) then return end\nlocal id,now=eventArgs.spellID,Now()\nif id==50160 then\n    if s.bolt then Argus.deleteTimedShape(s.bolt) s.bolt=nil end\n    local v=s.beamTarget and K.mGetEntity(s.beamTarget)\n    if v and v.pos then\n        s.danger:addTimedRect(620,0,-450,360,60,6,K.getHeadingToTarget({x=0,y=-450,z=360},v.pos),0,false,true)\n    end\nelseif id==50146 then\n    local q=s.ruling\n    if q and now-q.at<=8200 then\n        if q.mark then Argus.deleteTimedShape(q.mark) end\n        s.danger:addTimedCone(2980,0,-450,360,50,math.pi,q.h,0,false,true)\n        s.go(q.x,-450,q.z,2990) s.ruling=nil\n    end\nelseif id==50141 then\n    local g=s.grid\n    if not g or now-g.at>18500 then return end\n    local e=K.mGetEntity(eventArgs.entityID)\n    local me=K.mGetPlayer()\n    if not e or not e.pos or not me or not me.pos then return end\n    g.count=(g.count or 0)+1\n    if g.pulses then\n        local idx=20+5*math.floor((e.pos.x+25)/10)+math.floor((e.pos.z-335)/10)\n        local cell=g.pulses[idx]\n        if cell and cell.mark then Argus.deleteTimedShape(cell.mark) end\n        g.pulses[idx]=nil\n        for _,c in pairs(g.pulses) do\n            local left=c.at-now\n            if not c.mark and left>0 and left<=1630 then\n                if c.preview then Argus.deleteTimedShape(c.preview) end\n                c.mark=s.danger:addTimedRect(left,c.x,-450,c.z-5,10,10,0,0,false,true)\n            end\n        end\n    end\n    if g.count>=25 then s.grid=nil s.openRuling(now) return end\n    if not g.tx or g.crossed then return end\n    -- If someone has sidestepped down the safe strip, cross at their feet.\n    -- Only a resolved middle-row hit can open the corresponding lane.\n    local row=g.tx==0\n    local function coords(p)\n        if row then return p.x,p.z-360 end\n        return p.z-360,p.x\n    end\n    local hit,depth=coords(e.pos)\n    if math.abs(depth)<=1 and math.abs(hit)<21 then\n        g.cleared=g.cleared or {}\n        g.cleared[math.floor(hit/10+0.5)*10]=true\n    end\n    local along,side=coords(me.pos)\n    local lane=math.floor(along/10+0.5)*10\n    if not g.cleared or not g.cleared[lane] then return end\n    local cross=side<0 and -2.5 or 2.5\n    local aim=lane+math.max(-2.5,math.min(2.5,along-lane))\n    aim=math.max(-17.5,math.min(17.5,aim))\n    s.go(row and aim or cross,-450,360+(row and cross or aim),2800)\n    g.crossed=true\nelseif id>=50126 and id<=50129 then\n    local dir=(id==50126 or id==50128) and -1 or 1\n    local h=eventArgs.heading\n    local r={h=h,at=now,dir=dir,grid=id>=50128,step=0}\n    s.spin=r\n    if r.grid then s.pickTile(now)\n    else\n        local a=h-dir*math.rad(68)\n        s.go(6*math.sin(a),-450,360+6*math.cos(a),6200)\n    end\nelseif id==50130 or id==50478 then\n    local r=s.spin\n    if not r or now-r.at>14000 then return end\n    local h=eventArgs.heading\n    if id==50130 then r.firstHit=now r.h=h end\n    local d=(r.dir*(h-r.h)+0.04)%(math.pi*2)\n    local step=math.floor(d*9/math.pi+0.5)\n    if step>17 or step<r.step then return end\n    r.step=step\n    if step<17 then\n        local nextH=K.convertHeading(h+r.dir*math.pi/9)\n        if r.mark then Argus.deleteTimedShape(r.mark) end\n        r.mark=s.danger:addTimedCone(690,0,-450,360,45,math.pi/2,nextH,0,false,true)\n    end\n    if r.grid then return end\n    if not s.ringAt or math.abs(s.ringAt-r.at)>850 then return end\n    if step>=6 and not r.across then\n        r.across=true\n        local a=r.h+r.dir*math.rad(41)\n        local range=s.innerFirst and 12 or 6\n        s.go(range*math.sin(a),-450,360+range*math.cos(a),s.innerFirst and 4200 or 5900)\n    end\nelseif id>=50131 and id<=50136 then\n    if id==50131 or id==50136 then\n        s.danger:addTimedDonut(1970,0,-450,360,10,23,0,false,true)\n    elseif id==50132 then\n        s.danger:addTimedDonut(1970,0,-450,360,23,36,0,false,true)\n    elseif id==50135 then\n        s.danger:addTimedCircle(1970,0,-450,360,10,0,false,true)\n    end\n    local r=s.spin\n    if not r or r.grid or now-r.at>14200 then return end\n    if id==50131 or id==50135 then\n        -- Inner first: move in after the point-blank. Outer first: move out after the middle ring.\n        local a=r.h+r.dir*math.rad(95)\n        local range=id==50131 and 6 or 12\n        s.go(range*math.sin(a),-450,360+range*math.cos(a),id==50131 and 4020 or 2020)\n    end\nelseif id==50137 or id==50138 then\n    local b=s.tiles\n    if not b or now-b.at>5900 then return end\n    if id==50137 and b.wave==1 then\n        for _,tag in ipairs(b.marks or {}) do Argus.deleteTimedShape(tag) end\n        b.wave=2 s.drawBoard(b,2,now) s.pickTile(now)\n    elseif id==50138 and b.wave==2 then\n        b.wave=3 s.hide()\n    end\nelseif id==50156 then\n    local q=s.electric\n    if not q or now-q.at>13800 or q.done then return end\n    local wave=q.ids[eventArgs.entityID]\n    if wave==1 and not q.swapped then\n        q.swapped=true\n        for _,tag in ipairs(q.shapes or {}) do Argus.deleteTimedShape(tag) end\n        for _,v in ipairs(q.later) do\n            if v.preview then Argus.deleteTimedShape(v.preview) end\n            s.danger:addTimedCircle(3110,v.x,-450,v.z,18,0,false,true)\n        end\n        if q.nextX then s.go(q.nextX,-450,q.nextZ,3190) else s.hide() end\n    elseif wave==2 and q.swapped then\n        q.done=true s.hide() s.openRuling(now)\n    end\nend",
 						conditions = 
 						{
 							
@@ -8400,6 +8407,7 @@ local tbl =
 							50141,
 							50146,
 							50156,
+							50160,
 						},
 						uuid = "ceba84be-8b52-95c8-9f62-3b6dc4091a04",
 						version = 5,
@@ -8423,7 +8431,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nlocal g=s and s.grid\nlocal idx=eventArgs.a1\nif not g or g.n>=3 or Now()-g.at>9500 or idx<20 or idx>44 or eventArgs.a2~=1 or eventArgs.a3~=2 then return end\nif g.tiles[idx] then return end\ng.tiles[idx]=true g.n=g.n+1\nif g.n<3 then return end\n-- Map 20 + 5*column + row, 0-based. The first three slabs always\n-- cover the outer and central lanes.\nlocal mask=0\nfor i in pairs(g.tiles) do\n    if i~=20 and i~=22 and i~=24 and i~=30 and i~=34 and i~=40 and i~=42 and i~=44 then return end\n    mask=mask+2^(i-20)\nend\nlocal sameZ=mask==1+2^10+2^20 or mask==2^4+2^14+2^24\nlocal sameX=mask==1+2^2+2^4 or mask==2^20+2^22+2^24\nif not sameX and not sameZ then return end\nlocal me=TensorCore.mGetPlayer()\nif not me or not me.pos then return end\nlocal x,z=me.pos.x,me.pos.z-360\nlocal sign=((sameZ and x or z)<0) and -1 or 1\n-- Avoid running along the strip just to reach its exact midpoint. Leave the\n-- last outer edge clear, where the return wave comes back almost immediately.\nlocal along=sameZ and z or x\nlocal lane=math.max(-10,math.min(10,math.floor(along/10+0.5)*10))\nlocal aim=lane+math.max(-2.5,math.min(2.5,along-lane))\ng.tx,g.tz=sameZ and 2.5*sign or 0,360+(sameZ and 0 or 2.5*sign)\nlocal a,b=sameZ and 7.5*sign or aim,360+(sameZ and aim or 7.5*sign)\ns.go(a,-450,b,9120)\n-- The nearest resolved 50141 slab triggers the cross.",
+						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nlocal g=s and s.grid\nlocal idx=eventArgs.a1\nif not g or Now()-g.at>11500 or idx<20 or idx>44 or eventArgs.a2~=1 or eventArgs.a3~=2 then return end\nif g.tiles[idx] then return end\ng.tiles[idx]=true g.n=g.n+1\nlocal x,z=-20+10*math.floor((idx-20)/5),340+10*((idx-20)%5)\n-- First three stripes, then draw the return one tile at a time after the\n-- corresponding middle hit. Never fill all 25 tiles simultaneously.\ng.pulses=g.pulses or {}\nlocal hit={x=x,z=z,at=Now()+8110}\ng.pulses[idx]=hit\nif g.n<=15 then\n    hit.mark=s.danger:addTimedRect(8110,x,-450,z-5,10,10,0,0,false,true)\nelse\n    hit.preview=s.preview:addTimedRect(8110,x,-450,z-5,10,10,0,0,false,true)\nend\nif g.n~=3 then return end\n-- Map 20 + 5*column + row, 0-based. The first three slabs always\n-- cover the outer and central lanes.\nlocal mask=0\nfor i in pairs(g.tiles) do\n    if i~=20 and i~=22 and i~=24 and i~=30 and i~=34 and i~=40 and i~=42 and i~=44 then return end\n    mask=mask+2^(i-20)\nend\nlocal sameZ=mask==1+2^10+2^20 or mask==2^4+2^14+2^24\nlocal sameX=mask==1+2^2+2^4 or mask==2^20+2^22+2^24\nif not sameX and not sameZ then return end\nlocal me=TensorCore.mGetPlayer()\nif not me or not me.pos then return end\nlocal x,z=me.pos.x,me.pos.z-360\nlocal sign=((sameZ and x or z)<0) and -1 or 1\n-- Avoid running along the strip just to reach its exact midpoint. Leave the\n-- last outer edge clear, where the return wave comes back almost immediately.\nlocal along=sameZ and z or x\nlocal lane=math.max(-10,math.min(10,math.floor(along/10+0.5)*10))\nlocal aim=lane+math.max(-2.5,math.min(2.5,along-lane))\ng.tx,g.tz=sameZ and 2.5*sign or 0,360+(sameZ and 0 or 2.5*sign)\nlocal a,b=sameZ and 7.5*sign or aim,360+(sameZ and aim or 7.5*sign)\ns.go(a,-450,b,9120)\n-- The nearest resolved 50141 slab triggers the cross.",
 						conditions = 
 						{
 							
@@ -8547,7 +8555,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nif not s or eventArgs.sourceEntityContentID~=14530 or eventArgs.newTargetContentID~=14529 then return end\nlocal e=TensorCore.mGetEntity(eventArgs.sourceEntityID)\nlocal me=TensorCore.mGetPlayer()\nif not e or not e.pos or not me or not me.pos then return end\nlocal now=Now()\nlocal x,z=e.pos.x,e.pos.z-360\nif math.abs(math.abs(x)-12.5)>1 or math.abs(math.abs(z)-12.5)>1 then return end\nlocal q=s.electric\nif not q or now-q.at>14000 then q={at=now,early={},later={},ids={}} s.electric=q end\nif q.ids[e.id] then return end\nq.ids[e.id]=true\nlocal first=now-q.at<1600\nlocal list=first and q.early or q.later\nlist[#list+1]={x=x,z=360+z}\nif #list~=2 or math.abs(list[1].x+x)>1 or math.abs(list[1].z+z-360)>1 then return end\nlocal tx,tz=4.5,-4.5*(x*z>0 and 1 or -1)\nif me.pos.x*tx+(me.pos.z-360)*tz<0 then tx,tz=-tx,-tz end\nif first then s.go(tx,-450,360+tz,9140)\nelse q.nextX,q.nextZ=tx,360+tz end",
+						actionLua = "self.used=true\nlocal s=data.kaptinWind1368\nif not s or eventArgs.newTetherID~=428 or eventArgs.sourceEntityContentID~=14530 or eventArgs.newTargetContentID~=14529 then return end\nlocal e=TensorCore.mGetEntity(eventArgs.sourceEntityID)\nlocal me=TensorCore.mGetPlayer()\nif not e or not e.pos or not me or not me.pos then return end\nlocal now=Now()\nlocal x,z=e.pos.x,e.pos.z-360\nif math.abs(math.abs(x)-12.5)>1 or math.abs(math.abs(z)-12.5)>1 then return end\nlocal q=s.electric\nif not q or now-q.at>14000 then q={at=now,early={},later={},ids={}} s.electric=q end\nif q.ids[e.id] then return end\nlocal first=now-q.at<1600\nq.ids[e.id]=first and 1 or 2\nlocal list=first and q.early or q.later\nlist[#list+1]={x=x,z=360+z}\nif #list~=2 then return end\nlocal dx,dz=list[1].x+x,list[1].z-360+z\nlocal tx,tz\nif math.abs(dx)<1 and math.abs(dz)<1 then\n    tx,tz=5.75,-5.75*(x*z>0 and 1 or -1)\n    if me.pos.x*tx+(me.pos.z-360)*tz<0 then tx,tz=-tx,-tz end\nelseif math.abs(dx)<1 or math.abs(dz)<1 then\n    tx,tz=-6*dx/25,-6*dz/25\nelse return end\nfor _,v in ipairs(list) do\n    if (v.x-tx)^2+(v.z-360-tz)^2<19^2 then return end\nend\nif first then\n    q.shapes={}\n    for _,v in ipairs(list) do\n        local mark=s.danger:addTimedCircle(9130,v.x,-450,v.z,18,0,false,true)\n        if mark then q.shapes[#q.shapes+1]=mark end\n    end\n    s.go(tx,-450,360+tz,9140)\nelse\n    for _,v in ipairs(list) do\n        v.preview=s.preview:addTimedCircle(math.max(1,q.at+9110-now),v.x,-450,v.z,18,0,false,true)\n    end\n    q.nextX,q.nextZ=tx,360+tz\nend",
 						conditions = 
 						{
 							
@@ -8617,7 +8625,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal a=eventArgs\nif a.contentID~=14529 or (a.aoeID~=50165 and a.aoeID~=50150) or a.duration<=0 then return end\nif math.abs(a.x)>27 or math.abs(a.z-360)>27 then return end\nTensorCore.getMoogleDrawer():addTimedCircle(a.duration*1000,a.x,-450,a.z,a.aoeID==50165 and 6 or 5)",
+						actionLua = "self.used=true\nlocal a=eventArgs\nif a.contentID~=14529 or (a.aoeID~=50165 and a.aoeID~=50150) or a.duration<=0 then return end\nif math.abs(a.x)>27 or math.abs(a.z-360)>27 then return end\nTensorCore.getMoogleDrawer():addTimedCircle(math.floor(a.duration*1000+275),a.x,-450,a.z,a.aoeID==50165 and 6 or 5,0,false,true)",
 						conditions = 
 						{
 							
@@ -8651,7 +8659,6 @@ local tbl =
 					},
 				},
 			},
-			enabled = false,
 			eventType = 18,
 			name = "[Windurst] Alexander - Holy II and Holy Flame",
 			uuid = "c3965ae2-30e1-ae7c-8a0f-83edc87e1635",
@@ -8744,7 +8751,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal entity=TensorCore.mGetEntity(eventArgs.entityID)\nif not entity or not entity.pos then return end\nlocal s=data.kWindProm\nif not s then s={} data.kWindProm=s end\nif not s.refresh then\n    -- Native telegraphs supply the filled area. Emphasize only the next blast's edge.\n    s.aoe=TensorCore.getCachedDrawer(0,0,0,0xFF0099FF,2.5)\n    s.soaks=TensorCore.getCachedDrawer(0,0,0,0xFF55FF55,2)\n    s.lj=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n    s.go=TensorCore.getCachedDrawer(0xAA00FF30,0xEE00FF30,0xFF00FF30,0xFFFFFFFF,1.5)\n    s.flag=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n    s.shapes={}\n    s.wheel=0\n    s.bastion=0\n    -- Fixed arena origin. All solver coordinates are relative to its centre.\n    function s.hide()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n    end\n    function s.show(x,z,ttl,reach)\n        local u,v=x-s.px,z-s.pz\n        local r=math.sqrt(u*u+v*v)\n        x,z=x-820,z-820\n        if r<0.65 then\n            if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        else\n            local len=math.min(reach or 5,r)\n            local a,b=x-len*u/r,z-len*v/r\n            local h=TensorCore.getHeadingToTarget2(a,-900,b,x,-900,z)\n            local head=math.min(2,len*0.52)\n            if not s.arrow or not s.lj:updateTimedArrow(s.arrow,ttl+TimeSince(s.arrowAt),a,-900,b,h,len-head,head*0.42,head,head*1.14,0,false,s.flag) then\n                s.arrowAt=Now()\n                s.arrow=s.lj:addTimedArrow(ttl,a,-900,b,h,len-head,head*0.42,head,head*1.14,0,false,s.flag)\n            end\n        end\n        if not s.dot or not s.go:updateTimedCircle(s.dot,ttl+TimeSince(s.dotAt),x,-900,z,0.65,0,false,true,s.flag) then\n            s.dotAt=Now()\n            s.dot=s.go:addTimedCircle(ttl,x,-900,z,0.65,0,false,true,s.flag)\n        end\n    end\n    -- Only the chosen alliance gets a destination. The floor is intact until 50344.\n    function s.showPlatform(now)\n        local a=s.split\n        if not a or not a.started or a.drawn or not a.letter or a.stop-now<200 then return end\n        local p=TensorCore.mGetPlayer()\n        if not p or not p.alive or not p.pos or math.abs(p.pos.y+900)>3 then return end\n        s.px,s.pz=p.pos.x+820,p.pos.z+820\n        if s.px*s.px+s.pz*s.pz>29*29 then return end\n        local x,z,label\n        if a.letter==\"A\" then x,z,label=-11.258,-6.5,\"A  -  NORTHWEST\"\n        elseif a.letter==\"B\" then x,z,label=0,13,\"B  -  SOUTH\"\n        elseif a.letter==\"C\" then x,z,label=11.258,-6.5,\"C  -  NORTHEAST\"\n        else return end\n        a.drawn=true\n        s.show(x,z,a.stop-now,30)\n        TensorCore.showRaidWarning(label,1,math.min(4,(a.stop-now)/1000))\n    end\n    function s.insert(id,x,z,h,stop)\n        local j=1\n        while s.shapes[j] and s.shapes[j].stop>s.now do j=j+1 end\n        local o=s.shapes[j]\n        if not o then o={} s.shapes[j]=o end\n        o.id,o.x,o.z,o.h,o.stop,o.shown=id,x,z,h,stop,false\n        o.predicted=false\n        o.dx,o.dz=math.sin(h),math.cos(h)\n        return o\n    end\n    function s.island(x,z)\n        if z*1.5>=math.abs(x)*0.866 then return 0,13 end\n        return x<0 and -11.258 or 11.258,-6.5\n    end\n    function s.try(x,z,extra)\n        local v=(x-s.px)^2+(z-s.pz)^2+extra\n        if v<s.best then s.best,s.tx,s.tz=v,x,z end\n    end\n    function s.finish(stop)\n        if s.tx and stop>s.now then s.show(s.tx,s.tz,stop-s.now) else s.hide() end\n    end\n    function s.rect(o,x,z,len,width)\n        local u,v=x-o.x,z-o.z\n        local d=u*o.dx+v*o.dz\n        return d>=-0.7 and d<len+0.7 and math.abs(u*o.dz-v*o.dx)<width/2+0.7\n    end\n    function s.refresh(now)\n        s.now=now\n        local p=TensorCore.mGetPlayer()\n        if not p or not p.pos or not p.alive or math.abs(p.pos.y+900)>3 then s.hide() return end\n        s.px,s.pz=p.pos.x+820,p.pos.z+820\n        s.best,s.tx,s.tz=1e9,nil,nil\n        local wave,jump,wing,fan,links,soak,escape,add=1e12,nil,nil,nil,0,0,0,0\n        local ax,az=s.island(s.px,s.pz)\n        for _,o in ipairs(s.shapes) do\n            if o.stop>now then\n                local id=o.id\n                if id==50349 and (o.x-ax)^2+(o.z-az)^2<1 and (s.px-ax)^2+(s.pz-az)^2<100 then\n                    -- Empty Seed pushes radially. Aim directly into a walled\n                    -- corner of this square, never across a platform gap.\n                    for i=-1,1,2 do\n                        for j=-1,1,2 do\n                            s.try(ax+3.5*(i*az+j*ax)/13,az+3.5*(j*az-i*ax)/13,0)\n                        end\n                    end\n                    s.finish(o.stop) return\n                elseif id==50320 then wave=math.min(wave,o.stop)\n                elseif id==50331 then jump=o\n                elseif id==50332 then links=math.max(links,o.stop)\n                elseif id==50328 then fan=o\n                elseif id==50329 then wing=o\n                elseif id==50335 then soak=o.stop\n                elseif id==50565 then escape=o.stop\n                elseif id>=50351 and id<=50355 and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                    add=math.max(add,o.stop)\n                end\n            end\n        end\n        -- Only expose the next explosion wave. Re-evaluate once that wave hits.\n        if wave<1e12 then\n            for _,o in ipairs(s.shapes) do\n                if o.id==50320 and o.stop>now and o.stop<wave+450 and not o.shown then\n                    s.aoe:addTimedCircle(o.stop-now,o.x-820,-900,o.z-820,16,0,false,true)\n                    o.shown=true\n                end\n            end\n            -- Stay close enough to rotate to the next opposite pair within\n            -- three seconds. Four-puddle patterns require the outer band.\n            local n=0\n            for _,o in ipairs(s.shapes) do\n                if o.id==50320 and o.stop>now and o.stop<wave+450 then n=n+1 end\n            end\n            for i=0,47 do\n                local h=i*math.pi/24\n                for r=9,(n<=2 and 10.5 or 19.5),1.5 do\n                    local x,z=r*math.sin(h),r*math.cos(h)\n                    local safe=true\n                    for _,o in ipairs(s.shapes) do\n                        if o.id==50320 and o.stop>now and o.stop<wave+450 and\n                           (x-o.x)^2+(z-o.z)^2<17^2 then safe=false break end\n                    end\n                    if safe then s.try(x,z,0.1*r*r) end\n                end\n            end\n            s.finish(wave) return\n        end\n        -- Snap to the side of the boss facing away from the cleave. Each Link\n        -- defines its own 5y lane and can face either way in the second jump.\n        if jump or links>now then\n            local j=jump or s.lastJump\n            if not j or now-j.stop>3200 then s.hide() return end\n            if links>now then\n                for _,o in ipairs(s.shapes) do\n                    if o.id==50332 and o.stop>now and o.dx*j.dx+o.dz*j.dz>0.95 then\n                        local x,z=o.x-j.dx*4,o.z-j.dz*4\n                        local d2=(x-j.x)^2+(z-j.z)^2\n                        if x*x+z*z<21^2 and d2<7^2 then\n                            local safe=true\n                            for _,line in ipairs(s.shapes) do\n                                if line.id==50332 and line.stop>now and s.rect(line,x,z,50,5) then safe=false break end\n                            end\n                            if safe then s.try(x,z,d2) end\n                        end\n                    end\n                end\n                s.finish(links)\n            else\n                s.show(j.x-4*j.dx,j.z-4*j.dz,j.stop-now)\n            end\n            return\n        end\n        if wing or fan then\n            if not wing or not fan then s.hide() return end\n            local r=s.wheel>now and 16 or (s.bastion>now and 6 or 10)\n            for i=0,7 do\n                local h=fan.h+(i+0.5)*math.pi/4\n                local a,b=r*math.sin(h),r*math.cos(h)\n                if a*wing.dx+b*wing.dz < -1 then s.try(a+wing.x,b+wing.z,0) end\n            end\n            s.finish(wing.stop) return\n        end\n        if escape>now then\n            local r=math.sqrt(s.px*s.px+s.pz*s.pz)\n            if r>0.1 then s.show(s.px*5/r,s.pz*5/r,escape-now) else s.show(0,0,escape-now) end\n            return\n        end\n        if soak>now then\n            for _,o in ipairs(s.shapes) do\n                if o.id==50335 and o.stop>now then s.try(o.x*0.82,o.z*0.82,0) end\n            end\n            s.finish(soak) return\n        end\n        if add>now and (s.px-ax)^2+(s.pz-az)^2<10^2 then\n            -- Platform axes follow its direction from centre. Sample inside\n            -- the 14y square and test all live attacks on this platform.\n            local waveEnd=1e12\n            for _,o in ipairs(s.shapes) do\n                if o.id==50351 and o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                    waveEnd=math.min(waveEnd,o.stop)\n                end\n            end\n            local count=0\n            for _,o in ipairs(s.shapes) do\n                if o.id==50355 and o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then count=count+1 end\n                if o.id==50351 and o.stop>now and o.stop<waveEnd+450 and not o.shown and (o.x-ax)^2+(o.z-az)^2<49 then\n                    s.aoe:addTimedCircle(o.stop-now,o.x-820,-900,o.z-820,6,0,false,true)\n                    o.shown=true\n                end\n            end\n            if count>0 and count<3 then s.hide() return end\n            for i=-5,5 do\n                for j=-5,5 do\n                    local x,z=ax+(i*az+j*ax)/13,az+(j*az-i*ax)/13\n                    local safe=true\n                    for _,o in ipairs(s.shapes) do\n                        if o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                            if o.id==50351 and o.stop<waveEnd+450 and (x-o.x)^2+(z-o.z)^2<6.75^2 then safe=false break end\n                            if o.id==50355 and s.rect(o,x,z,7,7) then safe=false break end\n                            if (o.id==50353 or o.id==50354) and s.rect(o,x,z,16,6) then safe=false break end\n                        end\n                    end\n                    if safe then s.try(x,z,0.2*(i*i+j*j)) end\n                end\n            end\n            s.finish(math.min(add,waveEnd)) return\n        end\n        if s.wheel>now+450 then\n            for i=0,23 do\n                local h=(i+0.5)*math.pi/12\n                s.try(16*math.sin(h),16*math.cos(h),0)\n            end\n            s.finish(s.wheel) return\n        end\n        s.hide()\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal p=entity.pos\nlocal x,z,h=p.x+820,p.z+820,TensorCore.convertHeading(p.h)\nlocal ttl=math.floor(eventArgs.channelTimeMax*1000+360)\ns.now=now\nif id==50337 or id==50343 then\n    if eventArgs.entityContentID~=14779 or math.abs(p.y+900)>3 then return end\n    if id==50337 then\n        -- Comet precedes False Genesis by twelve seconds. Picking early never\n        -- draws through the last explosion or the Comet stack.\n        if not s.split or now>=s.split.stop then s.split={stop=now+16500} end\n    else\n        local a=s.split\n        if not a or now>=a.stop then a={} s.split=a end\n        if a.started then return end\n        a.started=true\n        a.stop=now+10100\n        s.showPlatform(now)\n    end\n    return\nend\nif id==50321 or id==50322 then\n    -- The collapse countdown starts when the short cast finishes.\n    s.pending=id\n    return\nend\nlocal o=s.insert(id,x,z,h,now+ttl)\nif id==50331 then\n    s.lastJump={x=x,z=z,dx=o.dx,dz=o.dz,stop=o.stop}\nelseif id==50335 then\n    s.soaks:addTimedCircle(ttl,p.x,-900,p.z,4,0,false,true)\nelseif id==50565 then\n    s.aoe:addTimedCircle(ttl,p.x,-900,p.z,8,0,false,true)\nelseif id==50353 or id==50354 then\n    if id==50353 and s.turnAt and now-s.turnAt<1200 then\n        for n=1,3 do\n            local f=s.insert(50354,x,z,h+s.turn*n*math.pi/6,now+ttl+n*1410)\n            f.predicted=true\n        end\n    end\nend\ns.refresh(now)",
+						actionLua = "self.used=true\nlocal entity=TensorCore.mGetEntity(eventArgs.entityID)\nif not entity or not entity.pos then return end\nlocal s=data.kWindProm\nif not s then s={} data.kWindProm=s end\nif not s.kapOmen and MoogleTelegraphs and MoogleTelegraphs.Settings then\n    local block=MoogleTelegraphs.Settings.aoeIDUserBlacklist\n    if block then\n        s.kapOmen=true\n        for _,n in ipairs({50320,50323,50351,50565}) do\n            if block[n]==nil then block[n]={label=\"Windurst • Promathia \"..n,source=\"KaptinCasual1368\"} end\n        end\n    end\nend\nif not s.refresh then\n    -- Warm filled disks resolve first. Amber outlines mark the following pair.\n    s.hot=TensorCore.getCachedDrawer(0x383242F7,0x483242F7,0x403242F7,0xFF355DFF,2.7)\n    s.next=TensorCore.getCachedDrawer(0x0716C5FF,0x1016C5FF,0x0716C5FF,0xF017C9FF,2.2)\n    s.aoe=TensorCore.getCachedDrawer(0,0,0,0xFF0099FF,2.5)\n    s.soaks=TensorCore.getCachedDrawer(0,0,0,0xFF55FF55,2)\n    s.lj=TensorCore.getCachedDrawer(0xFF0000FF,0xFF0000FF,0xFF0000FF,0xFFFFFFFF,2)\n    s.go=TensorCore.getCachedDrawer(0xAA00FF30,0xEE00FF30,0xFF00FF30,0xFFFFFFFF,1.5)\n    s.flag=Argus2.RenderFlags.FLAG_RENDER_OVERLAY\n    s.shapes={}\n    s.wheel=0\n    s.bastion=0\n    -- Fixed arena origin. All solver coordinates are relative to its centre.\n    function s.hide()\n        if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        if s.dot then Argus.deleteTimedShape(s.dot) s.dot=nil end\n    end\n    function s.show(x,z,ttl,reach)\n        local u,v=x-s.px,z-s.pz\n        local r=math.sqrt(u*u+v*v)\n        x,z=x-820,z-820\n        if r<0.65 then\n            if s.arrow then Argus.deleteTimedShape(s.arrow) s.arrow=nil end\n        else\n            local len=math.min(reach or 5,r)\n            local a,b=x-len*u/r,z-len*v/r\n            local h=TensorCore.getHeadingToTarget2(a,-900,b,x,-900,z)\n            local head=math.min(2,len*0.52)\n            if not s.arrow or not s.lj:updateTimedArrow(s.arrow,ttl+TimeSince(s.arrowAt),a,-900,b,h,len-head,head*0.42,head,head*1.14,0,false,s.flag) then\n                s.arrowAt=Now()\n                s.arrow=s.lj:addTimedArrow(ttl,a,-900,b,h,len-head,head*0.42,head,head*1.14,0,false,s.flag)\n            end\n        end\n        if not s.dot or not s.go:updateTimedCircle(s.dot,ttl+TimeSince(s.dotAt),x,-900,z,0.65,0,false,true,s.flag) then\n            s.dotAt=Now()\n            s.dot=s.go:addTimedCircle(ttl,x,-900,z,0.65,0,false,true,s.flag)\n        end\n    end\n    -- Only the chosen alliance gets a destination. The floor is intact until 50344.\n    function s.showPlatform(now)\n        local a=s.split\n        if not a or not a.started or a.drawn or not a.letter or a.stop-now<200 then return end\n        local p=TensorCore.mGetPlayer()\n        if not p or not p.alive or not p.pos or math.abs(p.pos.y+900)>3 then return end\n        s.px,s.pz=p.pos.x+820,p.pos.z+820\n        if s.px*s.px+s.pz*s.pz>29*29 then return end\n        local x,z,label\n        if a.letter==\"A\" then x,z,label=-11.258,-6.5,\"A  -  NORTHWEST\"\n        elseif a.letter==\"B\" then x,z,label=0,13,\"B  -  SOUTH\"\n        elseif a.letter==\"C\" then x,z,label=11.258,-6.5,\"C  -  NORTHEAST\"\n        else return end\n        a.drawn=true\n        s.show(x,z,a.stop-now,30)\n        TensorCore.showRaidWarning(label,1,math.min(4,(a.stop-now)/1000))\n    end\n    function s.insert(id,x,z,h,stop)\n        local j=1\n        while s.shapes[j] and s.shapes[j].stop>s.now do j=j+1 end\n        local o=s.shapes[j]\n        if not o then o={} s.shapes[j]=o end\n        o.id,o.x,o.z,o.h,o.stop,o.shown=id,x,z,h,stop,false\n        if o.disk then Argus.deleteTimedShape(o.disk) end\n        o.disk,o.later,o.preview=nil,nil,nil\n        o.predicted=false\n        o.dx,o.dz=math.sin(h),math.cos(h)\n        return o\n    end\n    function s.paint(now)\n        local main,add=1e12,1e12\n        for _,q in ipairs(s.shapes) do\n            if q.stop>now then\n                if q.id==50320 then main=math.min(main,q.stop)\n                elseif q.id==50351 then add=math.min(add,q.stop) end\n            end\n        end\n        for _,q in ipairs(s.shapes) do\n            local id=q.id\n            if q.stop>now and (id==50320 or id==50351 or id==50565) then\n                local later=(id==50320 and q.stop>main+500) or (id==50351 and q.stop>add+500)\n                if not q.disk or q.later~=later then\n                    if q.disk then Argus.deleteTimedShape(q.disk) end\n                    local d=later and s.next or s.hot\n                    local r=id==50320 and 16 or (id==50351 and 6 or 8)\n                    q.disk=d:addTimedCircle(q.stop-now,q.x-820,-900,q.z-820,r,0,false,true,s.flag)\n                    q.later=later\n                end\n            end\n        end\n    end\n    function s.island(x,z)\n        if z*1.5>=math.abs(x)*0.866 then return 0,13 end\n        return x<0 and -11.258 or 11.258,-6.5\n    end\n    function s.try(x,z,extra)\n        local v=(x-s.px)^2+(z-s.pz)^2+extra\n        if v<s.best then s.best,s.tx,s.tz=v,x,z end\n    end\n    function s.finish(stop)\n        if s.tx and stop>s.now then s.show(s.tx,s.tz,stop-s.now) else s.hide() end\n    end\n    function s.rect(o,x,z,len,width)\n        local u,v=x-o.x,z-o.z\n        local d=u*o.dx+v*o.dz\n        return d>=-0.7 and d<len+0.7 and math.abs(u*o.dz-v*o.dx)<width/2+0.7\n    end\n    function s.refresh(now)\n        s.now=now\n        s.paint(now)\n        local p=TensorCore.mGetPlayer()\n        if not p or not p.pos or not p.alive or math.abs(p.pos.y+900)>3 then s.hide() return end\n        s.px,s.pz=p.pos.x+820,p.pos.z+820\n        s.best,s.tx,s.tz=1e9,nil,nil\n        local wave,jump,wing,fan,links,soak,escape,add=1e12,nil,nil,nil,0,0,0,0\n        local ax,az=s.island(s.px,s.pz)\n        for _,o in ipairs(s.shapes) do\n            if o.stop>now then\n                local id=o.id\n                if id==50349 and (o.x-ax)^2+(o.z-az)^2<1 and (s.px-ax)^2+(s.pz-az)^2<100 then\n                    -- Empty Seed pushes radially. Aim directly into a walled\n                    -- corner of this square, never across a platform gap.\n                    for i=-1,1,2 do\n                        for j=-1,1,2 do\n                            s.try(ax+3.5*(i*az+j*ax)/13,az+3.5*(j*az-i*ax)/13,0)\n                        end\n                    end\n                    s.finish(o.stop) return\n                elseif id==50320 then wave=math.min(wave,o.stop)\n                elseif id==50331 then jump=o\n                elseif id==50332 then links=math.max(links,o.stop)\n                elseif id==50328 then fan=o\n                elseif id==50329 then wing=o\n                elseif id==50335 then soak=o.stop\n                elseif id==50565 then escape=o.stop\n                elseif id>=50351 and id<=50355 and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                    add=math.max(add,o.stop)\n                end\n            end\n        end\n        -- The arrow responds to the imminent wave only. Later rings are already visible.\n        if wave<1e12 then\n            -- Stay close enough to rotate to the next opposite pair within\n            -- three seconds. Four-puddle patterns require the outer band.\n            local n=0\n            for _,o in ipairs(s.shapes) do\n                if o.id==50320 and o.stop>now and o.stop<wave+450 then n=n+1 end\n            end\n            -- When Wheel overlaps the Earthbound trio, take the same gap\n            -- beyond its 13y rim so the two guides cannot contradict.\n            local r0=(s.wheel>now and n>=3) and 15 or 9\n            for i=0,47 do\n                local h=i*math.pi/24\n                for r=r0,(n<=2 and 10.5 or 19.5),1.5 do\n                    local x,z=r*math.sin(h),r*math.cos(h)\n                    local safe=true\n                    for _,o in ipairs(s.shapes) do\n                        if o.id==50320 and o.stop>now and o.stop<wave+450 and\n                           (x-o.x)^2+(z-o.z)^2<17^2 then safe=false break end\n                    end\n                    if safe then s.try(x,z,0.1*r*r) end\n                end\n            end\n            s.finish(wave) return\n        end\n        -- Snap to the side of the boss facing away from the cleave. Each Link\n        -- defines its own 5y lane and can face either way in the second jump.\n        if jump or links>now then\n            local j=jump or s.lastJump\n            if not j or now-j.stop>3200 then s.hide() return end\n            if links>now then\n                for _,o in ipairs(s.shapes) do\n                    if o.id==50332 and o.stop>now and o.dx*j.dx+o.dz*j.dz>0.95 then\n                        local x,z=o.x-j.dx*4,o.z-j.dz*4\n                        local d2=(x-j.x)^2+(z-j.z)^2\n                        if x*x+z*z<21^2 and d2<7^2 then\n                            local safe=true\n                            for _,line in ipairs(s.shapes) do\n                                if line.id==50332 and line.stop>now and s.rect(line,x,z,50,5) then safe=false break end\n                            end\n                            if safe then s.try(x,z,d2) end\n                        end\n                    end\n                end\n                s.finish(links)\n            else\n                s.show(j.x-4*j.dx,j.z-4*j.dz,j.stop-now)\n            end\n            return\n        end\n        if wing or fan then\n            if not wing or not fan then s.hide() return end\n            local r=s.wheel>now and 16 or (s.bastion>now and 6 or 10)\n            for i=0,7 do\n                local h=fan.h+(i+0.5)*math.pi/4\n                local a,b=r*math.sin(h),r*math.cos(h)\n                if a*wing.dx+b*wing.dz < -1 then s.try(a+wing.x,b+wing.z,0) end\n            end\n            s.finish(wing.stop) return\n        end\n        if escape>now then\n            local r=math.sqrt(s.px*s.px+s.pz*s.pz)\n            if r>0.1 then s.show(s.px*5/r,s.pz*5/r,escape-now) else s.show(0,0,escape-now) end\n            return\n        end\n        if soak>now then\n            for _,o in ipairs(s.shapes) do\n                if o.id==50335 and o.stop>now then s.try(o.x*0.82,o.z*0.82,0) end\n            end\n            s.finish(soak) return\n        end\n        if add>now and (s.px-ax)^2+(s.pz-az)^2<10^2 then\n            -- Platform axes follow its direction from centre. Sample inside\n            -- the 14y square and test all live attacks on this platform.\n            local waveEnd=1e12\n            for _,o in ipairs(s.shapes) do\n                if o.id==50351 and o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                    waveEnd=math.min(waveEnd,o.stop)\n                end\n            end\n            local count=0\n            for _,o in ipairs(s.shapes) do\n                if o.id==50355 and o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then count=count+1 end\n            end\n            if count>0 and count<3 then s.hide() return end\n            for i=-5,5 do\n                for j=-5,5 do\n                    local x,z=ax+(i*az+j*ax)/13,az+(j*az-i*ax)/13\n                    local safe=true\n                    for _,o in ipairs(s.shapes) do\n                        if o.stop>now and (o.x-ax)^2+(o.z-az)^2<7^2 then\n                            if o.id==50351 and o.stop<waveEnd+450 and (x-o.x)^2+(z-o.z)^2<6.75^2 then safe=false break end\n                            if o.id==50355 and s.rect(o,x,z,7,7) then safe=false break end\n                            if (o.id==50353 or o.id==50354) and s.rect(o,x,z,16,6) then safe=false break end\n                        end\n                    end\n                    if safe then s.try(x,z,0.2*(i*i+j*j)) end\n                end\n            end\n            s.finish(math.min(add,waveEnd)) return\n        end\n        if s.wheel>now+450 then\n            for i=0,23 do\n                local h=(i+0.5)*math.pi/12\n                s.try(16*math.sin(h),16*math.cos(h),0)\n            end\n            s.finish(s.wheel) return\n        end\n        s.hide()\n    end\nend\nlocal id,now=eventArgs.spellID,Now()\nlocal p=entity.pos\nlocal x,z,h=p.x+820,p.z+820,TensorCore.convertHeading(p.h)\nlocal ttl=math.floor(eventArgs.channelTimeMax*1000+360)\ns.now=now\nif id==50317 then return end\nif id==50337 or id==50343 then\n    if eventArgs.entityContentID~=14779 or math.abs(p.y+900)>3 then return end\n    if id==50337 then\n        -- Comet precedes False Genesis by twelve seconds. Picking early never\n        -- draws through the last explosion or the Comet stack.\n        if not s.split or now>=s.split.stop then s.split={stop=now+16500} end\n    else\n        local a=s.split\n        if not a or now>=a.stop then a={} s.split=a end\n        if a.started then return end\n        a.started=true\n        a.stop=now+10100\n        s.showPlatform(now)\n    end\n    return\nend\nif id==50321 or id==50322 then\n    -- Wheel damage comes 10.65s after the short cast ends. Attach to the\n    -- boss now, update its lifetime when the short cast resolves.\n    if id==50321 then\n        if s.ring then Argus.deleteTimedShape(s.ring) end\n        s.wheel=now+ttl+10650\n        s.ring=s.hot:addTimedCircleOnEnt(ttl+10650,eventArgs.entityID,13,0,false,true,s.flag)\n        s.refresh(now)\n    end\n    return\nend\nif id==50320 then\n    -- Replace the 2015384 forecast with the measured countdown, never stack both.\n    for _,q in ipairs(s.shapes) do\n        if q.id==id and q.stop>now and (q.x-x)^2+(q.z-z)^2<0.25 then\n            if not q.preview then return end\n            if q.disk then Argus.deleteTimedShape(q.disk) q.disk=nil end\n            q.stop=now+ttl\n            q.preview=nil\n            s.refresh(now)\n            return\n        end\n    end\nend\nlocal o=s.insert(id,x,z,h,now+ttl)\nif id==50331 then\n    s.lastJump={x=x,z=z,dx=o.dx,dz=o.dz,stop=o.stop}\nelseif id==50335 then\n    s.soaks:addTimedCircle(ttl,p.x,-900,p.z,4,0,false,true)\nelseif id==50353 or id==50354 then\n    if id==50353 and s.turnAt and now-s.turnAt<1200 then\n        for n=1,3 do\n            local f=s.insert(50354,x,z,h+s.turn*n*math.pi/6,now+ttl+n*1410)\n            f.predicted=true\n        end\n    end\nend\ns.refresh(now)",
 						conditions = 
 						{
 							
@@ -8793,6 +8800,7 @@ local tbl =
 							50355,
 							50337,
 							50343,
+							50317,
 						},
 						uuid = "05cef6f7-8ac1-0a88-8441-6c8ff7ad45fe",
 						version = 5,
@@ -8832,7 +8840,7 @@ local tbl =
 					data = 
 					{
 						aType = "Lua",
-						actionLua = "self.used=true\nlocal s=data.kWindProm\nif not s or not s.refresh then return end\nlocal id,now=eventArgs.spellID,Now()\nif id==50344 then\n    if s.split and s.split.drawn then s.hide() end\n    s.split=nil\n    return\nend\nif id==50321 then\n    s.wheel=now+10650\n    s.ring=s.aoe:addTimedCircle(10650,-820,-900,-820,13,0,false,true)\nelseif id==50322 then\n    s.bastion=now+10650\nelseif id==50323 then\n    s.wheel=0\n    if s.ring then Argus.deleteTimedShape(s.ring) s.ring=nil end\nelseif id==50324 then\n    s.bastion=0\nelse\n    -- Several helpers can resolve a wave simultaneously. Retire only that\n    -- wave, so subsequent finish notifications cannot clear the next one.\n    for _,o in ipairs(s.shapes) do\n        if o.id==id and o.stop<=now+450 then o.stop=0 end\n    end\n    if (id==50353 or id==50354) and s.px then\n        local ax,az=s.island(s.px,s.pz)\n        for _,o in ipairs(s.shapes) do\n            if o.id==50354 and o.predicted and o.stop>now and o.stop<now+1800 and (o.x-ax)^2+(o.z-az)^2<49 then\n                s.aoe:addTimedRect(o.stop-now,o.x-820,-900,o.z-820,16,6,TensorCore.convertHeading(o.h),0,false,true)\n                s.forecast=o.stop\n                break\n            end\n        end\n    end\nend\ns.refresh(now)",
+						actionLua = "self.used=true\nlocal s=data.kWindProm\nif not s or not s.refresh then return end\nlocal id,now=eventArgs.spellID,Now()\nif id==50344 then\n    if s.split and s.split.drawn then s.hide() end\n    s.split=nil\n    return\nend\nif id==50321 then\n    s.wheel=now+10750\n    if s.ring then Argus.deleteTimedShape(s.ring) end\n    s.ring=s.hot:addTimedCircleOnEnt(10750,eventArgs.entityID,13,0,false,true,s.flag)\nelseif id==50322 then\n    s.bastion=now+10650\nelseif id==50323 then\n    s.wheel=0\n    if s.ring then Argus.deleteTimedShape(s.ring) s.ring=nil end\nelseif id==50324 then\n    s.bastion=0\nelse\n    -- Several helpers can resolve a wave simultaneously. Retire only that\n    -- wave, so subsequent finish notifications cannot clear the next one.\n    for _,o in ipairs(s.shapes) do\n        if o.id==id and o.stop<=now+450 then\n            if o.disk then Argus.deleteTimedShape(o.disk) o.disk=nil end\n            o.stop=0\n        end\n    end\n    if (id==50353 or id==50354) and s.px then\n        local ax,az=s.island(s.px,s.pz)\n        for _,o in ipairs(s.shapes) do\n            if o.id==50354 and o.predicted and o.stop>now and o.stop<now+1800 and (o.x-ax)^2+(o.z-az)^2<49 then\n                s.aoe:addTimedRect(o.stop-now,o.x-820,-900,o.z-820,16,6,TensorCore.convertHeading(o.h),0,false,true)\n                s.forecast=o.stop\n                break\n            end\n        end\n    end\nend\ns.refresh(now)",
 						conditions = 
 						{
 							
@@ -8944,7 +8952,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Target matching body part",
+						name = "Target my floor's boss",
 						setTarget = true,
 						targetType = "Detection Target",
 						uuid = "6e06ab4c-26de-bbb7-b46b-ffc6206c142a",
@@ -8987,9 +8995,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local p=TensorCore.mGetPlayer()\nif not p or not p.alive or not p.pos then return false end\nlocal v=p.pos\nif math.abs(v.x-820)>31 or math.abs(v.z+820)>21 then return false end\nif math.abs(v.y+879)>1.5 and math.abs(v.y+900)>1.5 then return false end\nlocal t=TensorCore.mGetTarget()\nif not t then return true end\nif t.contentid~=14729 then return false end\nreturn not t.targetable or not t.alive or not t.attackable or\n    Argus.getEntityModel(t.id)~=(v.y>-889 and 19858 or 19859)",
+						conditionLua = "local K=TensorCore\nlocal p=K.mGetPlayer()\nif not p or not p.alive or not p.pos then return false end\nlocal v=p.pos\nif math.abs(v.x-820)>31 or math.abs(v.z+820)>21 then return false end\nif math.abs(v.y+879)>1.5 and math.abs(v.y+900)>1.5 then return false end\nlocal t=K.mGetTarget()\nif not t then return true end\n-- Leave allies, resurrection targets and other deliberate selections alone.\nif t.contentid~=14729 and t.contentid~=14730 then return false end\nif not t.alive or not t.targetable or not t.attackable then return true end\nif not t.pos or math.abs(v.y-t.pos.y)>2 then return true end\nif t.contentid==14730 then return v.y< -889 or Argus.getEntityModel(t.id)~=19862 end\nreturn Argus.getEntityModel(t.id)~=(v.y> -889 and 19858 or 19859)",
 						dequeueIfLuaFalse = true,
-						name = "Wrong floor or no target",
+						name = "Need a target on my floor",
 						uuid = "e33684da-f492-4059-8c99-6e7f1a825554",
 						version = 5,
 					},
@@ -8999,9 +9007,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local id=eventArgs.detectionTargetID\nlocal e=id and TensorCore.mGetEntity(id)\nif not e or e.contentid~=14729 or not e.targetable or not e.attackable or not e.alive then return false end\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.pos or not e.pos or math.abs(e.pos.y-p.pos.y)>2 then return false end\nreturn Argus.getEntityModel(id)==(p.pos.y>-889 and 19858 or 19859)",
+						conditionLua = "local id=eventArgs.detectionTargetID\nif not id then return false end\nlocal K=TensorCore\nlocal e=K.mGetEntity(id)\nif not e or (e.contentid~=14729 and e.contentid~=14730) then return false end\nif not e.alive or not e.targetable or not e.attackable or not e.pos then return false end\nlocal t=K.mGetTarget()\nif t and t.id==id then return false end\nlocal p=K.mGetPlayer()\nif not p or not p.pos or math.abs(e.pos.y-p.pos.y)>2 then return false end\nlocal top=p.pos.y> -889\nif e.contentid==14730 then return top and Argus.getEntityModel(id)==19862 end\nreturn Argus.getEntityModel(id)==(top and 19858 or 19859)",
 						dequeueIfLuaFalse = true,
-						name = "Live head or tail on this level",
+						name = "Live boss on my floor",
 						uuid = "e0a6046e-a2c2-740d-bf3e-24a5004adc76",
 						version = 5,
 					},
@@ -9020,17 +9028,17 @@ local tbl =
 							},
 						},
 						dequeueIfLuaFalse = true,
-						filterTargetType = "ContentID",
-						name = "Shinryu on my floor",
+						filterTargetType = "Enemy",
+						name = "Live boss on my floor nearest",
 						partyTargetContentID = 14729,
 						uuid = "1b861818-986d-cf0b-a6bf-f08bf6ebf51c",
 						version = 5,
 					},
 				},
 			},
-			name = "[Windurst] Shinryu - Head / tail by floor",
+			name = "[Windurst] Shinryu - Head, tail and Hollow King",
 			throttleTime = 400,
-			timeout = 0.35,
+			timeout = 0.25,
 			uuid = "21ff7d67-cfbb-925a-9460-b4d54725c91d",
 			version = 2.1,
 		},
@@ -11299,7 +11307,7 @@ local tbl =
 								true,
 							},
 						},
-						name = "Target open generator",
+						name = "Target Alexander or open generator",
 						setTarget = true,
 						targetType = "Detection Target",
 						uuid = "0e2f2c44-0775-fa6b-b0bd-fb6939864538",
@@ -11342,9 +11350,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local K=TensorCore\nlocal t=K.mGetTarget()\nif not t or t.contentid~=14530 or not t.alive or Argus.getEntityModel(t.id)~=19805 then return false end\nlocal p=K.mGetPlayer()\nif not p or not p.alive or not p.pos or math.abs(p.pos.y+450)>3 or math.abs(p.pos.x)>28 or math.abs(p.pos.z-360)>28 then return false end\nlocal s=data.kaptinWind1368\nlocal untilTime=s and s.shield and s.shield[t.id]\nreturn (untilTime and Now()<untilTime) or (t.castinginfo and t.castinginfo.channelingid==50686) or K.hasBuff(t,5377)",
+						conditionLua = "local K=TensorCore\nlocal p=K.mGetPlayer()\nif not p or not p.alive or not p.pos then return false end\nlocal v=p.pos\nif math.abs(v.y+450)>3 or math.abs(v.x)>28 or math.abs(v.z-360)>28 then return false end\nlocal t=K.mGetTarget()\nif not t then return true end\n-- Leave allies, resurrection targets and other deliberate selections alone.\nif t.contentid~=14529 and t.contentid~=14530 then return false end\nif not t.alive or not t.targetable or not t.attackable then return true end\nif t.contentid==14529 then\n    return Argus.getEntityModel(t.id)~=19804 or K.hasBuff(t,5376)\nend\nif Argus.getEntityModel(t.id)~=19805 then return true end\nlocal s=data.kaptinWind1368\nlocal untilTime=s and s.shield and s.shield[t.id]\nreturn (untilTime and Now()<untilTime) or (t.castinginfo and t.castinginfo.channelingid==50686) or K.hasBuff(t,5377)",
 						dequeueIfLuaFalse = true,
-						name = "My generator has Karmic Shielding",
+						name = "Need a vulnerable target",
 						uuid = "6b54162a-afe3-ad61-9ce1-f2021f2173da",
 						version = 5,
 					},
@@ -11354,9 +11362,9 @@ local tbl =
 					data = 
 					{
 						category = "Lua",
-						conditionLua = "local K=TensorCore\nlocal id=eventArgs.detectionTargetID\nlocal e=id and K.mGetEntity(id)\nif not e or e.contentid~=14530 or not e.targetable or not e.attackable or not e.alive or not e.pos or Argus.getEntityModel(id)~=19805 then return false end\nlocal t=K.mGetTarget()\nif not t or t.id==id or math.abs(e.pos.y+450)>3 or math.abs(e.pos.x)>16 or math.abs(e.pos.z-360)>16 then return false end\nlocal s=data.kaptinWind1368\nlocal untilTime=s and s.shield and s.shield[id]\nreturn not ((untilTime and Now()<untilTime) or (e.castinginfo and e.castinginfo.channelingid==50686) or K.hasBuff(e,5377))",
+						conditionLua = "local id=eventArgs.detectionTargetID\nif not id then return false end\nlocal K=TensorCore\nlocal e=K.mGetEntity(id)\nif not e or (e.contentid~=14529 and e.contentid~=14530) then return false end\nif not e.alive or not e.targetable or not e.attackable or not e.pos then return false end\nlocal t=K.mGetTarget()\nif t and t.id==id then return false end\nlocal q=e.pos\nif math.abs(q.y+450)>3 or math.abs(q.x)>28 or math.abs(q.z-360)>28 then return false end\nif e.contentid==14529 then\n    return Argus.getEntityModel(id)==19804 and not K.hasBuff(e,5376)\nend\nif Argus.getEntityModel(id)~=19805 or math.abs(q.x)>16 or math.abs(q.z-360)>16 then return false end\nlocal s=data.kaptinWind1368\nlocal untilTime=s and s.shield and s.shield[id]\nreturn not ((untilTime and Now()<untilTime) or (e.castinginfo and e.castinginfo.channelingid==50686) or K.hasBuff(e,5377))",
 						dequeueIfLuaFalse = true,
-						name = "Unshielded and alive",
+						name = "Exposed boss or generator",
 						uuid = "f405813f-6434-9ce3-91a8-9c78da89ff52",
 						version = 5,
 					},
@@ -11375,17 +11383,17 @@ local tbl =
 							},
 						},
 						dequeueIfLuaFalse = true,
-						filterTargetType = "ContentID",
-						name = "Nearest vulnerable Gordius System",
+						filterTargetType = "Enemy",
+						name = "Exposed boss or generator nearest",
 						partyTargetContentID = 14530,
 						uuid = "423603e8-1ab8-5059-aed8-e0632c3d6fdb",
 						version = 5,
 					},
 				},
 			},
-			name = "[Windurst] Alexander - Avoid shielded generators",
+			name = "[Windurst] Alexander - Boss and unshielded generators",
 			throttleTime = 300,
-			timeout = 0.35,
+			timeout = 0.25,
 			uuid = "4950f42b-23da-c380-a68c-990b5d25846d",
 			version = 2.1,
 		},
@@ -11437,6 +11445,902 @@ local tbl =
 			eventType = 13,
 			name = "[Windurst] Promathia - Choose alliance platform",
 			uuid = "a2083883-1d00-ad55-a147-2166564b6b87",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal n=eventArgs.markerID\nif n<691 or n>698 or eventArgs.entityContentID~=14529 then return end\n-- The rotating fan's start and direction are known before the helpers spawn.\nlocal k=(n-691)%4\nlocal h=k==0 and math.pi or k==1 and 0 or k==2 and math.pi/2 or 3*math.pi/2\nlocal dir=n<695 and -1 or 1\nlocal s=data.kaptinWind1368\nif s and s.firstFan then Argus.deleteTimedShape(s.firstFan) end\nif data.kapAlexFan then Argus.deleteTimedShape(data.kapAlexFan) end\nlocal K=TensorCore\nlocal tag=K.getMoogleDrawer():addTimedCone(13200,0,-450,360,45,math.pi/2,h,0,false,true)\nif s then s.firstFan=tag else data.kapAlexFan=tag end\n-- Amber outline is the next step, not another simultaneous hit.\nK.getCachedDrawer(0,0,0,0xBB38CBFF,1.6):addTimedCone(13200,0,-450,360,45,math.pi/2,K.convertHeading(h+dir*math.pi/9),0,false,true)",
+						conditions = 
+						{
+							
+							{
+								"b2a3ba77-2f29-7a09-af9d-668482a09184",
+								true,
+							},
+							
+							{
+								"31eca77e-f9f0-b5d3-b0a2-cc6e46a2564d",
+								true,
+							},
+						},
+						name = "Show first fan and next turn",
+						uuid = "73614541-9002-9c34-b082-1d0efd5fcc32",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "b2a3ba77-2f29-7a09-af9d-668482a09184",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						markerIDList = 
+						{
+							691,
+							692,
+							693,
+							694,
+							695,
+							696,
+							697,
+							698,
+						},
+						name = "Fan markers",
+						uuid = "31eca77e-f9f0-b5d3-b0a2-cc6e46a2564d",
+						version = 5,
+					},
+				},
+			},
+			eventType = 4,
+			name = "[Windurst] Alexander - Opening fan and rotation",
+			timeout = 0.35,
+			uuid = "f704a241-f5a7-98a4-80be-596afbaa58ec",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif eventArgs.isTargetable or eventArgs.entityContentID~=14530 then return end\nlocal s=data.kaptinWind1368\nif not s then return end\nlocal id=eventArgs.entityID\nif s.shield then s.shield[id]=nil end\nlocal q=s.shocks\nif not q or not q.items[id] or q.ends<=Now() then return end\nlocal mark=q.items[id].mark\nif mark then Argus.deleteTimedShape(mark) end\nif q.items[id].center then Argus.deleteTimedShape(q.items[id].center) end\nq.items[id]=nil\nif q.pick~=id then return end\nq.pick=nil q.cost=nil\n-- Losing a casting generator cancels its donut. Do not send the player\n-- running across the arena when they are already clear of the surviving AOEs.\ns.hide()\nlocal p=TensorCore.mGetPlayer()\nif not p or not p.pos then return end\nlocal x,z=p.pos.x,p.pos.z\nlocal hit=false\nfor _,v in pairs(q.items) do\n    local d=(x-v.x)^2+(z-v.z)^2\n    if (v.ring and d>=6.5^2 and d<=18.5^2) or (not v.ring and d<=7.5^2) then hit=true end\nend\nif not hit then return end\nlocal score,tx,tz=math.huge\nfor a=-23,23,2 do for b=337,383,2 do\n    local distance=(x-a)^2+(z-b)^2\n    if distance<score then\n        local safe=true\n        for _,v in pairs(q.items) do\n            local d=(a-v.x)^2+(b-v.z)^2\n            if (v.ring and d>5.5^2 and d<19.5^2) or (not v.ring and d<8.5^2) then safe=false break end\n        end\n        if safe then score,tx,tz=distance,a,b end\n    end\nend end\nif tx then s.go(tx,-450,tz,q.ends-Now()) end",
+						conditions = 
+						{
+							
+							{
+								"ba3f6869-d797-03a1-9e1d-7e3bf1424d3f",
+								true,
+							},
+							
+							{
+								"3778b3ef-78bc-dec2-b47d-6aa32bcc60a1",
+								true,
+							},
+						},
+						name = "Retire interrupted casts",
+						uuid = "302f01a9-ca6b-51a8-a3eb-d03448c030f6",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "ba3f6869-d797-03a1-9e1d-7e3bf1424d3f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 14530,
+						name = "Encounter entity",
+						uuid = "3778b3ef-78bc-dec2-b47d-6aa32bcc60a1",
+						version = 5,
+					},
+				},
+			},
+			eventType = 26,
+			name = "[Windurst] Alexander - Cancel defeated generators",
+			timeout = 0.35,
+			uuid = "0593490e-72db-b32a-a25e-0392b9261ab1",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Alert",
+						alertDuration = 3400,
+						alertText = "Alexander  •  Raidwide",
+						conditions = 
+						{
+							
+							{
+								"927c5784-f70f-4b4b-8463-86f048ab84dd",
+								true,
+							},
+							
+							{
+								"a622bc3d-d4ff-57db-a77f-c489ac2d13f4",
+								true,
+							},
+						},
+						name = "Raidwide damage",
+						uuid = "2cec87cc-f0f8-1515-91a0-9063acd5a581",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "927c5784-f70f-4b4b-8463-86f048ab84dd",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Raidwide casts",
+						spellIDList = 
+						{
+							50153,
+							50161,
+						},
+						uuid = "a622bc3d-d4ff-57db-a77f-c489ac2d13f4",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] Alexander - Raidwide warning",
+			timeout = 0.35,
+			uuid = "6939cccb-d3d4-cfca-a120-40450194d6c8",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif eventArgs.inCombat then return end\nif not MoogleTelegraphs or not MoogleTelegraphs.Settings then return end\nlocal block=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not block then return end\n-- A cleanup can run after pull data was reset. Leave all other entries alone.\nfor _,n in ipairs({50130,50131,50132,50133,50134,50135,50136,50137,50138,50143,50146,50147,50150,50152,50156,50158,50160,50163,50165,50169,50219,50478,50849}) do\n    local v=block[n]\n    if type(v)==\"table\" and v.source==\"KaptinCasual1368\" and v.label==\"Windurst • Alexander \"..n then block[n]=nil end\nend\nif data.kaptinWind1368 then data.kaptinWind1368.alexOmen=nil end\nfor _,n in ipairs({50320,50323,50351,50565}) do\n    local v=block[n]\n    if type(v)==\"table\" and v.source==\"KaptinCasual1368\" and v.label==\"Windurst • Promathia \"..n then block[n]=nil end\nend\nif data.kWindProm then data.kWindProm.kapOmen=nil end",
+						conditions = 
+						{
+							
+							{
+								"66cb460a-6f3d-a090-a852-4db884f7df0f",
+								true,
+							},
+						},
+						name = "Release Windurst overrides",
+						uuid = "2a66c4bf-6531-9beb-97c1-53411484d837",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "66cb460a-6f3d-a090-a852-4db884f7df0f",
+						version = 5,
+					},
+				},
+			},
+			eventType = 30,
+			name = "[Windurst] Restore telegraphs on combat end",
+			timeout = 0.35,
+			uuid = "ab0e9e4e-0d02-a616-8ac1-37bfc00edfe4",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif not MoogleTelegraphs or not MoogleTelegraphs.Settings then return end\nlocal block=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not block then return end\n-- A cleanup can run after pull data was reset. Leave all other entries alone.\nfor _,n in ipairs({50130,50131,50132,50133,50134,50135,50136,50137,50138,50143,50146,50147,50150,50152,50156,50158,50160,50163,50165,50169,50219,50478,50849}) do\n    local v=block[n]\n    if type(v)==\"table\" and v.source==\"KaptinCasual1368\" and v.label==\"Windurst • Alexander \"..n then block[n]=nil end\nend\nif data.kaptinWind1368 then data.kaptinWind1368.alexOmen=nil end\nfor _,n in ipairs({50320,50323,50351,50565}) do\n    local v=block[n]\n    if type(v)==\"table\" and v.source==\"KaptinCasual1368\" and v.label==\"Windurst • Promathia \"..n then block[n]=nil end\nend\nif data.kWindProm then data.kWindProm.kapOmen=nil end",
+						name = "Release Windurst overrides",
+						uuid = "a1a80afe-456b-ee3f-be41-333c3d94c306",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			eventType = 9,
+			name = "[Windurst] Restore telegraphs on wipe",
+			timeout = 0.35,
+			uuid = "978e8dcb-b025-5a49-8efc-949e61c5c10b",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nif eventArgs.oldMapID~=1368 and eventArgs.newMapID~=1368 then return end\nif not MoogleTelegraphs or not MoogleTelegraphs.Settings then return end\nlocal block=MoogleTelegraphs.Settings.aoeIDUserBlacklist\nif not block then return end\n-- A cleanup can run after pull data was reset. Leave all other entries alone.\nfor _,n in ipairs({50130,50131,50132,50133,50134,50135,50136,50137,50138,50143,50146,50147,50150,50152,50156,50158,50160,50163,50165,50169,50219,50478,50849}) do\n    local v=block[n]\n    if type(v)==\"table\" and v.source==\"KaptinCasual1368\" and v.label==\"Windurst • Alexander \"..n then block[n]=nil end\nend\nif data.kaptinWind1368 then data.kaptinWind1368.alexOmen=nil end\nfor _,n in ipairs({50320,50323,50351,50565}) do\n    local v=block[n]\n    if type(v)==\"table\" and v.source==\"KaptinCasual1368\" and v.label==\"Windurst • Promathia \"..n then block[n]=nil end\nend\nif data.kWindProm then data.kWindProm.kapOmen=nil end",
+						name = "Release Windurst overrides",
+						uuid = "4a73a6b1-8caf-b3af-bcf2-68b19d00f1d7",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+			},
+			eventType = 11,
+			name = "[Windurst] Restore telegraphs on zone change",
+			timeout = 0.35,
+			uuid = "8d2c2413-37d1-731f-8be0-e85b3219c38e",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kWindProm\nif not s or not s.paint then return end\nif s.spawn and s.spawn[eventArgs.entityID] then\n    Argus.deleteTimedShape(s.spawn[eventArgs.entityID])\n    s.spawn[eventArgs.entityID]=nil\nend\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nif not p or math.abs(p.y+900)>2 then return end\nlocal x,z=p.x+820,p.z+820\nif math.abs(x*x+z*z-225)>6 then return end\nlocal now=Now()\nlocal n=0\nfor _,q in ipairs(s.shapes) do\n    if q.id==50320 and q.stop>now then\n        if (q.x-x)^2+(q.z-z)^2<0.25 then return end\n        if q.preview then n=n+1 end\n    end\nend\ns.now=now\nlocal o=s.insert(50320,x,z,0,now+13350)\no.preview=true\n-- Paint each circle immediately. Only guide after all three centers are known.\nif n==2 then s.refresh(now) else s.paint(now) end",
+						conditions = 
+						{
+							
+							{
+								"2ca33d04-355f-2fc0-aa8f-7e1313cdd024",
+								true,
+							},
+							
+							{
+								"e966643e-2971-cee2-bd5d-84c3a4fcf232",
+								true,
+							},
+							
+							{
+								"78a69991-90ea-495a-89e5-dec5c96abc0f",
+								true,
+							},
+							
+							{
+								"2fae398b-f630-6934-bce2-6c2ddcdeb5f5",
+								true,
+							},
+						},
+						name = "Mark Earthbound sites immediately",
+						uuid = "08201cba-f539-37e5-a243-523d3a474821",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "2ca33d04-355f-2fc0-aa8f-7e1313cdd024",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 2015384,
+						name = "Earthbound orb",
+						uuid = "e966643e-2971-cee2-bd5d-84c3a4fcf232",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 2,
+						eventIntValue = 1,
+						name = "Spawn 1",
+						uuid = "78a69991-90ea-495a-89e5-dec5c96abc0f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						comparator = 3,
+						dequeueIfLuaFalse = true,
+						eventArgType = 3,
+						eventIntValue = 2,
+						name = "Activate 2",
+						uuid = "2fae398b-f630-6934-bce2-6c2ddcdeb5f5",
+						version = 5,
+					},
+				},
+			},
+			eventType = 19,
+			name = "[Windurst] Promathia - Earthbound explosion sites",
+			timeout = 0.25,
+			uuid = "287905d6-b14a-0d24-aa62-d5d1028d9dff",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kWindProm\nif not s or not s.next or eventArgs.keyID~=2015384 then return end\nlocal e=TensorCore.mGetEntity(eventArgs.entityID)\nlocal p=e and e.pos\nif not p or math.abs(p.y+900)>2 then return end\nlocal x,z=p.x+820,p.z+820\nif math.abs(x*x+z*z-225)>6 then return end\ns.spawn=s.spawn or {}\nlocal id=eventArgs.entityID\nif s.spawn[id] then Argus.deleteTimedShape(s.spawn[id]) end\ns.spawn[id]=s.next:addTimedCircle(6100,p.x,-900,p.z,16,0,false,true,s.flag)",
+						conditions = 
+						{
+							
+							{
+								"addb4ce8-3a9f-be85-a0f8-dcb86e5b3340",
+								true,
+							},
+							
+							{
+								"e1be0066-e5b0-860b-add0-2710b7a59f81",
+								true,
+							},
+						},
+						name = "Outline the three early blast sites",
+						uuid = "b2e91cc3-01a6-3375-b01d-559ca9ea0059",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "addb4ce8-3a9f-be85-a0f8-dcb86e5b3340",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Event",
+						dequeueIfLuaFalse = true,
+						eventArgOptionType = 2,
+						eventEntityContentID = 2015384,
+						name = "Encounter entity",
+						uuid = "e1be0066-e5b0-860b-add0-2710b7a59f81",
+						version = 5,
+					},
+				},
+			},
+			eventType = 29,
+			name = "[Windurst] Promathia - Earthbound preview",
+			timeout = 0.35,
+			uuid = "135a99a3-1a25-6277-bb27-28787d542c49",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Misc",
+						conditions = 
+						{
+							
+							{
+								"e23b8081-5b4d-e1b0-bfe1-8476d94802a4",
+								true,
+							},
+							
+							{
+								"6bb01e53-10ec-4bd2-97bd-59c08e0d6690",
+								true,
+							},
+							
+							{
+								"a1528f36-1463-854e-b905-b8934990e040",
+								true,
+							},
+							
+							{
+								"3da9fb98-eff1-6bbb-a1f5-d98160816bc7",
+								true,
+							},
+						},
+						name = "Acquire local enemy",
+						setTarget = true,
+						targetType = "Detection Target",
+						uuid = "303eb041-f387-3db9-b849-c84a9461639b",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						dequeueIfLuaFalse = true,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst 1368",
+						uuid = "e23b8081-5b4d-e1b0-bfe1-8476d94802a4",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						dequeueIfLuaFalse = true,
+						name = "In combat",
+						uuid = "6bb01e53-10ec-4bd2-97bd-59c08e0d6690",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local K=TensorCore\nlocal p=K.mGetPlayer()\nif not p or not p.alive or not p.pos then return false end\nlocal v=p.pos\nlocal shant=math.abs(v.y-30)<=3 and math.abs(v.x)<=26 and math.abs(v.z+720)<=26\nif not shant and (math.abs(v.y+900)>3 or (v.x+820)^2+(v.z+820)^2>29^2) then return false end\nlocal t=K.mGetTarget()\nif not t then return true end\n-- Leave allies, resurrection targets and other deliberate selections alone.\nif t.contentid~=14778 and t.contentid~=14779 and t.contentid~=14781 then return false end\nif not t.alive or not t.targetable or not t.attackable then return true end\nif shant then return t.contentid~=14778 or Argus.getEntityModel(t.id)~=19871 end\nif t.contentid==14779 then return Argus.getEntityModel(t.id)~=19950 end\nreturn t.contentid~=14781 or Argus.getEntityModel(t.id)~=19952",
+						dequeueIfLuaFalse = true,
+						name = "Need a raid target",
+						uuid = "a1528f36-1463-854e-b905-b8934990e040",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local id=eventArgs.detectionTargetID\nif not id then return false end\nlocal K=TensorCore\nlocal e=K.mGetEntity(id)\nif not e or (e.contentid~=14778 and e.contentid~=14779 and e.contentid~=14781) then return false end\nif not e.alive or not e.targetable or not e.attackable or not e.pos then return false end\nlocal t=K.mGetTarget()\nif t and t.id==id then return false end\nlocal p=K.mGetPlayer()\nif not p or not p.pos or math.abs(p.pos.y-e.pos.y)>3 then return false end\nif e.contentid==14778 then return Argus.getEntityModel(id)==19871 end\nif e.contentid==14779 then return Argus.getEntityModel(id)==19950 end\n-- Do not acquire another alliance's platform. Do not steal a deliberate\n-- cross-platform target from a ranged player after their own add dies.\nlocal dx,dz=p.pos.x-e.pos.x,p.pos.z-e.pos.z\nreturn dx*dx+dz*dz<=126 and Argus.getEntityModel(id)==19952",
+						dequeueIfLuaFalse = true,
+						name = "Local boss or receptacle",
+						uuid = "6f36d8f9-74ba-2363-b6f5-83a419ca6f1f",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Filter",
+						conditions = 
+						{
+							
+							{
+								"6f36d8f9-74ba-2363-b6f5-83a419ca6f1f",
+								true,
+							},
+						},
+						dequeueIfLuaFalse = true,
+						filterTargetType = "Enemy",
+						name = "Local boss or receptacle nearest",
+						uuid = "3da9fb98-eff1-6bbb-a1f5-d98160816bc7",
+						version = 5,
+					},
+				},
+			},
+			name = "[Windurst] Shantotto and Promathia - Reacquire",
+			throttleTime = 500,
+			timeout = 0.25,
+			uuid = "29317b1e-ba90-85a8-9374-141760d5b0e9",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal A=TensorCore.API.TensorACR\nlocal now=A.getAutoSimTime()\nif now<0 or now>840 then return end\nlocal id=eventArgs.spellID\nlocal s=data.kapWindNuke\nif not s or now<s.last then\n    s={phases={},seen={},last=now}\n    data.kapWindNuke=s\n    function s.plan(boss,base,at,adds)\n        local api=TensorCore.API.TensorACR\n        local function from(a) return base+a end\n        local function phase(kind,a,b)\n            if from(b)<=at then return end\n            local p=api.addAutoSimPhase(kind,math.max(at,from(a)),from(b),1)\n            if p then s.phases[#s.phases+1]=p end\n        end\n        local function move(a,b) phase(\"CasterDowntime\",a,b) end\n        local function vanish(a,b) phase(\"FullDowntime\",a,b) end\n        local function estimate(kt,slip,margin)\n            api.setAutoSimKillTime(math.max(at+8,from(kt)))\n            s.uncertain=api.addAutoSimUncertainty(math.max(at,from(slip)),margin)\n        end\n        -- Replace only this pull's inputs. Leave buffs, holds and saved settings alone.\n        for i=#s.phases,1,-1 do\n            api.removeAutoSimPhase(s.phases[i])\n            s.phases[i]=nil\n        end\n        if s.uncertain then api.removeAutoSimUncertainty(s.uncertain) s.uncertain=nil end\n        s.boss=boss s.base=base s.last=at\n        if boss==1 then\n            -- Meteoric Rhyme +45.5 to +56.6 is the actual disappearance.\n            estimate(314,268,22)\n            vanish(150.1,161.2)\n            -- Each fire pad resolves three seconds after the last. Allow a short\n            -- step on each hit, including the final exit to avoid Blizzard.\n            for i=0,3 do move(82.25+i*3.15,83.62+i*3.15) end\n            for i=0,5 do move(241.25+i*3.15,242.62+i*3.15) end\n        elseif boss==2 then\n            -- Zero = first Divine Arrow. The four generators remain valid uptime.\n            local j=155\n            estimate(j+145,j+109,24)\n            move(17.2,19.5)\n            move(44.4,45.85)\n            move(73.1,74.3)\n            -- Checkerboard diagonals, then both Electrify, slab and ruling swaps.\n            move(j+41.1,j+42.42)\n            move(j+47.15,j+48.52)\n            move(j+78.25,j+79.88)\n            move(j+116.85,j+118.05)\n            move(j+124.12,j+125.6)\n            move(j+152,j+153.58)\n            move(j+159.16,j+160.58)\n        elseif boss==3 then\n            -- Boss leaves at Comet +10. Receptacles stay attackable until killed.\n            local back=189\n            estimate(399,adds==\"return\" and 362 or 162,adds==\"return\" and 12 or 16)\n            move(97.55,99.15)\n            move(100.6,102.2)\n            if not adds then vanish(112,125.75) end\n            -- Do not force a predicted cutoff while a live receptacle remains.\n            if adds~=\"up\" then\n                vanish(back-6.17,back)\n                phase(\"Stun\",back+13.15,back+21.15)\n            end\n            move(back+77.8,back+79.1)\n            move(back+117.3,back+118.8)\n            move(back+120.3,back+121.8)\n            move(back+196.3,back+197.63)\n        else\n            -- Shinryu's two targets share X/Z but attacks reach only one's floor.\n            -- Guide Nuke's future target counts without changing its AOE switches.\n            estimate(at-base>420 and 482 or 452,385,33)\n            phase(\"TargetCircle5YdRange25Yd\",0,153.55)\n            phase(\"TargetCircle8YdRange25Yd\",0,153.55)\n            move(60.3,61.65)\n            move(119.3,120.65)\n            vanish(153.55,207)\n            phase(\"Stun\",154.28,207)\n            move(344.55,345.65)\n            move(452.55,453.85)\n        end\n    end\nend\n-- Cast IDs are restricted by the Event condition. Repeated casts only\n-- anchor once per section, so later raidwides cannot restart an opener.\nlocal boss,offset,key,mode\nif id==50215 then\n    if now>40 then return end\n    boss,offset,key=1,7.5,\"flare\"\nelseif id==50201 then\n    if now<155 then boss,offset,key=1,75.2,\"fire1\"\n    else boss,offset,key=1,234.2,\"fire2\" end\nelseif id==50182 then boss,offset,key=1,104.55,\"meteors\"\nelseif id==50161 then\n    if now>40 then return end\n    boss,offset,key=2,-17,\"banish\"\nelseif id==50124 then boss,offset,key=2,0,\"arrows\"\nelseif id==50153 then boss,offset,key=2,155,\"judgment\"\nelseif id==50125 then boss,offset,key=2,181.45,\"board\"\nelseif id==50317 then\n    if now>40 then return end\n    boss,offset,key=3,8.5,\"salvation\"\nelseif id==50337 then boss,offset,key=3,102,\"comet\"\nelseif id==50694 then boss,offset,key,mode=3,191.75,\"rebirth\",\"return\"\nelseif id==49105 or id==49108 then\n    if now>14 then return end\n    boss,offset,key=4,4.58,\"dragon\"\nelseif id==49124 then\n    if now<90 then boss,offset,key=4,52.2,\"tiles1\"\n    else boss,offset,key=4,111.2,\"tiles2\" end\nelseif id==49128 then boss,offset,key=4,141.14,\"tail\"\nelseif id==49179 then\n    if now>365 then return end\n    boss,offset,key=4,287.22,\"king\"\nelseif id==49170 then boss,offset,key=4,336.5,\"burst\"\nelseif id==49174 then boss,offset,key=4,444.485,\"tiles3\"\nelse return end\nif s.seen[key] then return end\ns.seen[key]=true\ns.plan(boss,now-offset,now,mode)",
+						conditions = 
+						{
+							
+							{
+								"a4244ea6-43e9-bf7d-aec6-12c7d8098217",
+								true,
+							},
+							
+							{
+								"2c21d9a8-cfba-a2a1-badc-44ab74e70d08",
+								true,
+							},
+							
+							{
+								"944f0b98-c4cb-2acf-a7f0-f72e424fe7ab",
+								true,
+							},
+							
+							{
+								"88da7bb0-7574-5f7a-935a-b3b058070cb1",
+								true,
+							},
+							
+							{
+								"a3de28c9-4b25-81df-8310-b00455b3ca98",
+								true,
+							},
+						},
+						name = "Plan movement, downtime and kill time",
+						uuid = "4ba0e8d8-eb97-0795-bea5-4e87a02b53c4",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						eventArgOptionType = 3,
+						eventArgType = 2,
+						name = "Boss timing casts",
+						spellIDList = 
+						{
+							50215,
+							50201,
+							50182,
+							50161,
+							50124,
+							50153,
+							50125,
+							50317,
+							50337,
+							50694,
+							49105,
+							49108,
+							49124,
+							49128,
+							49179,
+							49170,
+							49174,
+						},
+						uuid = "a4244ea6-43e9-bf7d-aec6-12c7d8098217",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						jobIDList = 
+						{
+							25,
+						},
+						name = "BLM",
+						uuid = "2c21d9a8-cfba-a2a1-badc-44ab74e70d08",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "944f0b98-c4cb-2acf-a7f0-f72e424fe7ab",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "88da7bb0-7574-5f7a-935a-b3b058070cb1",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable() and A.isAutoSimReady()",
+						name = "AutoSim ready",
+						uuid = "a3de28c9-4b25-81df-8310-b00455b3ca98",
+						version = 5,
+					},
+				},
+			},
+			eventType = 3,
+			name = "[Windurst] BLM AutoSim - Boss phases",
+			timeout = 0.45,
+			uuid = "2f54abf5-d66f-89ba-8e52-afe9e93d2a08",
+			version = 2.1,
+		},
+	},
+	
+	{
+		data = 
+		{
+			actions = 
+			{
+				
+				{
+					data = 
+					{
+						aType = "Lua",
+						actionLua = "self.used=true\nlocal s=data.kapWindNuke\nif not s or s.boss~=3 or s.seen.rebirth then return end\nlocal now=TensorCore.API.TensorACR.getAutoSimTime()\nif now<s.last then return end\nif not s.memory then s.memory={} s.up=0 end\nlocal k=eventArgs.entityID\nlocal live=eventArgs.isTargetable\nif s.memory[k]==live or (not live and s.memory[k]==nil) then return end\ns.memory[k]=live\nif live then\n    s.up=s.up+1\n    if s.up==1 then s.plan(3,s.base,now,\"up\") end\n    if s.up==3 then s.full=true end\nelse\n    s.up=s.up-1\n    if s.full and s.up==0 then\n        -- Last target drops 6.17 s before Promathia returns. If the set\n        -- flickers back into view, the first live target cancels this gap.\n        s.plan(3,now+6.17-189,now,\"return\")\n    end\nend",
+						conditions = 
+						{
+							
+							{
+								"e9e52a0f-2afa-b2b1-9ae4-36a1173f58c0",
+								true,
+							},
+							
+							{
+								"42cd1298-6794-d277-b4d2-febe5098dedd",
+								true,
+							},
+							
+							{
+								"2a8758af-d2c3-6e6d-b74a-69c3febbd6ff",
+								true,
+							},
+							
+							{
+								"5dd8fb6f-d3a8-fa33-ba35-403e5bc99c2b",
+								true,
+							},
+							
+							{
+								"b7b0d216-0162-53fe-baba-aa1bed229976",
+								true,
+							},
+						},
+						name = "Sync on last receptacle",
+						uuid = "bdeab94d-7a87-70ba-b377-3d51d32647ee",
+						version = 2.2,
+					},
+				},
+			},
+			conditions = 
+			{
+				
+				{
+					data = 
+					{
+						category = "Event",
+						eventArgOptionType = 2,
+						eventEntityContentID = 14781,
+						name = "Memory Receptacles",
+						uuid = "e9e52a0f-2afa-b2b1-9ae4-36a1173f58c0",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 14,
+						jobIDList = 
+						{
+							25,
+						},
+						name = "BLM",
+						uuid = "42cd1298-6794-d277-b4d2-febe5098dedd",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 12,
+						localMapIDList = 
+						{
+							1368,
+						},
+						name = "Windurst",
+						uuid = "2a8758af-d2c3-6e6d-b74a-69c3febbd6ff",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Self",
+						conditionType = 7,
+						name = "In combat",
+						uuid = "5dd8fb6f-d3a8-fa33-ba35-403e5bc99c2b",
+						version = 5,
+					},
+				},
+				
+				{
+					data = 
+					{
+						category = "Lua",
+						conditionLua = "local A=TensorCore.API.TensorACR\nreturn A.isAutoSimCapable() and A.isAutoSimReady()",
+						name = "AutoSim ready",
+						uuid = "b7b0d216-0162-53fe-baba-aa1bed229976",
+						version = 5,
+					},
+				},
+			},
+			eventType = 26,
+			name = "[Windurst] BLM AutoSim - Promathia adds",
+			timeout = 0.45,
+			uuid = "0e1a32a7-5287-f578-bd1f-d03bd8a1984b",
 			version = 2.1,
 		},
 	}, 
